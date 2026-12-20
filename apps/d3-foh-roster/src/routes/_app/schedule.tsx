@@ -1116,7 +1116,7 @@ function ScheduleBody({
                     aria-label="Jump to a date"
                     title="Jump to a date"
                     className={cn(
-                      'h-11 w-11 rounded-full px-0 transition-colors',
+                      'h-11 w-11 rounded-lg px-0 transition-colors',
                       rangeHasToday
                         ? 'border-primary bg-primary text-primary-foreground'
                         : 'border-border text-muted-foreground',
@@ -1147,7 +1147,7 @@ function ScheduleBody({
                       handleJumpToday();
                       setPickerOpen(false);
                     }}
-                    className="h-11 w-full rounded-full text-xs font-normal text-primary"
+                    className="h-11 w-full rounded-full text-xs font-normal text-accent"
                   >
                     Jump to today
                   </VisualElement>
@@ -1191,7 +1191,7 @@ function ScheduleBody({
               publishing={publish.isPending}
               warningCount={warnings.length}
               view={{ from: days[0], to: days[days.length - 1] }}
-              className="h-11 rounded-full px-3"
+              className="h-11 rounded-lg px-3"
             /></VisualScope>
             <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1190-12"
               variant="outline"
@@ -1200,7 +1200,7 @@ function ScheduleBody({
               aria-label={locked ? 'Roster locked - tap to start editing' : 'Editing is live - tap to lock'}
               title={locked ? 'Locked - tap to start editing' : 'Editing is live - tap to lock'}
               className={cn(
-                'h-11 w-11 shrink-0 rounded-full px-0',
+                'h-11 w-11 shrink-0 rounded-lg px-0',
                 locked
                   ? 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
                   : 'border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950',
@@ -1253,7 +1253,7 @@ function ScheduleBody({
                 aria-label={locked ? 'Roster locked - tap to start editing' : 'Editing is live - tap to lock'}
                 title={locked ? 'Locked - tap to start editing' : 'Editing is live - tap to lock'}
                 className={cn(
-                  'h-11 w-11 rounded-full px-0 sm:h-9 sm:w-9',
+                  'h-11 w-11 rounded-lg px-0 sm:h-9 sm:w-9',
                   locked
                     ? 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
                     : 'border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950',
@@ -1264,17 +1264,17 @@ function ScheduleBody({
               <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1258-14"
                 variant="outline"
                 onClick={handleJumpToday}
-                className="h-11 sm:h-9 rounded-full border-primary bg-card px-3 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary"
+                className="h-11 sm:h-9 rounded-lg border-primary bg-card px-3 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary"
               >
                 <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Today
               </VisualElement>
               {saveBatch.isPending && (
-                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1266-16" className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1266-16" className="flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs text-muted-foreground">
                   <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1267-18" className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" /> Saving
                 </VisualElement>
               )}
               {!saveBatch.isPending && isUpdating && (
-                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1271-16" className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1271-16" className="flex h-11 sm:h-9 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs text-muted-foreground">
                   <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1272-18" className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Refreshing
                 </VisualElement>
               )}
@@ -1282,7 +1282,7 @@ function ScheduleBody({
                 <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1276-16"
                   variant="outline"
                   onClick={() => void drainSaves()}
-                  className="h-11 rounded-full border-destructive bg-card px-3 text-xs text-destructive sm:h-9"
+                  className="h-11 rounded-lg border-destructive bg-card px-3 text-xs text-destructive sm:h-9"
                   title="Retry the edits that did not reach the database"
                 >
                   <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed - retry
@@ -1387,7 +1387,7 @@ function ScheduleBody({
           <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1379-10"
             asChild
             variant="outline"
-            className="mt-2 h-9 rounded-full border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
+            className="mt-2 h-9 rounded-lg border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
           >
             <Link to="/auto-schedule">Build the next week</Link>
           </VisualElement>
@@ -1798,7 +1798,7 @@ function FilterSheetButton({
           aria-pressed={active.length > 0}
           aria-label={active.length ? `Filters: ${active.join(', ')}` : 'Filters'}
           className={cn(
-            'relative h-11 w-11 shrink-0 rounded-full px-0',
+            'relative h-11 w-11 shrink-0 rounded-lg px-0',
             dark
               ? cn(
                   'border-transparent bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-transparent dark:bg-transparent',
@@ -1855,7 +1855,7 @@ function FilterSheetButton({
                 onReset();
                 setOpen(false);
               }}
-              className="h-11 w-full rounded-full text-xs font-normal text-primary"
+              className="h-11 w-full rounded-full text-xs font-normal text-accent"
             >
               Reset ({shown}/{total})
             </VisualElement>
@@ -1886,7 +1886,7 @@ function IssuesButton({
       onClick={onIssues}
       aria-label={`Issues only - ${flaggedCount} flagged`}
       className={cn(
-        'relative h-11 w-11 shrink-0 rounded-full px-0 text-xs font-normal sm:h-9 sm:w-auto sm:px-3.5',
+        'relative h-11 w-11 shrink-0 rounded-lg px-0 text-xs font-normal sm:h-9 sm:w-auto sm:px-3.5',
         dark
           ? cn(
               'border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent',
@@ -1898,7 +1898,7 @@ function IssuesButton({
           : cn(
               flaggedCount > 0
                 ? 'border-destructive text-destructive hover:bg-destructive/5 hover:text-destructive'
-                : 'border-primary text-primary hover:bg-primary/5',
+                : 'border-primary text-accent hover:bg-primary/5',
               issuesOnly && 'bg-destructive/10 font-semibold',
             ),
       )}
@@ -1965,7 +1965,7 @@ function FilterRow({
       type="button"
       variant="ghost"
       onClick={onReset}
-      className="h-10 shrink-0 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
+      className="h-10 shrink-0 rounded-lg px-3 text-xs font-normal text-accent hover:bg-primary/5 sm:h-9"
     >
       Reset ({shown}/{total})
     </VisualElement>
@@ -2023,7 +2023,7 @@ function ScheduleMenu({
           variant="outline"
           aria-label="Schedule options"
           title="Undo, copy week, shift-code format, warnings"
-          className="h-11 sm:h-9 w-11 sm:w-9 rounded-full border-border px-0 text-muted-foreground"
+          className="h-11 sm:h-9 w-11 sm:w-9 rounded-lg border-border px-0 text-muted-foreground"
         >
           <MoreHorizontal className="h-4 w-4" />
         </VisualElement>
@@ -2081,7 +2081,7 @@ function RangeNav({
   return (
     <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2071-4"
       className={cn(
-        'flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9',
+        'flex h-11 items-center rounded-lg border border-border bg-card px-0.5 sm:h-9',
         full && 'w-full [touch-action:pan-y]',
       )}
       onTouchStart={
@@ -2264,7 +2264,7 @@ function DeptRows({
             >
               <VisualScope visualId="routes--app-schedule-tsx-NameButton-2254-14"><NameButton person={s} onOpen={() => onOpenPerson(s.id)} onSelectWeek={() => onSelectWeek(s.id)} /></VisualScope>
               {(s.isManager || s.isPic) && (
-                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2256-16" className="ml-0.5 align-[2px] text-[7px] font-normal uppercase leading-none tracking-wide text-primary">
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2256-16" className="ml-0.5 align-[2px] text-[7px] font-normal uppercase leading-none tracking-wide text-accent">
                   {s.isManager ? 'MGR' : 'PIC'}
                 </VisualElement>
               )}
@@ -2742,11 +2742,11 @@ function CopyWeekDialog({
         </VisualElement>
 
         <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2734-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2734-10" variant="outline" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2737-10"
-            className="h-9 rounded-full px-4 text-xs font-normal"
+            className="h-9 rounded-lg px-4 text-xs font-normal"
             disabled={sourceWeek === targetWeek || simulation.planned.length === 0}
             title={
               sourceWeek === targetWeek
@@ -2886,7 +2886,7 @@ function CoverGaps({
                       <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2875-22"
                         size="sm"
                         variant="outline"
-                        className="h-11 sm:h-9 rounded-full border-primary px-2.5 text-xs font-normal text-primary hover:bg-primary/5"
+                        className="h-11 sm:h-9 rounded-lg border-primary px-2.5 text-xs font-normal text-accent hover:bg-primary/5"
                         onClick={() => onFill(sug.staff.id, g.date, sug.code)}
                         title="Rule-safe: rest, run and weekly cap all OK"
                       >
