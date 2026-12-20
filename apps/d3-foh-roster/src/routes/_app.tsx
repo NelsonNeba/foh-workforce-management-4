@@ -290,7 +290,7 @@ function Layout() {
       <style>{navCss+elementCss}</style>
 
       {/* Phone & tablet header (< lg): compact white bar, hamburger opens the drawer. */}
-      <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85 print:hidden lg:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
+      <header className="sticky top-0 z-40 border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur supports-[backdrop-filter]:bg-card/85 print:hidden lg:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
         <div className="flex h-14 items-center gap-2 px-2 sm:px-4">
           <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-foreground hover:bg-muted active:bg-muted">
@@ -325,6 +325,7 @@ function Layout() {
           <div className="space-y-3 border-t border-white/10 px-4 py-4 pb-safe">
             {userBlock}
             <SignOutButton className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15" />
+            <div className="text-[10px] uppercase tracking-widest text-white/45">Build {BUILD}</div>
           </div>
         </SheetContent>
       </Sheet>
@@ -362,8 +363,7 @@ function Layout() {
           )}
           <VisualContentProvider screen={visualScreen} saved={pageContent.data??EMPTY_CONTENT} savedGlobal={globalPrefs.data??DEFAULT_GLOBAL_SETTINGS}><Outlet /></VisualContentProvider>
         </main>
-        <AppFooter />
-        {/* Space for the phone tab bar so the footer is never hidden under it. */}
+        {/* Space for the phone tab bar so the page end is never hidden under it. */}
         <div className="h-[calc(3.75rem+env(safe-area-inset-bottom))] lg:hidden print:hidden" aria-hidden />
       </div>
 
@@ -392,23 +392,5 @@ function Layout() {
         </div>
       </nav>
     </div>
-  );
-}
-
-function AppFooter() {
-  return (
-    <footer className="border-t border-border bg-card print:hidden">
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2">
-          <span className="font-display text-sm text-foreground">One Life</span>
-          <span aria-hidden>·</span>
-          <span>Everyday food. Everyday people.</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span>{VENUE_NAME} FOH Roster</span>
-          <span className="tabular-nums">Build {BUILD}</span>
-        </div>
-      </div>
-    </footer>
   );
 }
