@@ -5,6 +5,7 @@ import {
   Activity,
   CalendarDays,
   CalendarRange,
+  ChevronDown,
   ClipboardCheck,
   FileText,
   Home,
@@ -138,24 +139,42 @@ function useTheme() {
   return { dark, toggle };
 }
 
-/** Sidebar width, persisted per device like the theme; read on first render so the rail opens correct. */
+/** Sidebar width. Explicit choices ('open' / 'collapsed') persist per device like the theme and win;
+ *  with nothing stored the rail is the default below 1280px, where a 240px sidebar squeezed the schedule
+ *  grid and the nav overflowed a 768px-tall laptop. */
+const SIDEBAR_AUTO_QUERY = '(max-width: 1279px)';
 function useCollapsed() {
-  const [collapsed, setCollapsed] = useState(() => {
+  const [pref, setPref] = useState<'open' | 'collapsed' | null>(() => {
     try {
-      return window.localStorage.getItem('d3-sidebar') === 'collapsed';
+      const v = window.localStorage.getItem('d3-sidebar');
+      return v === 'open' || v === 'collapsed' ? v : null;
+    } catch {
+      return null;
+    }
+  });
+  const [narrow, setNarrow] = useState(() => {
+    try {
+      return window.matchMedia(SIDEBAR_AUTO_QUERY).matches;
     } catch {
       return false;
     }
   });
-  const toggle = () =>
-    setCollapsed(current => {
-      try {
-        localStorage.setItem('d3-sidebar', current ? 'open' : 'collapsed');
-      } catch {
-        /* private mode */
-      }
-      return !current;
-    });
+  useEffect(() => {
+    const mq = window.matchMedia(SIDEBAR_AUTO_QUERY);
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const collapsed = pref ? pref === 'collapsed' : narrow;
+  const toggle = () => {
+    const next = collapsed ? 'open' : 'collapsed';
+    try {
+      localStorage.setItem('d3-sidebar', next);
+    } catch {
+      /* private mode */
+    }
+    setPref(next);
+  };
   return { collapsed, toggle };
 }
 
@@ -224,10 +243,23 @@ function Layout() {
   const online = useOnline();
   const { collapsed, toggle: toggleCollapsed } = useCollapsed();
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Hover / focus peek: with the sidebar collapsed to its 68px rail, hovering or focusing it opens an
+  // overlay at the full nav width (--nav-width, default 208px) over the page, without reflowing it.
+  // Pinning it open is the toggle. Touch pointers do not trigger the peek.
+  const [peek, setPeek] = useState(false);
+  const showFull = !collapsed || peek;
+  // The Admin group folds (Onboarding, Appraisals, Insights, Setup) and opens itself while one of its
+  // routes is current. In the rail every icon stays visible.
+  const [adminOpen, setAdminOpen] = useState(false);
+  const adminActive = ADMIN_GROUPS.some(g => g.label === 'Admin' && g.items.some(item => path.startsWith(item.to)));
 
   useEffect(() => {
     setMobileOpen(false);
+    setPeek(false);
   }, [path]);
+  useEffect(() => {
+    if (adminActive) setAdminOpen(true);
+  }, [adminActive]);
 
 
   const configuredItems = ALL_ITEMS.map(item => { const id=NAV_ID_BY_PATH[item.to];return {...item,id,label:navTitle(id,item.label),icon:ICONS[navConfig.icons?.[id]??DEFAULT_ICONS[id]]??item.icon}; });
@@ -251,20 +283,33 @@ function Layout() {
         ? [{label:'Navigation',items:configuredItems.filter(item=>!navConfig.hidden.includes(item.id)).sort((a,b)=>navOrder(a.id)-navOrder(b.id))}]
         : [{label:'',items:[HOME_ITEM]},...ADMIN_GROUPS,...(includeSelfService?[{label:'Self-Service',items:[ALL_ITEMS[ALL_ITEMS.length-1]]}]:[])]
       : [{label:'',items:[HOME_ITEM]},{label:'Self-Service',items:mobileQuickTabs}];
-    return <div className="space-y-3">{groups.map(group=><div key={group.label||'home'}>
-      {!isCollapsed&&group.label&&<div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">{group.label}</div>}
-      <div className="space-y-0.5">{group.items.map(item=>{
-        const active=(item.to==='/'?path==='/':path.startsWith(item.to))&&(!item.view||meView===item.view);
-        const Icon=item.icon;
-        return <Link key={item.to+item.label} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
-          aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
-          className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[36px]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
-          <Icon className={cn('h-4 w-4 shrink-0',active?'text-accent':'text-white/60 group-hover:text-white')} style={{color:navConfig.color}}/>
-          {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
-          {!isCollapsed&&active&&<span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary"/>}
-        </Link>;
-      })}</div>
-    </div>)}</div>;
+    return <div className="flex flex-col" style={{ gap: 'var(--nav-group-gap, 12px)' }}>{groups.map(group => {
+      // Admin folds only when its heading is visible; the rail shows every icon.
+      const foldable = !isCollapsed && group.label === 'Admin';
+      const open = !foldable || adminActive || adminOpen;
+      return <div key={group.label||'home'}>
+        {!isCollapsed && group.label && (foldable ? (
+          <button type="button" onClick={() => setAdminOpen(o => !o)} aria-expanded={open}
+            className="flex w-full items-center justify-between rounded-md px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 transition-colors hover:text-white/80">
+            <span>{group.label}</span>
+            <ChevronDown className={cn('h-3 w-3 transition-transform', !open && '-rotate-90')} />
+          </button>
+        ) : (
+          <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">{group.label}</div>
+        ))}
+        {open && <div className="space-y-0.5">{group.items.map(item=>{
+          const active=(item.to==='/'?path==='/':path.startsWith(item.to))&&(!item.view||meView===item.view);
+          const Icon=item.icon;
+          return <Link key={item.to+item.label} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
+            aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
+            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
+            <Icon className={cn('h-4 w-4 shrink-0',active?'text-accent':'text-white/60 group-hover:text-white')} style={{color:navConfig.color}}/>
+            {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
+            {!isCollapsed&&active&&<span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary"/>}
+          </Link>;
+        })}</div>}
+      </div>;
+    })}</div>;
   };
 
   const brandMark = (
@@ -353,36 +398,52 @@ function Layout() {
         </SheetContent>
       </Sheet>
 
-      {/* Desktop sidebar (>= lg) */}
-      <aside style={{backgroundColor:navConfig.background,color:navConfig.color}}
-        className={cn('hidden shrink-0 flex-col bg-secondary text-white transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen', collapsed ? 'lg:w-[68px]' : 'lg:w-60')}>
-        <div className={cn('flex items-center border-b border-white/10 py-4', collapsed ? 'flex-col gap-2 px-2' : 'justify-between px-4')}>
-          <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
-            {brandMark}{!collapsed && brandText}
-          </Link>
-          <button type="button" onClick={toggleCollapsed} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white">
-            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
-          </button>
-        </div>
-        <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(collapsed, undefined, false)}</nav>
-        <div className={cn('border-t border-white/10 py-2', collapsed ? 'px-2' : 'px-2.5')}>
-          {collapsed ? (
-            <div className="flex flex-col items-center gap-0.5">{footerIcons}</div>
-          ) : (
-            <div className="flex items-center gap-1">
-              <div className="flex min-w-0 flex-1 items-center gap-2" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold uppercase text-primary-foreground">
-                  {(me.email?.[0] ?? 'U').toUpperCase()}
-                </div>
-                <div className="min-w-0 leading-tight">
-                  <div className="truncate text-xs font-medium text-white">{me.email}</div>
-                  <div className="text-[10px] leading-tight text-white/55">{me.isAdmin ? 'Manager' : 'FOH Staff'}</div>
-                </div>
-              </div>
-              <div className="flex shrink-0 items-center">{footerIcons}</div>
-            </div>
+      {/* Desktop sidebar (>= lg). Collapsed = the 68px rail; hover or focus peeks it open as an overlay
+          at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
+      <aside
+        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? 68 : 'var(--nav-width, 208px)' }}
+        className="hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen"
+        onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
+        onPointerLeave={() => setPeek(false)}
+        onFocusCapture={() => { if (collapsed) setPeek(true); }}
+        onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPeek(false); }}
+      >
+        <div
+          className={cn(
+            'flex h-full flex-col bg-secondary text-white transition-[width] duration-200',
+            collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
+            collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
+          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : 68) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
+        >
+          <div className={cn('flex items-center border-b border-white/10 py-4', showFull ? 'justify-between px-4' : 'flex-col gap-2 px-2')}>
+            <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
+              {brandMark}{showFull && brandText}
+            </Link>
+            <button type="button" onClick={toggleCollapsed} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white">
+              {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+            </button>
+          </div>
+          <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(!showFull, undefined, false)}</nav>
+          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2.5' : 'px-2')}>
+            {showFull ? (
+              <div className="flex items-center gap-1">
+                <div className="flex min-w-0 flex-1 items-center gap-2" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold uppercase text-primary-foreground">
+                    {(me.email?.[0] ?? 'U').toUpperCase()}
+                  </div>
+                  <div className="min-w-0 leading-tight">
+                    <div className="truncate text-xs font-medium text-white">{me.email}</div>
+                    <div className="text-[10px] leading-tight text-white/55">{me.isAdmin ? 'Manager' : 'FOH Staff'}</div>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center">{footerIcons}</div>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center gap-0.5">{footerIcons}</div>
+            )}
+          </div>
         </div>
       </aside>
 
