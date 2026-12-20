@@ -3,5 +3,12 @@
   "project": {
     "name": "Restaurant Scheduling",
     "basePublicIdentifier": "2fc40e4092af2260"
+  },
+  "integrations": {
+    "email": {
+      "type": "email",
+      "connectionId": "svc_604099",
+      "provider": "gmail"
+    }
   }
 }
