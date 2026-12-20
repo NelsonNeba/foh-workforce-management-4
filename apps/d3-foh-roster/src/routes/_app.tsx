@@ -74,15 +74,15 @@ const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
       { to: '/daily', label: 'Day Board', icon: Sun },
       { to: '/schedule', label: 'Schedule', icon: LayoutGrid },
       { to: '/weekly', label: 'Weekly Roster', icon: CalendarRange },
-      { to: '/auto-schedule', label: 'Auto-schedule', icon: Sparkles },
+      { to: '/auto-schedule', label: 'Auto Schedule', icon: Sparkles },
     ],
   },
   {
-    label: 'Leave & Time',
+    label: 'Leave & Pay',
     items: [
       { to: '/sick', label: 'Absence Log', icon: HeartPulse },
       { to: '/leave-plan', label: 'Leave Plan', icon: CalendarRange },
-      { to: '/ph', label: 'PH & Lieu', icon: CalendarDays },
+      { to: '/ph', label: 'PH & Lieu Ledger', icon: CalendarDays },
       { to: '/timesheet', label: 'Timesheet', icon: FileText },
     ],
   },
@@ -143,8 +143,6 @@ function useTheme() {
  *  leaves the schedule grid and the content the room, and hover/focus peek shows the labels without
  *  pinning anything. Explicit choices ('open' / 'collapsed') persist per device like the theme and win,
  *  so pinning it open keeps it open. */
-/** Collapsed rail width: wide enough for the avatar and a truncated email under it (68px showed neither). */
-const RAIL_WIDTH = 72;
 function useCollapsed() {
   const [pref, setPref] = useState<'open' | 'collapsed' | null>(() => {
     try {
@@ -263,15 +261,15 @@ function Layout() {
        {to:'/me',label:'Reviews',icon:ClipboardCheck,view:'reviews'},
       ];
 
-  // includeSelfService: the desktop sidebar moves My Shifts into its footer, so it is left out of the
-  // grouped list there; the phone drawer still lists it under Self-Service. Home is not a nav row any
-  // more - the brand link at the top goes to / and the page headers carry the breadcrumb.
+  // includeSelfService: the desktop sidebar moves My Shifts into its footer icon row, so it is left out
+  // of the grouped list there; the phone drawer still lists it under Self-Service. Home has no heading -
+  // one row does not need a label above it.
   const renderNavLinks = (isCollapsed: boolean, onSelect?: () => void, includeSelfService = true) => {
     const groups = me.isAdmin
       ? effectiveNav?.configured
         ? [{label:'Navigation',items:configuredItems.filter(item=>!navConfig.hidden.includes(item.id)).sort((a,b)=>navOrder(a.id)-navOrder(b.id))}]
-        : [...ADMIN_GROUPS,...(includeSelfService?[{label:'Self-Service',items:[ALL_ITEMS[ALL_ITEMS.length-1]]}]:[])]
-      : [{label:'Self-Service',items:mobileQuickTabs}];
+        : [{label:'',items:[HOME_ITEM]},...ADMIN_GROUPS,...(includeSelfService?[{label:'Self-Service',items:[ALL_ITEMS[ALL_ITEMS.length-1]]}]:[])]
+      : [{label:'',items:[HOME_ITEM]},{label:'Self-Service',items:mobileQuickTabs}];
     return <div className="flex flex-col" style={{ gap: 'var(--nav-group-gap, 12px)' }}>{groups.map(group => {
       // Admin folds only when its heading is visible; the rail shows every icon.
       const foldable = !isCollapsed && group.label === 'Admin';
@@ -279,21 +277,22 @@ function Layout() {
       return <div key={group.label||'home'}>
         {!isCollapsed && group.label && (foldable ? (
           <button type="button" onClick={() => setAdminOpen(o => !o)} aria-expanded={open}
-            className="flex w-full items-center justify-between rounded-md px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-white/80">
+            className="flex w-full items-center justify-between rounded-md px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 transition-colors hover:text-white/80">
             <span>{group.label}</span>
             <ChevronDown className={cn('h-3 w-3 transition-transform', !open && '-rotate-90')} />
           </button>
         ) : (
-          <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">{group.label}</div>
+          <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">{group.label}</div>
         ))}
         {open && <div className="space-y-0.5">{group.items.map(item=>{
           const active=(item.to==='/'?path==='/':path.startsWith(item.to))&&(!item.view||meView===item.view);
           const Icon=item.icon;
           return <Link key={item.to+item.label} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
             aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
-            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-2.5 px-2.5',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
+            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
             <Icon className={cn('h-4 w-4 shrink-0',active?'text-accent':'text-white/60 group-hover:text-white')} style={{color:navConfig.color}}/>
             {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
+            {!isCollapsed&&active&&<span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary"/>}
           </Link>;
         })}</div>}
       </div>;
@@ -303,13 +302,10 @@ function Layout() {
   const brandMark = (
     <img src="https://images.fillout.com/orgid-954432/flowpublicid-account/widgetid-branding-kit-logo/jWQ1vbxgb5tbuYdmrKCZJ2/logo-icon.png" alt="One Life" className="h-9 w-9 shrink-0 rounded-lg bg-white object-contain p-1" />
   );
-  // Short lockup: the venue's full name ("One Life Kitchen and Café (d3)") truncated in the panel at
-  // 15px serif, so the sidebar carries the two-line brand instead - the full name stays on the sign-in
-  // screen, the document title and the phone header subtitle.
   const brandText = (
     <div className="min-w-0 leading-tight">
-      <div className="truncate font-display text-[15px] text-white">One Life</div>
-      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">D3 FOH Roster</div>
+      <div className="truncate font-display text-[15px] text-white">{VENUE_NAME}</div>
+      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">FOH Roster</div>
     </div>
   );
   const userBlock = (
@@ -323,13 +319,11 @@ function Layout() {
       </div>
     </div>
   );
-  // Desktop sidebar footer. Expanded: the identity row (avatar, email, role) then one row of labelled
-  // text buttons - My Shifts (managers), Dark/Light, Sign out. Collapsed rail: avatar, first name, and
-  // the same three actions as icon buttons stacked. The phone drawer keeps the full-width buttons.
-  const iconBtn = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors';
-  const footerBtn = 'flex h-7 shrink-0 items-center gap-0.5 rounded-md px-1 text-[11px] leading-none text-white/70 transition-colors hover:bg-white/10 hover:text-white';
+  // Desktop sidebar footer: one 36px row - compact identity block plus My Shifts (managers), theme and
+  // sign out as icon buttons - instead of an identity block with two full-width rows underneath (144px
+  // to 52px). Collapsed, the icons stack in the rail. The phone drawer keeps the full-width buttons.
+  const iconBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors';
   const myShiftsActive = path.startsWith('/me');
-  const shortName = (me.email ?? 'U').split('@')[0];
   const footerIcons = (
     <>
       {me.isAdmin && (
@@ -343,24 +337,6 @@ function Layout() {
         {dark ? <Sun className="h-4 w-4 shrink-0" /> : <Moon className="h-4 w-4 shrink-0" />}
       </button>
       <SignOutButton iconOnly className={cn(iconBtn, 'text-white/75 hover:bg-white/10 hover:text-white')} />
-    </>
-  );
-  // Expanded footer buttons: the same three actions with visible labels - icon-only buttons told a new
-  // manager nothing, and at 208px three 28px-tall text buttons fit on one row (they wrap if not).
-  const footerButtons = (
-    <>
-      {me.isAdmin && (
-        <Link to="/me" title="My Shifts" aria-current={myShiftsActive ? 'page' : undefined}
-          className={cn(footerBtn, myShiftsActive && 'bg-white text-secondary hover:bg-white hover:text-secondary')}>
-          <Smartphone className="h-3 w-3 shrink-0" />My Shifts
-        </Link>
-      )}
-      <button type="button" onClick={toggleTheme} title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-        aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className={footerBtn}>
-        {dark ? <Sun className="h-3 w-3 shrink-0" /> : <Moon className="h-3 w-3 shrink-0" />}
-        {dark ? 'Light' : 'Dark'}
-      </button>
-      <SignOutButton className={footerBtn} />
     </>
   );
 
@@ -379,7 +355,7 @@ function Layout() {
             <img src="https://images.fillout.com/orgid-954432/flowpublicid-account/widgetid-branding-kit-logo/jWQ1vbxgb5tbuYdmrKCZJ2/logo-icon.png" alt="One Life" className="h-8 w-8 shrink-0 rounded-md border border-border bg-white object-contain p-0.5" />
             <div className="min-w-0 leading-tight">
               <div className="truncate text-[15px] font-semibold text-foreground">{currentItem?.label ?? (path === '/' ? 'Home' : 'FOH Roster')}</div>
-              <div className="truncate text-[11px] text-muted-foreground">One Life · D3 FOH</div>
+              <div className="truncate text-[11px] text-muted-foreground">{VENUE_NAME}</div>
             </div>
             {rosterLocked && <Lock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-label="Roster locked" />}
           </Link>
@@ -412,7 +388,7 @@ function Layout() {
       {/* Desktop sidebar (>= lg). Collapsed = the 68px rail; hover or focus peeks it open as an overlay
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
-        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 196px)' }}
+        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? 68 : 'var(--nav-width, 208px)' }}
         className="hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen"
         onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
         onPointerLeave={() => setPeek(false)}
@@ -425,9 +401,9 @@ function Layout() {
             collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
             collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
-          style={{ width: collapsed ? (peek ? 'var(--nav-width, 196px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
+          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : 68) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
         >
-          <div className={cn('flex items-center border-b border-white/10 py-3', showFull ? 'justify-between px-3' : 'flex-col gap-1.5 px-2')}>
+          <div className={cn('flex items-center border-b border-white/10 py-4', showFull ? 'justify-between px-4' : 'flex-col gap-2 px-2')}>
             <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
               {brandMark}{showFull && brandText}
             </Link>
@@ -436,33 +412,23 @@ function Layout() {
               {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
             </button>
           </div>
-          <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-2 py-3">{renderNavLinks(!showFull, undefined, false)}</nav>
-          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2' : 'px-1.5')}>
+          <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(!showFull, undefined, false)}</nav>
+          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2.5' : 'px-2')}>
             {showFull ? (
-              <div className="space-y-1">
-                {/* Expanded: the identity gets its own row so the email prints in full (the icon row
-                    squeezed it to a few characters when they shared one line). */}
-                <div className="flex min-w-0 items-center gap-2 px-0.5" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
+              <div className="flex items-center gap-1">
+                <div className="flex min-w-0 flex-1 items-center gap-2" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
                   <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold uppercase text-primary-foreground">
                     {(me.email?.[0] ?? 'U').toUpperCase()}
                   </div>
-                  <div className="min-w-0 flex-1 leading-tight">
+                  <div className="min-w-0 leading-tight">
                     <div className="truncate text-xs font-medium text-white">{me.email}</div>
                     <div className="text-[10px] leading-tight text-white/55">{me.isAdmin ? 'Manager' : 'FOH Staff'}</div>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-0.5">{footerButtons}</div>
+                <div className="flex shrink-0 items-center">{footerIcons}</div>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-0.5">
-                <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold uppercase text-primary-foreground">
-                  {(me.email?.[0] ?? 'U').toUpperCase()}
-                </div>
-                <div className="w-full truncate text-center text-[10px] leading-tight text-white/70" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
-                  {shortName}
-                </div>
-                {footerIcons}
-              </div>
+              <div className="flex flex-col items-center gap-0.5">{footerIcons}</div>
             )}
           </div>
         </div>
