@@ -391,7 +391,11 @@ function Layout() {
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
         style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? 68 : 'var(--nav-width, 208px)' }}
-        className="hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen"
+        // z-50 while collapsed: sticky position makes the aside its own stacking context, so the
+        // peek panel's inner z-50 is trapped inside it and the page's positioned table cells
+        // (sticky name column z-10, pinned header z-30, fullscreen grid z-45) painted over the peek.
+        // Lifting the aside itself to the root layer puts the whole peek on top of the page.
+        className={cn('hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen', collapsed && 'z-50')}
         onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
         onPointerLeave={() => setPeek(false)}
         onFocusCapture={() => { if (collapsed) setPeek(true); }}
@@ -399,7 +403,7 @@ function Layout() {
       >
         <div
           className={cn(
-            'flex h-full flex-col bg-secondary text-white transition-[width] duration-200',
+            'flex h-full flex-col overflow-hidden bg-secondary text-white transition-[width] duration-200',
             collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
             collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
