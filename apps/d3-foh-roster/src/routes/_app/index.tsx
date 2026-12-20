@@ -46,7 +46,7 @@ function Home() {
   const { data: me } = useSuspenseQuery(meQuery);
   const name = me.staffName?.split(' ')[0];
   return (
-    <div className="mx-auto max-w-6xl space-y-8 sm:space-y-10">
+    <div className="mx-auto max-w-6xl space-y-4 sm:space-y-5">
       <Hero name={name} isAdmin={me.isAdmin} />
       {me.isAdmin ? (
         MANAGER_SECTIONS.map(section => <Section key={section.title} title={section.title} tiles={section.tiles} />)
@@ -58,33 +58,19 @@ function Home() {
 }
 
 function Hero({ name, isAdmin }: { name?: string; isAdmin: boolean }) {
-  const primary = isAdmin ? { to: '/daily', label: "Open today's board" } : { to: '/me', label: 'See my shifts' };
-  const secondary = isAdmin ? { to: '/schedule', label: 'Edit schedule' } : { to: '/me', label: 'Request a day off', view: 'requests' };
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-secondary px-5 py-7 text-secondary-foreground shadow-md sm:px-8 sm:py-10">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/30 blur-3xl" aria-hidden />
-      <div className="relative max-w-2xl">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
-          {VENUE_NAME} · <ClientOnly fallback={<span>Today</span>}><TodayLabel /></ClientOnly>
-        </p>
-        <h1 className="mt-3 text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
-          {name ? `Hello, ${name}.` : 'Hello there.'}
-        </h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
-          {isAdmin
-            ? 'Everything front-of-house in one place: rota, leave, people and pay.'
-            : 'Your shifts, requests and reviews, all in one place.'}
-        </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Link to={primary.to} className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 sm:h-11">
-            {primary.label} <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link to={secondary.to} search={(secondary.view ? { view: secondary.view } : {}) as never}
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10 sm:h-11">
-            {secondary.label}
-          </Link>
-        </div>
-      </div>
+    <section className="relative overflow-hidden rounded-xl bg-secondary px-5 py-5 text-secondary-foreground">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+        {VENUE_NAME} · <ClientOnly fallback={<span>Today</span>}><TodayLabel /></ClientOnly>
+      </p>
+      <h1 className="mt-1.5 text-[28px] leading-tight text-white sm:text-[34px]">
+        {name ? `Hello, ${name}.` : 'Hello there.'}
+      </h1>
+      <p className="mt-1.5 text-sm leading-snug text-white/75">
+        {isAdmin
+          ? 'Everything front-of-house in one place: rota, leave, people and pay.'
+          : 'Your shifts, requests and reviews, all in one place.'}
+      </p>
     </section>
   );
 }
@@ -96,8 +82,8 @@ function TodayLabel() {
 function Section({ title, tiles }: { title: string; tiles: Tile[] }) {
   return (
     <section>
-      <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</h2>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map(tile => <TileCard key={tile.label} tile={tile} />)}
       </div>
     </section>
@@ -108,15 +94,15 @@ function TileCard({ tile }: { tile: Tile }) {
   const Icon = tile.icon;
   return (
     <Link to={tile.to} search={(tile.view ? { view: tile.view } : {}) as never}
-      className="group flex min-h-[72px] items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:flex-col sm:items-start sm:gap-3 sm:p-5">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary/10 text-accent transition group-hover:bg-primary group-hover:text-primary-foreground">
-        <Icon className="h-5 w-5" />
+      className="group flex min-h-[56px] items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 transition hover:border-primary/40">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-accent transition group-hover:bg-primary group-hover:text-primary-foreground">
+        <Icon className="h-4 w-4" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold text-foreground">{tile.label}</span>
-        <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{tile.blurb}</span>
+        <span className="block truncate text-sm font-semibold text-foreground">{tile.label}</span>
+        <span className="mt-0.5 block truncate text-xs leading-snug text-muted-foreground">{tile.blurb}</span>
       </span>
-      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground sm:hidden" />
+      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground sm:hidden" />
     </Link>
   );
 }
