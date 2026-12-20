@@ -23,7 +23,7 @@ export function ReviewSteps({ status }: { status: string }) {
               className={cn(
                 'flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold',
                 done && 'border-primary bg-primary text-primary-foreground',
-                current && 'border-primary text-primary ring-4 ring-primary/15',
+                current && 'border-primary text-accent ring-4 ring-primary/15',
                 !done && !current && 'border-border text-muted-foreground',
               )}
             >

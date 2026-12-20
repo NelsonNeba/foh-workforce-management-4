@@ -30,7 +30,7 @@ function AutoSchedulePage() {
   return <VisualScope visualId="routes--app-auto-schedule-tsx-Editor-29-9" key={ym} visualInstance={ym}><Editor key={ym} ym={ym} /></VisualScope>;
 }
 const pill =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-xs font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:opacity-40 sm:px-3 [@media(pointer:fine)]:min-h-9';
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:opacity-40 sm:px-3 [@media(pointer:fine)]:min-h-9';
 const row = 'flex flex-wrap items-center gap-1';
 const sheet =
   'max-h-[85dvh] overflow-auto text-sm max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:w-full max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none';
@@ -397,7 +397,7 @@ function Editor({ ym }: { ym: string }) {
             {issues.length} issues
           </VisualElement>
           <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-398-10"
-            className="ml-auto min-h-11 rounded-full bg-primary px-3 font-semibold text-primary-foreground disabled:opacity-50"
+            className="ml-auto min-h-11 rounded-lg bg-primary px-3 font-semibold text-primary-foreground disabled:opacity-50"
             disabled={!active.length || stale || busy}
             onClick={() => show('Apply full draft?')}
           >
@@ -451,7 +451,7 @@ function Editor({ ym }: { ym: string }) {
               <VisualElement as="details" visualId="routes--app-auto-schedule-tsx-details-450-14">
                 <VisualElement as="summary" visualId="routes--app-auto-schedule-tsx-summary-451-16">Missing patterns · {draft.noPattern.length}</VisualElement>
                 {draft.noPattern.map(s => (
-                  <Link key={s.id} className="block py-3 text-primary" to="/setup" search={{ person: s.id }}>
+                  <Link key={s.id} className="block py-3 text-accent" to="/setup" search={{ person: s.id }}>
                     {s.name} · Edit in Setup →
                   </Link>
                 ))}
@@ -467,7 +467,7 @@ function Editor({ ym }: { ym: string }) {
               <VisualElement as="details" visualId="routes--app-auto-schedule-tsx-details-466-14">
                 <VisualElement as="summary" visualId="routes--app-auto-schedule-tsx-summary-467-16">Skipped weeks · {draft.rosteredWeeks.length}</VisualElement>
                 {draft.rosteredWeeks.map(w => (
-                  <Link key={w} className="block py-3 text-primary" to="/schedule" search={{ view: 'week', week: w }}>
+                  <Link key={w} className="block py-3 text-accent" to="/schedule" search={{ view: 'week', week: w }}>
                     {w} →
                   </Link>
                 ))}
@@ -513,7 +513,7 @@ function Editor({ ym }: { ym: string }) {
                     <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-512-20" className={pill} onClick={() => move((pos + 1) % list.length)}>
                       Next ›
                     </VisualElement>
-                    <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-515-20" className={pill + ' text-primary'} onClick={() => locate(current)}>
+                    <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-515-20" className={pill + ' text-accent'} onClick={() => locate(current)}>
                       Show in grid →
                     </VisualElement>
                   </VisualElement>
@@ -586,7 +586,7 @@ function Editor({ ym }: { ym: string }) {
                   Cancel
                 </VisualElement>
                 <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-587-16"
-                  className={pill + ' text-primary'}
+                  className={pill + ' text-accent'}
                   disabled={busy || stale || !active.length}
                   onClick={() => {
                     show('');

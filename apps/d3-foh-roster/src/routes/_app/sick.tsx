@@ -221,7 +221,7 @@ function SickPage() {
         }
         actions={
           <>
-            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-9 rounded-full px-3.5 text-xs font-normal" onClick={() => open()}>
+            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-9 rounded-lg px-3.5 text-xs font-normal" onClick={() => open()}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Log episode
             </VisualElement>
@@ -316,7 +316,7 @@ function SickPage() {
                 className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary active:opacity-70"
               >
                 <VisualElement as="span" visualId="routes--app-sick-tsx-span-317-16" className="font-semibold">{name(r.staffId)}</VisualElement> · {shortDate(r.from)}
-                {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-primary">Classify</VisualElement>
+                {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-accent">Classify</VisualElement>
               </VisualElement>
             ))}
           </VisualElement>
@@ -362,7 +362,7 @@ function SickPage() {
               setSort(null);
               setSearch({ status: undefined, evidence: undefined, q: undefined });
             }}
-            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+            className="h-9 rounded-lg px-3 text-xs font-normal text-accent hover:bg-primary/5"
           >
             Reset ({visibleEps.length}/{eps.length})
           </VisualElement>
@@ -425,7 +425,7 @@ function SickPage() {
                       href={c.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="ml-1 inline-flex text-primary"
+                      className="ml-1 inline-flex text-accent"
                       title={c.filename}
                     >
                       <FileCheck2 className="h-3.5 w-3.5" />

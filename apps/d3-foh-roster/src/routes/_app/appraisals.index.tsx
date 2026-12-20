@@ -203,7 +203,7 @@ function AppraisalsPage() {
                       <Link
                         to="/appraisals/$id"
                         params={{ id: review.id }}
-                        className="text-sm font-semibold text-primary hover:underline"
+                        className="text-sm font-semibold text-accent hover:underline"
                       >
                         Review →
                       </Link>

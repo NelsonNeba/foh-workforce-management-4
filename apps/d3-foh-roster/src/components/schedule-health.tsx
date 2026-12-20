@@ -15,7 +15,7 @@ const TONE: Record<CheckKind, string> = {
   cap: 'text-warning',
   missing: 'text-warning dark:text-warning',
   run: 'text-violet-700 dark:text-violet-400',
-  skills: 'text-primary',
+  skills: 'text-accent',
   cert: 'text-warning',
 };
 

@@ -52,7 +52,7 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
       <AlertDialogTrigger asChild>
         <VisualElement as={Button} visualId="components-approvals-tsx-Button-52-8"
           size="sm"
-          className="h-11 sm:h-9 rounded-full px-3 text-[0.857em] font-normal"
+          className="h-11 sm:h-9 rounded-lg px-3 text-[0.857em] font-normal"
           disabled={pending}
           title={pending ? 'Saving decision…' : 'Approve this leave request'}
         >
@@ -179,9 +179,9 @@ export function UnifiedApprovals({
           onClick={() => setExpanded(e => !e)}
           className="flex items-center gap-1.5 text-[0.857em] font-semibold uppercase tracking-wider text-foreground"
         >
-          <Inbox className="h-3.5 w-3.5 text-primary" />
+          <Inbox className="h-3.5 w-3.5 text-accent" />
           <VisualElement as="span" visualId="components-approvals-tsx-span-182-10">Requests awaiting approval ({totalCount})</VisualElement>
-          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-[0.857em] font-semibold text-primary">{expanded ? '▴' : '▾'}</VisualElement>
+          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-[0.857em] font-semibold text-accent">{expanded ? '▴' : '▾'}</VisualElement>
         </VisualElement>
 
         {expanded && (
@@ -237,7 +237,7 @@ export function UnifiedApprovals({
                     <VisualElement as={Button} visualId="components-approvals-tsx-Button-236-20"
                       size="sm"
                       variant="outline"
-                      className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
+                      className="h-11 sm:h-9 rounded-lg border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
                       disabled={decideLeave.isPending}
                       title={decideLeave.isPending ? 'Saving decision…' : 'Decline this leave request'}
                       onClick={() => decideLeave.mutate({ leaveId: lr.id, decision: 'Declined' })}
@@ -262,7 +262,7 @@ export function UnifiedApprovals({
               >
                 <VisualElement as="div" visualId="components-approvals-tsx-div-262-16">
                   <VisualElement as="div" visualId="components-approvals-tsx-div-263-18" className="flex items-center justify-between gap-2">
-                    <VisualElement as="span" visualId="components-approvals-tsx-span-264-20" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-primary">
+                    <VisualElement as="span" visualId="components-approvals-tsx-span-264-20" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-accent">
                       <ArrowLeftRight className="h-3 w-3" /> {sw.type}
                     </VisualElement>
                     <VisualElement as="span" visualId="components-approvals-tsx-span-267-20" className="text-[0.857em] text-muted-foreground">{sw.requesterDept}</VisualElement>
@@ -279,7 +279,7 @@ export function UnifiedApprovals({
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-278-18"
                     size="sm"
                     variant="outline"
-                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
+                    className="h-11 sm:h-9 rounded-lg border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
                     disabled={decideSwap.isPending}
                     title={decideSwap.isPending ? 'Saving decision…' : 'Decline this swap'}
                     onClick={() => decideSwap.mutate({ swapId: sw.id, decision: 'Declined' })}
@@ -288,7 +288,7 @@ export function UnifiedApprovals({
                   </VisualElement>
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-288-18"
                     size="sm"
-                    className="h-11 sm:h-9 rounded-full px-3 text-[0.857em] font-normal"
+                    className="h-11 sm:h-9 rounded-lg px-3 text-[0.857em] font-normal"
                     disabled={decideSwap.isPending}
                     title={decideSwap.isPending ? 'Saving decision…' : 'Approve this swap'}
                     onClick={() => decideSwap.mutate({ swapId: sw.id, decision: 'Approved' })}
@@ -325,7 +325,7 @@ export function UnifiedApprovals({
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-324-18"
                     size="sm"
                     variant="outline"
-                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
+                    className="h-11 sm:h-9 rounded-lg border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
                     onClick={() => onDecideOff(s.id, d, priorCode)}
                     title={priorCode ? `Decline (restore ${priorCode})` : 'Decline (clear)'}
                   >
@@ -333,7 +333,7 @@ export function UnifiedApprovals({
                   </VisualElement>
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-333-18"
                     size="sm"
-                    className="h-11 sm:h-9 rounded-full px-3 text-[0.857em] font-normal"
+                    className="h-11 sm:h-9 rounded-lg px-3 text-[0.857em] font-normal"
                     onClick={() => onDecideOff(s.id, d, 'Off')}
                     title="Approve (set Off)"
                   >

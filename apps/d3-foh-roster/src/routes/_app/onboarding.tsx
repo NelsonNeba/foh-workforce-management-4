@@ -113,7 +113,7 @@ function PersonRow({ person, done, total, active, onClick }: { person: Person; d
   const d = daysIn(person);
   return (
     <VisualElement as="li" visualId="routes--app-onboarding-tsx-li-114-4">
-      <VisualElement as="button" visualId="routes--app-onboarding-tsx-button-115-6" type="button" onClick={onClick} className={cn('w-full rounded-lg px-3 py-2 text-left transition-colors active:opacity-70', active ? 'bg-primary/10 text-primary' : 'hover:bg-muted')}>
+      <VisualElement as="button" visualId="routes--app-onboarding-tsx-button-115-6" type="button" onClick={onClick} className={cn('w-full rounded-lg px-3 py-2 text-left transition-colors active:opacity-70', active ? 'bg-primary/10 text-accent' : 'hover:bg-muted')}>
         <VisualElement as="div" visualId="routes--app-onboarding-tsx-div-116-8" className="flex items-center justify-between gap-2">
           <VisualElement as="span" visualId="routes--app-onboarding-tsx-span-117-10" className="min-w-0 truncate text-sm font-semibold">{person.name}</VisualElement>
           <VisualElement as="span" visualId="routes--app-onboarding-tsx-span-118-10" className="shrink-0 text-xs opacity-80">{done}/{total}</VisualElement>

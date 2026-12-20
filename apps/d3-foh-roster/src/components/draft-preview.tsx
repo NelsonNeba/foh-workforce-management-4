@@ -7,7 +7,7 @@ import { absenceOn, isPendingOff, addDays, shortDate, sortStaff, mondayOf, isWee
 import { DEPARTMENTS, DEPT_GROUP_FILTERS } from '../lib/types';
 type Draft = ReturnType<typeof buildDraft>;
 const btn =
-  'min-h-11 rounded-full px-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground [@media(pointer:fine)]:min-h-8';
+  'min-h-11 rounded-lg px-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground [@media(pointer:fine)]:min-h-8';
 export function DraftPreview({
   draft,
   days,
@@ -145,7 +145,7 @@ export function DraftPreview({
           <VisualElement as="input" visualId="components-draft-preview-tsx-input-144-10"
             type="search"
             aria-label="Employee name"
-            className="min-h-11 w-40 rounded-full border bg-card px-3"
+            className="min-h-11 w-40 rounded-lg border bg-card px-3"
             placeholder="Employee name"
             value={q}
             onChange={e => Q(e.target.value)}
@@ -217,7 +217,7 @@ export function DraftPreview({
                       {edited.has(s.id) && (
                         <VisualElement as="button" visualId="components-draft-preview-tsx-button-217-24"
                           aria-label={'Reset ' + s.name}
-                          className="h-7 w-6 shrink-0 text-primary"
+                          className="h-7 w-6 shrink-0 text-accent"
                           onClick={() => onReset(s.id)}
                         >
                           ↺
@@ -381,7 +381,7 @@ export function DraftPicker({
           <VisualElement as="button" visualId="components-draft-preview-tsx-button-380-10" className="min-h-11" onClick={() => onChange('')}>
             Clear cell
           </VisualElement>
-          <VisualElement as="button" visualId="components-draft-preview-tsx-button-383-10" className="min-h-11 text-primary" onClick={() => onChange(null)}>
+          <VisualElement as="button" visualId="components-draft-preview-tsx-button-383-10" className="min-h-11 text-accent" onClick={() => onChange(null)}>
             Revert to generated
           </VisualElement>
         </VisualElement>

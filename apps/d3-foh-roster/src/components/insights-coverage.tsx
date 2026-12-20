@@ -94,7 +94,7 @@ export function CoveragePanel({
           <VisualElement as="button" visualId="components-insights-coverage-tsx-button-93-10" visualInstance={label}
             key={label}
             aria-pressed={monthly === Boolean(i)}
-            className="min-h-11 rounded-full px-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            className="min-h-11 rounded-lg px-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             onClick={() => changeMode(Boolean(i))}
           >
             {label}
@@ -180,7 +180,7 @@ export function CoveragePanel({
                             className={cn(
                               'whitespace-nowrap py-0.5 pr-2 font-semibold',
                               rota.isHoliday(s.date) && 'text-warning',
-                              isSelected && 'text-primary',
+                              isSelected && 'text-accent',
                             )}
                           >
                             <VisualElement as="button" visualId="components-insights-coverage-tsx-button-185-28"
@@ -247,13 +247,13 @@ export function CoveragePanel({
               {selectedDate !== today && (
                 <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-247-16"
                   variant="outline"
-                  className="h-11 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
+                  className="h-11 rounded-lg border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5"
                   onClick={() => selectDate(today)}
                 >
                   <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Today
                 </VisualElement>
               )}
-              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-255-14" className="flex h-11 items-center rounded-full border border-border bg-background px-0.5">
+              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-255-14" className="flex h-11 items-center rounded-lg border border-border bg-background px-0.5">
                 <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-256-16"
                   variant="ghost"
                   size="icon"
@@ -392,7 +392,7 @@ function Relief({
           Relief candidates · {shortDate(date)} ({eligibleCount} eligible)
         </VisualElement>
         <VisualElement as="div" visualId="components-insights-coverage-tsx-div-393-8" className="flex flex-wrap items-center gap-2">
-          <VisualElement as="div" visualId="components-insights-coverage-tsx-div-394-10" className="flex h-11 items-center gap-2 rounded-full border border-border px-3">
+          <VisualElement as="div" visualId="components-insights-coverage-tsx-div-394-10" className="flex h-11 items-center gap-2 rounded-lg border border-border px-3">
             <Switch id="eligible-only" checked={eligibleOnly} onCheckedChange={setEligibleOnly} />
             <VisualElement as={Label} visualId="components-insights-coverage-tsx-Label-396-12" htmlFor="eligible-only" className="cursor-pointer text-xs font-normal text-muted-foreground">
               Eligible only
@@ -434,8 +434,8 @@ function Relief({
               size="sm"
               variant={c.eligible ? 'default' : 'outline'}
               className={cn(
-                'ml-auto h-11 sm:h-11 rounded-full px-3 text-xs font-normal',
-                !c.eligible && 'border-primary text-primary',
+                'ml-auto h-11 sm:h-11 rounded-lg px-3 text-xs font-normal',
+                !c.eligible && 'border-primary text-accent',
               )}
               disabled={assign.isPending}
               title={assign.isPending ? 'Assigning…' : 'Assign this person to the selected day'}

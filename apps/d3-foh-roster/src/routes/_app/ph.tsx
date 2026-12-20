@@ -118,7 +118,7 @@ function PhPage() {
         nav={<VisualScope visualId="routes--app-ph-tsx-RouteMonthNav-117-13"><RouteMonthNav ym={ym} /></VisualScope>}
         actions={
           <>
-            <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-120-12" className="h-9 rounded-full px-5 text-xs font-normal" onClick={() => setLieuOpen(true)}>
+            <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-120-12" className="h-9 rounded-lg px-5 text-xs font-normal" onClick={() => setLieuOpen(true)}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Ledger entry
             </VisualElement>
@@ -162,7 +162,7 @@ function PhPage() {
               setSort(null);
               setSearch({ filter: undefined, status: undefined, q: undefined });
             }}
-            className="h-9 rounded-full px-4 text-sm font-normal text-primary hover:bg-primary/5"
+            className="h-9 rounded-lg px-4 text-sm font-normal text-accent hover:bg-primary/5"
           >
             Reset ({visibleRows.length}/{rows.length})
           </VisualElement>
@@ -377,17 +377,17 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           placeholder="Holiday name"
           value={name}
           onChange={e => setName(e.target.value)}
-          className="h-9 w-56 rounded-full px-4"
+          className="h-9 w-56 rounded-lg px-4"
         />
         <VisualElement as="input" visualId="routes--app-ph-tsx-input-381-8"
           type="date"
           value={date}
           onChange={e => setDate(e.target.value)}
-          className="h-9 rounded-full border border-border bg-background px-4 text-sm"
+          className="h-9 rounded-lg border border-border bg-background px-4 text-sm"
         />
         <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-387-8"
           variant="outline"
-          className="h-9 rounded-full border-primary px-5 text-sm font-normal text-primary hover:bg-primary/5"
+          className="h-9 rounded-lg border-primary px-5 text-sm font-normal text-accent hover:bg-primary/5"
           disabled={!name || !date || add.isPending}
           title={!name || !date ? 'Enter a name and a date' : undefined}
           onClick={() =>
@@ -422,7 +422,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
             />
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-422-12" className="flex flex-wrap items-center gap-2">
               <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-423-14"
-                className="h-9 rounded-full px-5 text-sm font-normal"
+                className="h-9 rounded-lg px-5 text-sm font-normal"
                 disabled={parsed.length === 0 || imp.isPending}
                 title={parsed.length === 0 ? 'Paste at least one line with a date in it' : undefined}
                 onClick={() => imp.mutate(undefined, { onSuccess: () => setBulk('') })}
@@ -450,17 +450,17 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           }
           placeholder="GB"
           aria-label="Country code, two letters"
-          className="h-11 sm:h-9 w-16 rounded-full px-3 text-center font-mono text-xs uppercase"
+          className="h-11 sm:h-9 w-16 rounded-lg px-3 text-center font-mono text-xs uppercase"
         />
         <VisualElement as={Input} type="number" inputMode="numeric" autoComplete="off" visualId="routes--app-ph-tsx-Input-454-8"
           value={year}
           onChange={e => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))}
           aria-label="Year"
-          className="h-11 sm:h-9 w-20 rounded-full px-3 text-center font-mono text-xs"
+          className="h-11 sm:h-9 w-20 rounded-lg px-3 text-center font-mono text-xs"
         />
         <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-460-8"
           variant="outline"
-          className="h-11 sm:h-9 rounded-full px-4 text-xs font-normal"
+          className="h-11 sm:h-9 rounded-lg px-4 text-xs font-normal"
           disabled={!/^[A-Z]{2}$/.test(country) || year.length !== 4 || feed.isPending}
           title={
             !/^[A-Z]{2}$/.test(country)

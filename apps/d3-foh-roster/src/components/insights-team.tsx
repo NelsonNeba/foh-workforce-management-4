@@ -117,7 +117,7 @@ export function TeamPanel({
   );
 
   const pending = o.pending.leave + o.pending.swaps;
-  const action = 'block min-h-11 text-left text-primary hover:underline';
+  const action = 'block min-h-11 text-left text-accent hover:underline';
   const fold = 'rounded-lg border border-border bg-card px-3 text-sm';
   const summary = 'cursor-pointer py-3 font-semibold';
   return (
@@ -190,7 +190,7 @@ export function TeamPanel({
               Rest breaches · {o.kpis.restBreaches} · View this month’s fatigue flags →
             </VisualElement>
             <Link
-              className="flex min-h-11 items-center text-primary"
+              className="flex min-h-11 items-center text-accent"
               to="/daily"
               search={{ approvals: true }}
               hash="approvals"
@@ -203,7 +203,7 @@ export function TeamPanel({
               <VisualElement as="summary" visualId="components-insights-team-tsx-summary-202-14" className={summary}>Shortfall dates</VisualElement>
               <VisualElement as="div" visualId="components-insights-team-tsx-div-203-14" className="flex flex-wrap">
                 {o.upcoming.shortDays.map(d => (
-                  <VisualElement as="button" visualId="components-insights-team-tsx-button-205-18" visualInstance={d} key={d} className="min-h-11 px-2 text-xs text-primary" onClick={() => open('cover', d)}>
+                  <VisualElement as="button" visualId="components-insights-team-tsx-button-205-18" visualInstance={d} key={d} className="min-h-11 px-2 text-xs text-accent" onClick={() => open('cover', d)}>
                     {d}
                   </VisualElement>
                 ))}

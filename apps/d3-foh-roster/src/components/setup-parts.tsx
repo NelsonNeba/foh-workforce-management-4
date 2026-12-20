@@ -190,10 +190,10 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
             variant={missingPatternOnly ? 'default' : 'outline'}
             onClick={() => setMissingPatternOnly(v => !v)}
             className={cn(
-              'h-9 rounded-full px-3.5 text-xs font-normal',
+              'h-9 rounded-lg px-3.5 text-xs font-normal',
               !missingPatternOnly && missingPatternCount > 0
                 ? 'border-warning-border text-warning hover:bg-warning-subtle'
-                : !missingPatternOnly && 'border-primary text-primary hover:bg-primary/5',
+                : !missingPatternOnly && 'border-primary text-accent hover:bg-primary/5',
             )}
           >
             <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
@@ -212,13 +212,13 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 setQ('');
                 setSort(null);
               }}
-              className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+              className="h-9 rounded-lg px-3 text-xs font-normal text-accent hover:bg-primary/5"
             >
               Reset ({list.length}/{allStaff.length})
             </VisualElement>
           )}
         </VisualElement>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-220-8" className="h-9 rounded-full px-4 text-xs font-normal" onClick={() => setEdit({})}>
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-220-8" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={() => setEdit({})}>
           <Plus className="mr-1.5 h-3.5 w-3.5" />
           Add staff
         </VisualElement>
@@ -292,7 +292,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                           s.skills.map(sk => (
                             <VisualElement as="span" visualId="components-setup-parts-tsx-span-292-28" visualInstance={sk}
                               key={sk}
-                              className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary"
+                              className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-accent"
                             >
                               {sk}
                             </VisualElement>
@@ -402,7 +402,7 @@ function StaffProfileDrawer({
               <SheetTitle className="mt-0.5 text-xl font-semibold">{staff.name}</SheetTitle>
               <VisualElement as="p" visualId="components-setup-parts-tsx-p-402-14" className="text-xs text-muted-foreground">{staff.role || 'FOH Team Member'}</VisualElement>
             </VisualElement>
-            <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-404-12" size="sm" variant="outline" className="h-11 sm:h-9 rounded-full px-3 text-xs" onClick={onEdit}>
+            <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-404-12" size="sm" variant="outline" className="h-11 sm:h-9 rounded-lg px-3 text-xs" onClick={onEdit}>
               <Pencil className="mr-1 h-3 w-3" /> Edit
             </VisualElement>
           </VisualElement>
@@ -424,12 +424,12 @@ function StaffProfileDrawer({
 
           <VisualElement as="section" visualId="components-setup-parts-tsx-section-424-10" className="rounded-lg border border-border bg-card p-3.5 space-y-2">
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-425-12" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <Award className="h-3.5 w-3.5 text-primary" /> Skills & Certifications
+              <Award className="h-3.5 w-3.5 text-accent" /> Skills & Certifications
             </VisualElement>
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-428-12" className="flex flex-wrap gap-1.5">
               {staff.skills.length > 0 ? (
                 staff.skills.map(sk => (
-                  <VisualElement as="span" visualId="components-setup-parts-tsx-span-431-18" visualInstance={sk} key={sk} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                  <VisualElement as="span" visualId="components-setup-parts-tsx-span-431-18" visualInstance={sk} key={sk} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
                     {sk}
                   </VisualElement>
                 ))
@@ -451,7 +451,7 @@ function StaffProfileDrawer({
 
           <VisualElement as="section" visualId="components-setup-parts-tsx-section-451-10" className="rounded-lg border border-border bg-card p-3.5 space-y-1.5">
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-452-12" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <ShieldAlert className="h-3.5 w-3.5 text-primary" /> Contact & Profile Details
+              <ShieldAlert className="h-3.5 w-3.5 text-accent" /> Contact & Profile Details
             </VisualElement>
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-455-12">
               <VisualElement as="span" visualId="components-setup-parts-tsx-span-456-14" className="text-muted-foreground">Email:</VisualElement> <VisualElement as="span" visualId="components-setup-parts-tsx-span-456-68" className="font-mono">{staff.email || '—'}</VisualElement>
@@ -787,7 +787,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
         </VisualElement>
         <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-782-8"
           variant="outline"
-          className="h-11 sm:h-9 rounded-full border-primary px-3 text-xs font-normal text-primary hover:bg-primary/5"
+          className="h-11 sm:h-9 rounded-lg border-primary px-3 text-xs font-normal text-accent hover:bg-primary/5"
           onClick={() => setOpen(o => !o)}
         >
           <Plus className="mr-1 h-3 w-3" /> {open ? 'Close' : 'Add line'}
@@ -937,7 +937,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
           </VisualElement>
           <VisualScope visualId="components-setup-parts-tsx-SearchInput-932-10"><SearchInput value={q} onChange={setQ} placeholder="Search code or label…" /></VisualScope>
         </VisualElement>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-934-8" className="h-9 rounded-full px-4 text-xs font-normal" onClick={() => setEdit({})}>
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-934-8" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={() => setEdit({})}>
           <Plus className="mr-1.5 h-3.5 w-3.5" />
           Add code
         </VisualElement>

@@ -311,7 +311,7 @@ function AnalyticsPage() {
           <VisualElement as="td" visualId="routes--app-analytics-tsx-td-310-10" className="sticky left-0 bg-card px-2">
             <VisualElement as="button" visualId="routes--app-analytics-tsx-button-311-12"
               aria-expanded={show}
-              className="min-h-9 text-left font-semibold text-primary"
+              className="min-h-9 text-left font-semibold text-accent"
               onClick={() => setExpanded(show ? null : id)}
             >
               {show ? '−' : '+'} {row.s.name} <VisualElement as="span" visualId="routes--app-analytics-tsx-span-316-46" className="font-normal text-muted-foreground">{row.s.department}</VisualElement>
@@ -351,7 +351,7 @@ function AnalyticsPage() {
               {([30, 90] as const).map(d => (
                 <VisualElement as="button" visualId="routes--app-analytics-tsx-button-351-16" visualInstance={d}
                   key={d}
-                  className="min-h-11 rounded-full px-3 text-xs aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  className="min-h-11 rounded-lg px-3 text-xs aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                   aria-pressed={period === d}
                   onClick={() => setSearch({ days: d })}
                 >
@@ -379,19 +379,19 @@ function AnalyticsPage() {
           <TabsList className="h-auto max-w-full flex-wrap rounded-full border border-border bg-card p-0.5">
             <TabsTrigger
               value="overview"
-              className="min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-lg px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Overview
             </TabsTrigger>
             <TabsTrigger
               value="totals"
-              className="min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-lg px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Totals
             </TabsTrigger>
             <TabsTrigger
               value="compliance"
-              className="min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-lg px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Compliance
               {(attention.length > 0 || violationCount > 0) && (
@@ -402,7 +402,7 @@ function AnalyticsPage() {
             </TabsTrigger>
             <TabsTrigger
               value="coverage"
-              className="min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-lg px-1 sm:px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Coverage
             </TabsTrigger>
@@ -424,10 +424,10 @@ function AnalyticsPage() {
                     aria-pressed={flaggedOnly}
                     onClick={() => setSearch({ issue: undefined, flaggedOnly: !flaggedOnly ? true : undefined })}
                     className={cn(
-                      'min-h-11 rounded-full px-3.5 text-xs font-normal',
+                      'min-h-11 rounded-lg px-3.5 text-xs font-normal',
                       activeFlagCount > 0
                         ? 'border-destructive text-destructive hover:bg-destructive/5'
-                        : 'border-primary text-primary hover:bg-primary/5',
+                        : 'border-primary text-accent hover:bg-primary/5',
                       flaggedOnly && 'bg-destructive/10 font-semibold',
                     )}
                   >
@@ -443,7 +443,7 @@ function AnalyticsPage() {
                         setAuditSort(null);
                         setSearch({ issue: undefined, filter: undefined, q: undefined, flaggedOnly: undefined });
                       }}
-                      className="h-9 min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal text-primary hover:bg-primary/5"
+                      className="h-9 min-h-11 rounded-lg px-1 sm:px-3 text-xs font-normal text-accent hover:bg-primary/5"
                     >
                       Reset ({baseFiltered.length}/{allRows.length})
                     </VisualElement>
@@ -569,7 +569,7 @@ function AnalyticsPage() {
             {(Object.keys(views) as (typeof report)[]).map(v => (
               <VisualElement as="button" visualId="routes--app-analytics-tsx-button-569-14" visualInstance={v}
                 key={v}
-                className="min-h-11 rounded-full px-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                className="min-h-11 rounded-lg px-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                 aria-pressed={v === report}
                 onClick={() => {
                   setTotalsSort(null);
@@ -804,7 +804,7 @@ function AnalyticsPage() {
                   {attention.map(st => (
                     <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-804-20" visualInstance={st.date} key={st.date} className="border-t border-border">
                       <VisualElement as="td" visualId="routes--app-analytics-tsx-td-805-22" className="px-4 py-1.5 font-semibold">
-                        <VisualElement as="button" visualId="routes--app-analytics-tsx-button-806-24" className="min-h-11 text-primary" onClick={() => goDate(st.date)}>
+                        <VisualElement as="button" visualId="routes--app-analytics-tsx-button-806-24" className="min-h-11 text-accent" onClick={() => goDate(st.date)}>
                           {shortDate(st.date)}
                         </VisualElement>
                       </VisualElement>

@@ -193,7 +193,7 @@ function RulesTab({ rota }: { rota: Rota }) {
       </VisualElement>
       {invalid && <VisualElement as="p" role="alert" visualId="routes--app-setup-tsx-p-192-18" className="text-xs text-destructive">Every value must be a number of 0 or more.</VisualElement>}
       <VisualElement as={Button} visualId="routes--app-setup-tsx-Button-193-6"
-        className="h-9 rounded-full px-6 text-sm font-normal"
+        className="h-9 rounded-lg px-6 text-sm font-normal"
         disabled={invalid || save.isPending}
         title={invalid ? 'Every value must be a number of 0 or more' : undefined}
         onClick={() => save.mutate(undefined)}
@@ -238,10 +238,10 @@ function AccessTab() {
           placeholder="manager@example.com"
           value={email}
           onChange={e => setEmail(e.target.value)}
-          className="h-9 max-w-xs rounded-full px-4"
+          className="h-9 max-w-xs rounded-lg px-4"
         />
         <VisualElement as={Button} visualId="routes--app-setup-tsx-Button-241-8"
-          className="h-9 rounded-full px-5 text-sm font-normal"
+          className="h-9 rounded-lg px-5 text-sm font-normal"
           disabled={!valid || add.isPending}
           title={!valid ? 'Enter a full email address' : undefined}
           onClick={() => add.mutate()}

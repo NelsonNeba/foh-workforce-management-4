@@ -160,11 +160,11 @@ export function SortableHeader<K extends string>({
         onClick={() => onSort(nextSort(sort, sortKey, defaultDir))}
         className={cn(
           'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors hover:bg-background/80 hover:text-foreground active:opacity-70',
-          active && 'font-semibold text-primary',
+          active && 'font-semibold text-accent',
         )}
       >
         <VisualElement as="span" visualId="components-bits-tsx-span-165-8">{label}</VisualElement>
-        <Icon className={cn('h-3 w-3 shrink-0', active ? 'text-primary' : 'opacity-45')} />
+        <Icon className={cn('h-3 w-3 shrink-0', active ? 'text-accent' : 'opacity-45')} />
       </VisualElement>
     </VisualElement>
   );
@@ -568,7 +568,7 @@ export function SectionFilter({
           aria-pressed={value === o}
           onClick={() => onChange(o)}
           className={cn(
-            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            'h-11 whitespace-nowrap rounded-lg px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
             value === o
               ? 'bg-primary font-normal text-primary-foreground'
               : 'font-normal text-muted-foreground hover:text-foreground',

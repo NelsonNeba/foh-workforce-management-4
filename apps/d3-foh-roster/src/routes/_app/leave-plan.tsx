@@ -64,7 +64,7 @@ function LeavePlanPage() {
         title="Leave Plan"
         subtitle="Assign the months each person may take annual leave in. A number caps that month; a blank cap means the month is open. No cell means they cannot book it."
         nav={
-          <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-66-10" className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
+          <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-66-10" className="flex h-9 items-center rounded-lg border border-border bg-card px-0.5">
             <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-67-12"
               variant="ghost"
               aria-label="Previous year"
@@ -128,8 +128,8 @@ function LeavePlanPage() {
                             'h-9 w-full min-w-[34px] rounded text-xs font-mono tabular-nums transition-colors',
                             entry
                               ? entry.days == null
-                                ? 'bg-primary/10 text-primary hover:bg-primary/20'
-                                : 'bg-primary/15 font-semibold text-primary hover:bg-primary/25'
+                                ? 'bg-primary/10 text-accent hover:bg-primary/20'
+                                : 'bg-primary/15 font-semibold text-accent hover:bg-primary/25'
                               : 'text-muted-foreground/40 hover:bg-muted',
                           )}
                         >
@@ -268,7 +268,7 @@ function PlanDialog({
           {entry ? (
             <VisualScope visualId="routes--app-leave-plan-tsx-ConfirmButton-268-12"><ConfirmButton
               variant="ghost"
-              className="h-11 rounded-full px-3 text-xs font-normal text-destructive hover:bg-destructive/5 sm:h-9"
+              className="h-11 rounded-lg px-3 text-xs font-normal text-destructive hover:bg-destructive/5 sm:h-9"
               disabled={remove.isPending}
               title="Remove this month from the plan?"
               description="The month is deleted for this person and they will not be able to book it. Other months are untouched."

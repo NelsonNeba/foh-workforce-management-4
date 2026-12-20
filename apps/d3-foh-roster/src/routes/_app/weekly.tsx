@@ -109,7 +109,7 @@ function WeeklyPage() {
         title="Weekly Roster"
         subtitle={`${VENUE_NAME} · Week of ${shortDate(week)} – ${shortDate(days[6])}`}
         nav={
-          <VisualElement as="div" visualId="routes--app-weekly-tsx-div-111-10" className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
+          <VisualElement as="div" visualId="routes--app-weekly-tsx-div-111-10" className="flex h-9 items-center rounded-lg border border-border bg-card px-0.5">
             <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-112-12"
               variant="ghost"
               aria-label="Previous week"
@@ -139,7 +139,7 @@ function WeeklyPage() {
               <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-138-14"
                 variant="outline"
                 onClick={() => navigate({ to: '.', search: prev => ({ ...prev, week: thisWeek }) })}
-                className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
+                className="h-9 rounded-lg border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5"
               >
                 <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> This week
               </VisualElement>
@@ -162,10 +162,10 @@ function WeeklyPage() {
           aria-pressed={issuesOnly}
           onClick={() => setSearch({ issuesOnly: !issuesOnly ? true : undefined })}
           className={cn(
-            'h-9 rounded-full px-3.5 text-xs font-normal',
+            'h-9 rounded-lg px-3.5 text-xs font-normal',
             flaggedCount > 0
               ? 'border-destructive text-destructive hover:bg-destructive/5'
-              : 'border-primary text-primary hover:bg-primary/5',
+              : 'border-primary text-accent hover:bg-primary/5',
             issuesOnly && 'bg-destructive/10 font-semibold',
           )}
         >
@@ -177,7 +177,7 @@ function WeeklyPage() {
             type="button"
             variant="ghost"
             onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined })}
-            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+            className="h-9 rounded-lg px-3 text-xs font-normal text-accent hover:bg-primary/5"
           >
             Reset ({visibleStaff.length}/{allStaff.length})
           </VisualElement>
