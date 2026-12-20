@@ -143,6 +143,8 @@ function useTheme() {
  *  leaves the schedule grid and the content the room, and hover/focus peek shows the labels without
  *  pinning anything. Explicit choices ('open' / 'collapsed') persist per device like the theme and win,
  *  so pinning it open keeps it open. */
+/** Collapsed rail width: wide enough for the avatar and a truncated email under it (68px showed neither). */
+const RAIL_WIDTH = 96;
 function useCollapsed() {
   const [pref, setPref] = useState<'open' | 'collapsed' | null>(() => {
     try {
@@ -388,7 +390,7 @@ function Layout() {
       {/* Desktop sidebar (>= lg). Collapsed = the 68px rail; hover or focus peeks it open as an overlay
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
-        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? 68 : 'var(--nav-width, 208px)' }}
+        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 208px)' }}
         className="hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen"
         onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
         onPointerLeave={() => setPeek(false)}
@@ -401,7 +403,7 @@ function Layout() {
             collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
             collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
-          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : 68) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
+          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
         >
           <div className={cn('flex items-center border-b border-white/10 py-4', showFull ? 'justify-between px-4' : 'flex-col gap-2 px-2')}>
             <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
@@ -428,7 +430,15 @@ function Layout() {
                 <div className="flex shrink-0 items-center">{footerIcons}</div>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-0.5">{footerIcons}</div>
+              <div className="flex flex-col items-center gap-0.5">
+                <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-[11px] font-semibold uppercase text-primary-foreground">
+                  {(me.email?.[0] ?? 'U').toUpperCase()}
+                </div>
+                <div className="w-full truncate text-center text-[10px] leading-tight text-white/70" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
+                  {me.email}
+                </div>
+                {footerIcons}
+              </div>
             )}
           </div>
         </div>
