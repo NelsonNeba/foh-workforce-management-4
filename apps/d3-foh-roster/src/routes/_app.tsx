@@ -159,13 +159,13 @@ function useCollapsed() {
   return { collapsed, toggle };
 }
 
-function SignOutButton({ className }: { className?: string }) {
+function SignOutButton({ className, iconOnly = false }: { className?: string; iconOnly?: boolean }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <button type="button" className={className}>
+        <button type="button" className={className} title={iconOnly ? 'Sign out' : undefined} aria-label={iconOnly ? 'Sign out' : undefined}>
           <LogOut className="h-3.5 w-3.5 shrink-0" />
-          <span>Sign out</span>
+          <span className={iconOnly ? 'sr-only' : undefined}>Sign out</span>
         </button>
       </AlertDialogTrigger>
       <AlertDialogContent className="rounded-lg">
@@ -242,20 +242,23 @@ function Layout() {
        {to:'/me',label:'Reviews',icon:ClipboardCheck,view:'reviews'},
       ];
 
-  const renderNavLinks = (isCollapsed: boolean, onSelect?: () => void) => {
+  // includeSelfService: the desktop sidebar moves My Shifts into its footer icon row, so it is left out
+  // of the grouped list there; the phone drawer still lists it under Self-Service. Home has no heading -
+  // one row does not need a label above it.
+  const renderNavLinks = (isCollapsed: boolean, onSelect?: () => void, includeSelfService = true) => {
     const groups = me.isAdmin
       ? effectiveNav?.configured
         ? [{label:'Navigation',items:configuredItems.filter(item=>!navConfig.hidden.includes(item.id)).sort((a,b)=>navOrder(a.id)-navOrder(b.id))}]
-        : [{label:'Overview',items:[HOME_ITEM]},...ADMIN_GROUPS,{label:'Self-Service',items:[ALL_ITEMS[ALL_ITEMS.length-1]]}]
-      : [{label:'Overview',items:[HOME_ITEM]},{label:'Self-Service',items:mobileQuickTabs}];
-    return <div className="space-y-5">{groups.map(group=><div key={group.label}>
-      {!isCollapsed&&<div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">{group.label}</div>}
+        : [{label:'',items:[HOME_ITEM]},...ADMIN_GROUPS,...(includeSelfService?[{label:'Self-Service',items:[ALL_ITEMS[ALL_ITEMS.length-1]]}]:[])]
+      : [{label:'',items:[HOME_ITEM]},{label:'Self-Service',items:mobileQuickTabs}];
+    return <div className="space-y-3">{groups.map(group=><div key={group.label||'home'}>
+      {!isCollapsed&&group.label&&<div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">{group.label}</div>}
       <div className="space-y-0.5">{group.items.map(item=>{
         const active=(item.to==='/'?path==='/':path.startsWith(item.to))&&(!item.view||meView===item.view);
         const Icon=item.icon;
         return <Link key={item.to+item.label} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
           aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
-          className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[38px]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
+          className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[36px]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
           <Icon className={cn('h-4 w-4 shrink-0',active?'text-accent':'text-white/60 group-hover:text-white')} style={{color:navConfig.color}}/>
           {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
           {!isCollapsed&&active&&<span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary"/>}
@@ -283,6 +286,26 @@ function Layout() {
         <div className="text-xs text-white/55">{me.isAdmin ? 'Manager' : 'FOH Staff'}</div>
       </div>
     </div>
+  );
+  // Desktop sidebar footer: one 36px row - compact identity block plus My Shifts (managers), theme and
+  // sign out as icon buttons - instead of an identity block with two full-width rows underneath (144px
+  // to 52px). Collapsed, the icons stack in the rail. The phone drawer keeps the full-width buttons.
+  const iconBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors';
+  const myShiftsActive = path.startsWith('/me');
+  const footerIcons = (
+    <>
+      {me.isAdmin && (
+        <Link to="/me" title="My Shifts" aria-label="My Shifts" aria-current={myShiftsActive ? 'page' : undefined}
+          className={cn(iconBtn, myShiftsActive ? 'bg-white text-secondary' : 'text-white/75 hover:bg-white/10 hover:text-white')}>
+          <Smartphone className="h-4 w-4" />
+        </Link>
+      )}
+      <button type="button" onClick={toggleTheme} title={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+        className={cn(iconBtn, 'text-white/75 hover:bg-white/10 hover:text-white')}>
+        {dark ? <Sun className="h-4 w-4 shrink-0" /> : <Moon className="h-4 w-4 shrink-0" />}
+      </button>
+      <SignOutButton iconOnly className={cn(iconBtn, 'text-white/75 hover:bg-white/10 hover:text-white')} />
+    </>
   );
 
   return (
@@ -342,15 +365,24 @@ function Layout() {
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </button>
         </div>
-        <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(collapsed)}</nav>
-        <div className={cn('space-y-1 border-t border-white/10 py-3', collapsed ? 'px-2' : 'px-3')}>
-          {!collapsed && <div className="px-1 pb-2">{userBlock}</div>}
-          <button type="button" onClick={toggleTheme} title={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className={cn('flex h-9 w-full items-center rounded-lg text-sm font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white', collapsed ? 'justify-center px-0' : 'gap-2.5 px-3')}>
-            {dark ? <Sun className="h-4 w-4 shrink-0" /> : <Moon className="h-4 w-4 shrink-0" />}
-            {!collapsed && <span>{dark ? 'Light theme' : 'Dark theme'}</span>}
-          </button>
-          <SignOutButton className={cn('flex h-9 w-full items-center rounded-lg text-sm font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white', collapsed ? 'justify-center px-0' : 'gap-2.5 px-3')} />
+        <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(collapsed, undefined, false)}</nav>
+        <div className={cn('border-t border-white/10 py-2', collapsed ? 'px-2' : 'px-2.5')}>
+          {collapsed ? (
+            <div className="flex flex-col items-center gap-0.5">{footerIcons}</div>
+          ) : (
+            <div className="flex items-center gap-1">
+              <div className="flex min-w-0 flex-1 items-center gap-2" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
+                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold uppercase text-primary-foreground">
+                  {(me.email?.[0] ?? 'U').toUpperCase()}
+                </div>
+                <div className="min-w-0 leading-tight">
+                  <div className="truncate text-xs font-medium text-white">{me.email}</div>
+                  <div className="text-[10px] leading-tight text-white/55">{me.isAdmin ? 'Manager' : 'FOH Staff'}</div>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center">{footerIcons}</div>
+            </div>
+          )}
         </div>
       </aside>
 
