@@ -139,10 +139,10 @@ function useTheme() {
   return { dark, toggle };
 }
 
-/** Sidebar width. Explicit choices ('open' / 'collapsed') persist per device like the theme and win;
- *  with nothing stored the rail is the default below 1280px, where a 240px sidebar squeezed the schedule
- *  grid and the nav overflowed a 768px-tall laptop. */
-const SIDEBAR_AUTO_QUERY = '(max-width: 1279px)';
+/** Sidebar width. The rail is the default at every width (the user's call, 20 Dec 2026): the 68px rail
+ *  leaves the schedule grid and the content the room, and hover/focus peek shows the labels without
+ *  pinning anything. Explicit choices ('open' / 'collapsed') persist per device like the theme and win,
+ *  so pinning it open keeps it open. */
 function useCollapsed() {
   const [pref, setPref] = useState<'open' | 'collapsed' | null>(() => {
     try {
@@ -152,20 +152,7 @@ function useCollapsed() {
       return null;
     }
   });
-  const [narrow, setNarrow] = useState(() => {
-    try {
-      return window.matchMedia(SIDEBAR_AUTO_QUERY).matches;
-    } catch {
-      return false;
-    }
-  });
-  useEffect(() => {
-    const mq = window.matchMedia(SIDEBAR_AUTO_QUERY);
-    const onChange = () => setNarrow(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  const collapsed = pref ? pref === 'collapsed' : narrow;
+  const collapsed = pref ? pref === 'collapsed' : true;
   const toggle = () => {
     const next = collapsed ? 'open' : 'collapsed';
     try {
