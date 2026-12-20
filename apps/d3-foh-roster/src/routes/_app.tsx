@@ -390,7 +390,7 @@ function Layout() {
       {/* Desktop sidebar (>= lg). Collapsed = the 68px rail; hover or focus peeks it open as an overlay
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
-        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 208px)' }}
+        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 232px)' }}
         className="hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen"
         onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
         onPointerLeave={() => setPeek(false)}
@@ -403,7 +403,7 @@ function Layout() {
             collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
             collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
-          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
+          style={{ width: collapsed ? (peek ? 'var(--nav-width, 232px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
         >
           <div className={cn('flex items-center border-b border-white/10 py-4', showFull ? 'justify-between px-4' : 'flex-col gap-2 px-2')}>
             <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
@@ -417,17 +417,19 @@ function Layout() {
           <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(!showFull, undefined, false)}</nav>
           <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2.5' : 'px-2')}>
             {showFull ? (
-              <div className="flex items-center gap-1">
-                <div className="flex min-w-0 flex-1 items-center gap-2" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
+              <div className="space-y-1">
+                {/* Expanded: the identity gets its own row so the email prints in full (the icon row
+                    squeezed it to a few characters when they shared one line). */}
+                <div className="flex min-w-0 items-center gap-2 px-0.5" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
                   <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-xs font-semibold uppercase text-primary-foreground">
                     {(me.email?.[0] ?? 'U').toUpperCase()}
                   </div>
-                  <div className="min-w-0 leading-tight">
+                  <div className="min-w-0 flex-1 leading-tight">
                     <div className="truncate text-xs font-medium text-white">{me.email}</div>
                     <div className="text-[10px] leading-tight text-white/55">{me.isAdmin ? 'Manager' : 'FOH Staff'}</div>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center">{footerIcons}</div>
+                <div className="flex items-center gap-0.5">{footerIcons}</div>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-0.5">
