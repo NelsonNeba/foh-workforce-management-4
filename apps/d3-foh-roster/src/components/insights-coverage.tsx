@@ -180,7 +180,7 @@ export function CoveragePanel({
                             className={cn(
                               'whitespace-nowrap py-0.5 pr-2 font-semibold',
                               rota.isHoliday(s.date) && 'text-warning',
-                              isSelected && 'text-accent',
+                              isSelected && 'text-primary',
                             )}
                           >
                             <VisualElement as="button" visualId="components-insights-coverage-tsx-button-185-28"
@@ -247,7 +247,7 @@ export function CoveragePanel({
               {selectedDate !== today && (
                 <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-247-16"
                   variant="outline"
-                  className="h-11 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5"
+                  className="h-11 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
                   onClick={() => selectDate(today)}
                 >
                   <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Today
@@ -435,7 +435,7 @@ function Relief({
               variant={c.eligible ? 'default' : 'outline'}
               className={cn(
                 'ml-auto h-11 sm:h-11 rounded-full px-3 text-xs font-normal',
-                !c.eligible && 'border-primary text-accent',
+                !c.eligible && 'border-primary text-primary',
               )}
               disabled={assign.isPending}
               title={assign.isPending ? 'Assigning…' : 'Assign this person to the selected day'}

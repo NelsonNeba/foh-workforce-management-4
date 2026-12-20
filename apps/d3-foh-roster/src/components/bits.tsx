@@ -160,11 +160,11 @@ export function SortableHeader<K extends string>({
         onClick={() => onSort(nextSort(sort, sortKey, defaultDir))}
         className={cn(
           'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors hover:bg-background/80 hover:text-foreground active:opacity-70',
-          active && 'font-semibold text-accent',
+          active && 'font-semibold text-primary',
         )}
       >
         <VisualElement as="span" visualId="components-bits-tsx-span-165-8">{label}</VisualElement>
-        <Icon className={cn('h-3 w-3 shrink-0', active ? 'text-accent' : 'opacity-45')} />
+        <Icon className={cn('h-3 w-3 shrink-0', active ? 'text-primary' : 'opacity-45')} />
       </VisualElement>
     </VisualElement>
   );
@@ -189,14 +189,14 @@ export function PageHeader({
   // Phone: one row - a 15px title and the time stepper beside it, no subtitle. Desktop keeps the
   // 22/26px title with its subtitle. The subtitle was 1–3 lines of grey explanation on every screen.
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-191-4" data-foh-element={element} style={style} className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
+    <VisualElement as="div" visualId="components-bits-tsx-div-191-4" data-foh-element={element} style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
       <VisualElement as="div" visualId="components-bits-tsx-div-192-6" className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:items-end sm:gap-x-3 sm:gap-y-2">
         <VisualElement as="div" visualId="components-bits-tsx-div-193-8" className="min-w-0 flex-1 sm:flex-none">
-          <VisualElement as="h1" visualId="components-bits-tsx-h1-194-10" data-foh-element="page-title" className="truncate font-display text-2xl leading-tight text-foreground sm:whitespace-normal sm:text-3xl lg:text-[34px]">
+          <VisualElement as="h1" visualId="components-bits-tsx-h1-194-10" data-foh-element="page-title" className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
             {title}
           </VisualElement>
           {subtitle && (
-            <VisualElement as="p" visualId="components-bits-tsx-p-198-12" className="mt-1 hidden text-sm leading-relaxed text-muted-foreground sm:block">
+            <VisualElement as="p" visualId="components-bits-tsx-p-198-12" className="mt-0.5 hidden text-xs font-normal leading-[1.4] tracking-[-0.016em] text-muted-foreground sm:block sm:text-sm">
               {subtitle}
             </VisualElement>
           )}
@@ -204,7 +204,7 @@ export function PageHeader({
         {nav && <VisualElement as="div" visualId="components-bits-tsx-div-203-16" className="shrink-0 print:hidden">{nav}</VisualElement>}
       </VisualElement>
       {actions && (
-        <VisualElement as="div" visualId="components-bits-tsx-div-206-8" className="no-scrollbar -mx-0.5 flex items-center gap-2 overflow-x-auto px-0.5 pb-0.5 print:hidden sm:flex-wrap sm:overflow-visible">
+        <VisualElement as="div" visualId="components-bits-tsx-div-206-8" className="no-scrollbar -mx-0.5 flex items-center gap-1.5 overflow-x-auto px-0.5 print:hidden sm:flex-wrap sm:overflow-visible sm:gap-2">
           {actions}
         </VisualElement>
       )}
@@ -215,7 +215,7 @@ export function PageHeader({
 /** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
 export function DayNav({ date, onChange }: { date: string; onChange: (d: string) => void }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-12 items-center rounded-full border border-border bg-card px-0.5 shadow-sm sm:h-10">
+    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-12 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
       <VisualElement as={Button} visualId="components-bits-tsx-Button-218-6"
         variant="ghost"
         size="icon"
@@ -225,7 +225,7 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
       >
         <ChevronLeft className="h-3.5 w-3.5" />
       </VisualElement>
-      <VisualElement as="span" visualId="components-bits-tsx-span-227-6" className="min-w-[120px] text-center text-sm font-semibold">{shortDate(date)}</VisualElement>
+      <VisualElement as="span" visualId="components-bits-tsx-span-227-6" className="min-w-[116px] text-center text-xs font-semibold tracking-[-0.014em]">{shortDate(date)}</VisualElement>
       <VisualElement as={Button} visualId="components-bits-tsx-Button-228-6"
         variant="ghost"
         size="icon"
@@ -241,7 +241,7 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
 
 export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: string) => void; full?: boolean }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-12 items-center rounded-full border border-border bg-card px-0.5 shadow-sm sm:h-10', full && 'w-full')}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-12 items-center rounded-full border border-border bg-card px-0.5 sm:h-9', full && 'w-full')}>
       <VisualElement as={Button} visualId="components-bits-tsx-Button-244-6"
         variant="ghost"
         size="icon"
@@ -253,7 +253,7 @@ export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: st
       </VisualElement>
       <VisualElement as="span" visualId="components-bits-tsx-span-253-6"
         className={cn(
-          'text-center text-sm font-semibold',
+          'text-center text-xs font-semibold tracking-[-0.014em]',
           full ? 'flex-1' : 'min-w-[116px] sm:min-w-[126px]',
         )}
       >
@@ -299,7 +299,7 @@ export function Segmented<T extends string>({
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-299-4"
       className={cn(
-        'no-scrollbar flex h-12 max-w-full shrink-0 items-center overflow-x-auto rounded-lg border border-border bg-muted/60 p-1 sm:h-10',
+        'no-scrollbar flex h-12 max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-border bg-card p-0.5 sm:h-9',
         gap && 'gap-0.5',
       )}
     >
@@ -310,8 +310,8 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            'h-10 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-all sm:h-8',
-            value === o.value ? 'bg-card text-foreground font-semibold shadow-sm ring-1 ring-border' : 'text-muted-foreground hover:text-foreground',
+            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] font-normal tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            value === o.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
           )}
         >
           {o.label}
@@ -407,7 +407,7 @@ export function SearchInput({
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-12 rounded-lg border-input bg-card pl-9 pr-8 text-base shadow-sm focus-visible:ring-2 focus-visible:ring-ring sm:h-10 sm:text-sm"
+        className="h-11 rounded-full border-border bg-card pl-8 pr-7 text-xs tracking-[-0.014em] focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
       />
       {value && (
         <VisualElement as="button" visualId="components-bits-tsx-button-411-8"
@@ -429,7 +429,7 @@ export function SearchInput({
  */
 export function Toolbar({ children, className, style, 'data-foh-element': element }: { children: ReactNode; className?: string; style?: React.CSSProperties; 'data-foh-element'?: string }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-430-4" data-foh-element={element} style={style} className={cn('mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-2.5 shadow-sm', className)}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-430-4" data-foh-element={element} style={style} className={cn('mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2', className)}>
       {children}
     </VisualElement>
   );
@@ -437,7 +437,7 @@ export function Toolbar({ children, className, style, 'data-foh-element': elemen
 
 /** A row of Stat tiles: two across on a phone, four from sm up. */
 export function StatRow({ children, className }: { children: ReactNode; className?: string }) {
-  return <VisualElement as="div" visualId="components-bits-tsx-div-438-9" className={cn('mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4', className)}>{children}</VisualElement>;
+  return <VisualElement as="div" visualId="components-bits-tsx-div-438-9" className={cn('mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4', className)}>{children}</VisualElement>;
 }
 
 export function Stat({
@@ -452,13 +452,13 @@ export function Stat({
   tone?: 'good' | 'bad' | 'warn';
 }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-453-4" className="flex h-full min-w-0 flex-col rounded-xl border border-border bg-card px-4 py-3.5 shadow-sm">
-      <VisualElement as="div" visualId="components-bits-tsx-div-454-6" className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground" title={label}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-453-4" className="flex h-full min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3">
+      <VisualElement as="div" visualId="components-bits-tsx-div-454-6" className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground" title={label}>
         {label}
       </VisualElement>
       <VisualElement as="div" visualId="components-bits-tsx-div-457-6"
         className={cn(
-          'mt-1.5 text-2xl font-bold leading-tight tracking-tight tabular-nums sm:text-[28px]',
+          'mt-1 font-mono text-xl font-semibold leading-tight tracking-[-0.02em] tabular-nums sm:text-2xl',
           tone === 'good' && 'text-success',
           tone === 'bad' && 'text-destructive',
           tone === 'warn' && 'text-warning',
@@ -497,7 +497,7 @@ export function ExportMenu({ items }: { items: { label: string; onSelect: () => 
       <DropdownMenuTrigger asChild>
         <VisualElement as={Button} visualId="components-bits-tsx-Button-496-8"
           variant="outline"
-          className="h-11 rounded-full border-border bg-card px-4 text-sm font-semibold text-foreground shadow-sm sm:h-10 print:hidden"
+          className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary print:hidden"
         >
           <Download className="mr-1.5 h-3.5 w-3.5" /> Export
           <ChevronDown className="ml-1 h-3 w-3 opacity-70" />
@@ -534,7 +534,7 @@ export function Pill({ children, tone }: { children: ReactNode; tone: 'good' | '
   return (
     <VisualElement as="span" visualId="components-bits-tsx-span-533-4"
       className={cn(
-        'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold',
+        'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide',
         tone === 'good' && 'bg-success-subtle text-success',
         tone === 'bad' && 'bg-danger-subtle text-danger',
         tone === 'warn' && 'bg-warning-subtle text-warning',

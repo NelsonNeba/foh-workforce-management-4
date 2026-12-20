@@ -293,7 +293,7 @@ function Layout() {
       <header className="sticky top-0 z-40 border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur supports-[backdrop-filter]:bg-card/85 print:hidden lg:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
         <div className="flex h-14 items-center gap-2 px-2 sm:px-4">
           <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-muted active:bg-muted">
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-foreground hover:bg-muted active:bg-muted">
             <Menu className="h-5 w-5" />
           </button>
           <Link to="/" className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -306,7 +306,7 @@ function Layout() {
           </Link>
           <div id="foh-header-slot" className="flex shrink-0 items-center gap-1" />
           <button type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground">
             {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
         </div>
@@ -324,7 +324,7 @@ function Layout() {
           </nav>
           <div className="space-y-3 border-t border-white/10 px-4 py-4 pb-safe">
             {userBlock}
-            <SignOutButton className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15" />
+            <SignOutButton className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white/10 px-3.5 text-sm font-semibold text-white hover:bg-white/15" />
             <div className="text-[10px] uppercase tracking-widest text-white/45">Build {BUILD}</div>
           </div>
         </SheetContent>
@@ -338,7 +338,7 @@ function Layout() {
             {brandMark}{!collapsed && brandText}
           </Link>
           <button type="button" onClick={toggleCollapsed} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white">
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white/60 hover:bg-white/10 hover:text-white">
             {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
           </button>
         </div>

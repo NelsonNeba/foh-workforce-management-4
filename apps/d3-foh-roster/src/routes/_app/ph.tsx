@@ -162,7 +162,7 @@ function PhPage() {
               setSort(null);
               setSearch({ filter: undefined, status: undefined, q: undefined });
             }}
-            className="h-9 rounded-full px-4 text-sm font-normal text-accent hover:bg-primary/5"
+            className="h-9 rounded-full px-4 text-sm font-normal text-primary hover:bg-primary/5"
           >
             Reset ({visibleRows.length}/{rows.length})
           </VisualElement>
@@ -387,7 +387,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
         />
         <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-387-8"
           variant="outline"
-          className="h-9 rounded-full border-primary px-5 text-sm font-normal text-accent hover:bg-primary/5"
+          className="h-9 rounded-full border-primary px-5 text-sm font-normal text-primary hover:bg-primary/5"
           disabled={!name || !date || add.isPending}
           title={!name || !date ? 'Enter a name and a date' : undefined}
           onClick={() =>
@@ -555,7 +555,7 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
                 type="date"
                 value={v.date}
                 onChange={e => setV({ ...v, date: e.target.value })}
-                className="h-9 w-full rounded-full border border-border bg-background px-2 text-sm"
+                className="h-9 w-full rounded-lg border border-border bg-background px-2 text-sm"
               />
             </VisualElement>
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-560-12" className="space-y-1.5">

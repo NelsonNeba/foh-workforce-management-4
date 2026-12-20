@@ -316,7 +316,7 @@ function SickPage() {
                 className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary active:opacity-70"
               >
                 <VisualElement as="span" visualId="routes--app-sick-tsx-span-317-16" className="font-semibold">{name(r.staffId)}</VisualElement> · {shortDate(r.from)}
-                {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-accent">Classify</VisualElement>
+                {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-primary">Classify</VisualElement>
               </VisualElement>
             ))}
           </VisualElement>
@@ -362,7 +362,7 @@ function SickPage() {
               setSort(null);
               setSearch({ status: undefined, evidence: undefined, q: undefined });
             }}
-            className="h-9 rounded-full px-3 text-xs font-normal text-accent hover:bg-primary/5"
+            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
           >
             Reset ({visibleEps.length}/{eps.length})
           </VisualElement>
@@ -425,7 +425,7 @@ function SickPage() {
                       href={c.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="ml-1 inline-flex text-accent"
+                      className="ml-1 inline-flex text-primary"
                       title={c.filename}
                     >
                       <FileCheck2 className="h-3.5 w-3.5" />
@@ -523,7 +523,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-522-14" className="text-xs">From</VisualElement>
               <VisualElement as="input" visualId="routes--app-sick-tsx-input-523-14"
                 type="date"
-                className="h-9 w-full rounded-full border border-border bg-background px-3 text-xs"
+                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
                 value={d.fromDate}
                 onChange={e => setD({ ...d, fromDate: e.target.value })}
               />
@@ -532,7 +532,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-531-14" className="text-xs">To</VisualElement>
               <VisualElement as="input" visualId="routes--app-sick-tsx-input-532-14"
                 type="date"
-                className="h-9 w-full rounded-full border border-border bg-background px-3 text-xs"
+                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
                 value={d.toDate}
                 onChange={e => setD({ ...d, toDate: e.target.value })}
               />

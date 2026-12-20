@@ -311,7 +311,7 @@ function AnalyticsPage() {
           <VisualElement as="td" visualId="routes--app-analytics-tsx-td-310-10" className="sticky left-0 bg-card px-2">
             <VisualElement as="button" visualId="routes--app-analytics-tsx-button-311-12"
               aria-expanded={show}
-              className="min-h-9 text-left font-semibold text-accent"
+              className="min-h-9 text-left font-semibold text-primary"
               onClick={() => setExpanded(show ? null : id)}
             >
               {show ? '−' : '+'} {row.s.name} <VisualElement as="span" visualId="routes--app-analytics-tsx-span-316-46" className="font-normal text-muted-foreground">{row.s.department}</VisualElement>
@@ -427,7 +427,7 @@ function AnalyticsPage() {
                       'min-h-11 rounded-full px-3.5 text-xs font-normal',
                       activeFlagCount > 0
                         ? 'border-destructive text-destructive hover:bg-destructive/5'
-                        : 'border-primary text-accent hover:bg-primary/5',
+                        : 'border-primary text-primary hover:bg-primary/5',
                       flaggedOnly && 'bg-destructive/10 font-semibold',
                     )}
                   >
@@ -443,7 +443,7 @@ function AnalyticsPage() {
                         setAuditSort(null);
                         setSearch({ issue: undefined, filter: undefined, q: undefined, flaggedOnly: undefined });
                       }}
-                      className="h-9 min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal text-accent hover:bg-primary/5"
+                      className="h-9 min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal text-primary hover:bg-primary/5"
                     >
                       Reset ({baseFiltered.length}/{allRows.length})
                     </VisualElement>
@@ -804,7 +804,7 @@ function AnalyticsPage() {
                   {attention.map(st => (
                     <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-804-20" visualInstance={st.date} key={st.date} className="border-t border-border">
                       <VisualElement as="td" visualId="routes--app-analytics-tsx-td-805-22" className="px-4 py-1.5 font-semibold">
-                        <VisualElement as="button" visualId="routes--app-analytics-tsx-button-806-24" className="min-h-11 text-accent" onClick={() => goDate(st.date)}>
+                        <VisualElement as="button" visualId="routes--app-analytics-tsx-button-806-24" className="min-h-11 text-primary" onClick={() => goDate(st.date)}>
                           {shortDate(st.date)}
                         </VisualElement>
                       </VisualElement>

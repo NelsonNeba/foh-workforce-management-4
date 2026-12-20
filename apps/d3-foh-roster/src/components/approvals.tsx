@@ -179,9 +179,9 @@ export function UnifiedApprovals({
           onClick={() => setExpanded(e => !e)}
           className="flex items-center gap-1.5 text-[0.857em] font-semibold uppercase tracking-wider text-foreground"
         >
-          <Inbox className="h-3.5 w-3.5 text-accent" />
+          <Inbox className="h-3.5 w-3.5 text-primary" />
           <VisualElement as="span" visualId="components-approvals-tsx-span-182-10">Requests awaiting approval ({totalCount})</VisualElement>
-          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-[0.857em] font-semibold text-accent">{expanded ? '▴' : '▾'}</VisualElement>
+          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-[0.857em] font-semibold text-primary">{expanded ? '▴' : '▾'}</VisualElement>
         </VisualElement>
 
         {expanded && (
@@ -262,7 +262,7 @@ export function UnifiedApprovals({
               >
                 <VisualElement as="div" visualId="components-approvals-tsx-div-262-16">
                   <VisualElement as="div" visualId="components-approvals-tsx-div-263-18" className="flex items-center justify-between gap-2">
-                    <VisualElement as="span" visualId="components-approvals-tsx-span-264-20" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-accent">
+                    <VisualElement as="span" visualId="components-approvals-tsx-span-264-20" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-primary">
                       <ArrowLeftRight className="h-3 w-3" /> {sw.type}
                     </VisualElement>
                     <VisualElement as="span" visualId="components-approvals-tsx-span-267-20" className="text-[0.857em] text-muted-foreground">{sw.requesterDept}</VisualElement>

@@ -193,7 +193,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
               'h-9 rounded-full px-3.5 text-xs font-normal',
               !missingPatternOnly && missingPatternCount > 0
                 ? 'border-warning-border text-warning hover:bg-warning-subtle'
-                : !missingPatternOnly && 'border-primary text-accent hover:bg-primary/5',
+                : !missingPatternOnly && 'border-primary text-primary hover:bg-primary/5',
             )}
           >
             <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
@@ -212,7 +212,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 setQ('');
                 setSort(null);
               }}
-              className="h-9 rounded-full px-3 text-xs font-normal text-accent hover:bg-primary/5"
+              className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
             >
               Reset ({list.length}/{allStaff.length})
             </VisualElement>
@@ -292,7 +292,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                           s.skills.map(sk => (
                             <VisualElement as="span" visualId="components-setup-parts-tsx-span-292-28" visualInstance={sk}
                               key={sk}
-                              className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-accent"
+                              className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary"
                             >
                               {sk}
                             </VisualElement>
@@ -424,12 +424,12 @@ function StaffProfileDrawer({
 
           <VisualElement as="section" visualId="components-setup-parts-tsx-section-424-10" className="rounded-lg border border-border bg-card p-3.5 space-y-2">
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-425-12" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <Award className="h-3.5 w-3.5 text-accent" /> Skills & Certifications
+              <Award className="h-3.5 w-3.5 text-primary" /> Skills & Certifications
             </VisualElement>
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-428-12" className="flex flex-wrap gap-1.5">
               {staff.skills.length > 0 ? (
                 staff.skills.map(sk => (
-                  <VisualElement as="span" visualId="components-setup-parts-tsx-span-431-18" visualInstance={sk} key={sk} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
+                  <VisualElement as="span" visualId="components-setup-parts-tsx-span-431-18" visualInstance={sk} key={sk} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
                     {sk}
                   </VisualElement>
                 ))
@@ -451,7 +451,7 @@ function StaffProfileDrawer({
 
           <VisualElement as="section" visualId="components-setup-parts-tsx-section-451-10" className="rounded-lg border border-border bg-card p-3.5 space-y-1.5">
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-452-12" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <ShieldAlert className="h-3.5 w-3.5 text-accent" /> Contact & Profile Details
+              <ShieldAlert className="h-3.5 w-3.5 text-primary" /> Contact & Profile Details
             </VisualElement>
             <VisualElement as="div" visualId="components-setup-parts-tsx-div-455-12">
               <VisualElement as="span" visualId="components-setup-parts-tsx-span-456-14" className="text-muted-foreground">Email:</VisualElement> <VisualElement as="span" visualId="components-setup-parts-tsx-span-456-68" className="font-mono">{staff.email || '—'}</VisualElement>
@@ -628,7 +628,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.hireDate}
               onChange={e => setS({ ...s, hireDate: e.target.value })}
-              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-633-10"><F label="Date of birth (team overview)">
@@ -636,7 +636,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.dateOfBirth}
               onChange={e => setS({ ...s, dateOfBirth: e.target.value })}
-              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-641-10"><F label="Left on (set when they leave)">
@@ -644,7 +644,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.leftOn}
               onChange={e => setS({ ...s, leftOn: e.target.value })}
-              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
             />
             {s.leftOn !== '' && (
               <VisualElement as="p" visualId="components-setup-parts-tsx-p-649-14" className="text-xs text-muted-foreground">
@@ -657,7 +657,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.certExpiryDate}
               onChange={e => setS({ ...s, certExpiryDate: e.target.value })}
-              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
             />
           </F></VisualScope>
           {s.absenceKind && s.absenceFrom && (
@@ -787,7 +787,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
         </VisualElement>
         <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-782-8"
           variant="outline"
-          className="h-11 sm:h-9 rounded-full border-primary px-3 text-xs font-normal text-accent hover:bg-primary/5"
+          className="h-11 sm:h-9 rounded-full border-primary px-3 text-xs font-normal text-primary hover:bg-primary/5"
           onClick={() => setOpen(o => !o)}
         >
           <Plus className="mr-1 h-3 w-3" /> {open ? 'Close' : 'Add line'}
@@ -1054,7 +1054,7 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
           </F></VisualScope>
           <VisualElement as="div" visualId="components-setup-parts-tsx-div-1049-10" className="space-y-1">
             <VisualElement as={Label} visualId="components-setup-parts-tsx-Label-1050-12" className="text-xs">Hours on site</VisualElement>
-            <VisualElement as="div" visualId="components-setup-parts-tsx-div-1051-12" className="flex h-9 items-center rounded-full border border-border bg-muted px-3 font-mono text-xs">
+            <VisualElement as="div" visualId="components-setup-parts-tsx-div-1051-12" className="flex h-9 items-center rounded-lg border border-border bg-muted px-3 font-mono text-xs">
               {c.kind === 'Working' || c.isWorkingShift ? `${hoursForCode({ ...c, isWorkingShift: true })}h` : '—'}
             </VisualElement>
             <VisualElement as="p" visualId="components-setup-parts-tsx-p-1054-12" className="text-xs text-muted-foreground">

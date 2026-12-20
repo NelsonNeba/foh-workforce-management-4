@@ -195,7 +195,7 @@ function DailyPage() {
               </div>
               <Button
                 variant="ghost"
-                className="h-11 w-full rounded-full text-xs font-normal text-accent"
+                className="h-11 w-full rounded-full text-xs font-normal text-primary"
                 onClick={() => {
                   setSearch({ date: todayIso() });
                   setDateOpen(false);
@@ -293,7 +293,7 @@ function DailyPage() {
             {(group !== 'All' || section) && (
               <Button
                 variant="ghost"
-                className="mt-2 h-11 rounded-full px-3 text-[0.857em] text-accent sm:h-9"
+                className="mt-2 h-11 rounded-full px-3 text-[0.857em] text-primary sm:h-9"
                 onClick={() => setSearch({ group: undefined, section: undefined })}
               >
                 Reset filters
@@ -455,8 +455,8 @@ function DayRow({
         <VisualElement as="div" visualId="routes--app-daily-tsx-div-393-8" className="min-w-0 flex-1">
           <VisualElement as="div" visualId="routes--app-daily-tsx-div-394-10" className="flex items-center gap-1.5 text-[1em] leading-[1.4] font-semibold text-foreground">
             <VisualElement as="span" visualId="routes--app-daily-tsx-span-395-12" className="truncate">{staff.name}</VisualElement>
-            {staff.isManager && <VisualElement as="span" visualId="routes--app-daily-tsx-span-396-32" className="text-[0.857em] font-semibold text-accent">MGR</VisualElement>}
-            {!staff.isManager && staff.isPic && <VisualElement as="span" visualId="routes--app-daily-tsx-span-397-48" className="text-[0.857em] font-semibold text-accent">PIC</VisualElement>}
+            {staff.isManager && <VisualElement as="span" visualId="routes--app-daily-tsx-span-396-32" className="text-[0.857em] font-semibold text-primary">MGR</VisualElement>}
+            {!staff.isManager && staff.isPic && <VisualElement as="span" visualId="routes--app-daily-tsx-span-397-48" className="text-[0.857em] font-semibold text-primary">PIC</VisualElement>}
             {marks.map(m => (
               <VisualElement as="span" visualId="routes--app-daily-tsx-span-399-14" visualInstance={m.glyph} key={m.glyph} title={m.title} className={cn('text-[0.857em] font-bold', m.tone)}>
                 {m.glyph}

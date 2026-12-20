@@ -217,7 +217,7 @@ export function DraftPreview({
                       {edited.has(s.id) && (
                         <VisualElement as="button" visualId="components-draft-preview-tsx-button-217-24"
                           aria-label={'Reset ' + s.name}
-                          className="h-7 w-6 shrink-0 text-accent"
+                          className="h-7 w-6 shrink-0 text-primary"
                           onClick={() => onReset(s.id)}
                         >
                           ↺
@@ -381,7 +381,7 @@ export function DraftPicker({
           <VisualElement as="button" visualId="components-draft-preview-tsx-button-380-10" className="min-h-11" onClick={() => onChange('')}>
             Clear cell
           </VisualElement>
-          <VisualElement as="button" visualId="components-draft-preview-tsx-button-383-10" className="min-h-11 text-accent" onClick={() => onChange(null)}>
+          <VisualElement as="button" visualId="components-draft-preview-tsx-button-383-10" className="min-h-11 text-primary" onClick={() => onChange(null)}>
             Revert to generated
           </VisualElement>
         </VisualElement>

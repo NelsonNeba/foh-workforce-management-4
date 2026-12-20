@@ -139,7 +139,7 @@ function WeeklyPage() {
               <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-138-14"
                 variant="outline"
                 onClick={() => navigate({ to: '.', search: prev => ({ ...prev, week: thisWeek }) })}
-                className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5"
+                className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
               >
                 <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> This week
               </VisualElement>
@@ -165,7 +165,7 @@ function WeeklyPage() {
             'h-9 rounded-full px-3.5 text-xs font-normal',
             flaggedCount > 0
               ? 'border-destructive text-destructive hover:bg-destructive/5'
-              : 'border-primary text-accent hover:bg-primary/5',
+              : 'border-primary text-primary hover:bg-primary/5',
             issuesOnly && 'bg-destructive/10 font-semibold',
           )}
         >
@@ -177,7 +177,7 @@ function WeeklyPage() {
             type="button"
             variant="ghost"
             onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined })}
-            className="h-9 rounded-full px-3 text-xs font-normal text-accent hover:bg-primary/5"
+            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
           >
             Reset ({visibleStaff.length}/{allStaff.length})
           </VisualElement>

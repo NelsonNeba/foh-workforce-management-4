@@ -203,7 +203,7 @@ function Editor({ ym }: { ym: string }) {
     <VisualElement as="label" visualId="routes--app-auto-schedule-tsx-label-202-4">
       A starts{' '}
       <VisualElement as="input" visualId="routes--app-auto-schedule-tsx-input-204-6"
-        className="min-h-11 rounded-full border bg-card px-2"
+        className="min-h-11 rounded-lg border bg-card px-2"
         type="date"
         value={o.patternStart}
         onChange={e => e.target.value && setO({ ...o, patternStart: mondayOf(e.target.value) })}
@@ -451,7 +451,7 @@ function Editor({ ym }: { ym: string }) {
               <VisualElement as="details" visualId="routes--app-auto-schedule-tsx-details-450-14">
                 <VisualElement as="summary" visualId="routes--app-auto-schedule-tsx-summary-451-16">Missing patterns · {draft.noPattern.length}</VisualElement>
                 {draft.noPattern.map(s => (
-                  <Link key={s.id} className="block py-3 text-accent" to="/setup" search={{ person: s.id }}>
+                  <Link key={s.id} className="block py-3 text-primary" to="/setup" search={{ person: s.id }}>
                     {s.name} · Edit in Setup →
                   </Link>
                 ))}
@@ -467,7 +467,7 @@ function Editor({ ym }: { ym: string }) {
               <VisualElement as="details" visualId="routes--app-auto-schedule-tsx-details-466-14">
                 <VisualElement as="summary" visualId="routes--app-auto-schedule-tsx-summary-467-16">Skipped weeks · {draft.rosteredWeeks.length}</VisualElement>
                 {draft.rosteredWeeks.map(w => (
-                  <Link key={w} className="block py-3 text-accent" to="/schedule" search={{ view: 'week', week: w }}>
+                  <Link key={w} className="block py-3 text-primary" to="/schedule" search={{ view: 'week', week: w }}>
                     {w} →
                   </Link>
                 ))}
@@ -513,7 +513,7 @@ function Editor({ ym }: { ym: string }) {
                     <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-512-20" className={pill} onClick={() => move((pos + 1) % list.length)}>
                       Next ›
                     </VisualElement>
-                    <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-515-20" className={pill + ' text-accent'} onClick={() => locate(current)}>
+                    <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-515-20" className={pill + ' text-primary'} onClick={() => locate(current)}>
                       Show in grid →
                     </VisualElement>
                   </VisualElement>
@@ -586,7 +586,7 @@ function Editor({ ym }: { ym: string }) {
                   Cancel
                 </VisualElement>
                 <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-587-16"
-                  className={pill + ' text-accent'}
+                  className={pill + ' text-primary'}
                   disabled={busy || stale || !active.length}
                   onClick={() => {
                     show('');

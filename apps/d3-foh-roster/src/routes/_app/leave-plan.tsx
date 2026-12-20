@@ -128,8 +128,8 @@ function LeavePlanPage() {
                             'h-9 w-full min-w-[34px] rounded text-xs font-mono tabular-nums transition-colors',
                             entry
                               ? entry.days == null
-                                ? 'bg-primary/10 text-accent hover:bg-primary/20'
-                                : 'bg-primary/15 font-semibold text-accent hover:bg-primary/25'
+                                ? 'bg-primary/10 text-primary hover:bg-primary/20'
+                                : 'bg-primary/15 font-semibold text-primary hover:bg-primary/25'
                               : 'text-muted-foreground/40 hover:bg-muted',
                           )}
                         >

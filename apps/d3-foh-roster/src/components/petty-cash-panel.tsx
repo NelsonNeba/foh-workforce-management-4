@@ -246,7 +246,7 @@ export function PettyCashPanel({ date }: { date: string }) {
           <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-245-10"
             type="button"
             onClick={() => setHeadFilter(null)}
-            className="rounded-full border border-primary bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-accent active:opacity-70"
+            className="rounded-full border border-primary bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary active:opacity-70"
           >
             {headFilter} ×
           </VisualElement>
@@ -490,7 +490,7 @@ function OpeningEditor({
       {carry !== null && (
         <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-490-8"
           type="button"
-          className="text-[10px] text-accent underline decoration-dotted underline-offset-2 disabled:opacity-50"
+          className="text-[10px] text-primary underline decoration-dotted underline-offset-2 disabled:opacity-50"
           disabled={locked || pending}
           onClick={() => onSave(carry)}
           title={'Opening = ' + (previous ? monthName(previous.ym) : 'last month') + ' closing'}
@@ -567,7 +567,7 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
                 href={receipt.url}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 truncate text-xs text-accent underline-offset-2 hover:underline"
+                className="flex-1 truncate text-xs text-primary underline-offset-2 hover:underline"
                 title={receipt.filename || receipt.url}
               >
                 {receipt.filename || 'receipt'}
@@ -759,7 +759,7 @@ function EntryDialog({
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-758-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-759-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Head</VisualElement>
               <VisualElement as="select" visualId="components-petty-cash-panel-tsx-select-760-14"
-                className="h-8 w-full rounded-full border border-input bg-background px-2 text-xs"
+                className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
                 value={head}
                 onChange={event => setHead(event.target.value)}
               >
@@ -772,7 +772,7 @@ function EntryDialog({
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-771-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-772-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Branch</VisualElement>
               <VisualElement as="select" visualId="components-petty-cash-panel-tsx-select-773-14"
-                className="h-8 w-full rounded-full border border-input bg-background px-2 text-xs"
+                className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
                 value={branch}
                 onChange={event => setBranch(event.target.value)}
               >
