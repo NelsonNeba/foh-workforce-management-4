@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const out=await build({entryPoints:['src/lib/save-queue.ts'],bundle:true,write:false,format:'esm'});
+const {SaveQueue}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64'));
+const q=new SaveQueue();const order=[];let release;const gate=new Promise(r=>release=r);
+q.push(async()=>{await gate;order.push(1)});q.push(async()=>{order.push(2)});const done=q.drain().then(ok=>{assert.ok(ok);order.push(3)});await Promise.resolve();assert.deepEqual(order,[]);release();await done;assert.deepEqual(order,[1,2,3]);let first=true;q.push(async()=>{if(first){first=false;throw Error('write failed')}order.push(4)});q.push(async()=>{order.push(5)});assert.equal(await q.drain(),false);assert.equal(q.size,2);assert.equal(await q.drain(),false);assert.equal(await q.retry(),true);assert.deepEqual(order,[1,2,3,4,5]);assert.equal(q.size,0);console.log('Save ordering, delayed publish and failed-write retry passed');

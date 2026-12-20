@@ -1,0 +1,332 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { Fragment, useCallback, useMemo } from 'react';
+import { z } from 'zod';
+import { AlertTriangle, CalendarCheck2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '@project/components/ui/button';
+import { cn } from '@project/components/lib/utils';
+import {
+  RouteError,
+  DeptGroupTabs,
+  PageHeader,
+  PageSkeleton,
+  ExportMenu,
+  SearchInput,
+  SectionFilter,
+} from '../../components/bits';
+import { exportWeeklyRosterExcel } from '../../lib/export-excel';
+import { rosterQuery, visualLayoutQuery } from '../../lib/queries';
+import {
+  addDays,
+  DOW,
+  dow,
+  groupMatches,
+  mondayOf,
+  Rota,
+  shortDate,
+  sortStaff,
+  todayIso,
+  sortBySection,
+  rosterSegments,
+  sectionedDepartments,
+} from '../../lib/rota';
+import { DEPARTMENTS, DEPT_GROUP_FILTERS, VENUE_NAME, type Staff } from '../../lib/types';
+
+const weekQuery = (w: string) => rosterQuery(addDays(w, -14), addDays(w, 7));
+
+export const Route = createFileRoute('/_app/weekly')({
+  validateSearch: z.object({
+    week: z.string().optional(),
+    filter: z.enum(DEPT_GROUP_FILTERS).optional(),
+    section: z.enum(['Opening', 'Closing']).optional(),
+    q: z.string().optional(),
+    issuesOnly: z.boolean().optional(),
+  }),
+  loaderDeps: ({ search }) => ({ week: mondayOf(search.week ?? todayIso()) }),
+  loader: ({ context, deps }) => context.queryClient.query(weekQuery(deps.week)),
+  head: () => ({ meta: [{ title: 'Weekly Roster · D3 FOH' }] }),
+  pendingComponent: PageSkeleton,
+  errorComponent: RouteError,
+  component: WeeklyPage,
+});
+
+function WeeklyPage() {
+  const search = Route.useSearch();
+  const today = todayIso();
+  const thisWeek = mondayOf(today);
+  const week = mondayOf(search.week ?? today);
+  const filter = search.filter ?? 'All';
+  const section = search.section;
+  const q = search.q ?? '';
+  const issuesOnly = search.issuesOnly ?? false;
+
+  const navigate = useNavigate();
+  const { data } = useSuspenseQuery(weekQuery(week));
+  const { data: visualLayout } = useQuery(visualLayoutQuery('weekly-roster'));
+  const visualBlocks = visualLayout?.blocks ?? ['toolbar', 'roster'];
+  const rota = useMemo(() => new Rota(data), [data]);
+  const days = Array.from({ length: 7 }, (_, i) => addDays(week, i));
+
+  const setSearch = (patch: Partial<typeof search>) =>
+    navigate({ to: '.', search: prev => ({ ...prev, ...patch }), replace: true });
+
+  const go = (n: number) => navigate({ to: '.', search: prev => ({ ...prev, week: addDays(week, n * 7) }) });
+
+  const hasWeeklyIssue = useCallback(
+    (s: Staff) =>
+      days.some(d => {
+        const f = rota.flags(s, d);
+        return f.longRun || f.shortRest || f.overCap || f.missing;
+      }),
+    [days, rota],
+  );
+
+  const allStaff = sortBySection(sortStaff(rota.staff), rota, days);
+  const flaggedCount = useMemo(() => allStaff.filter(hasWeeklyIssue).length, [allStaff, hasWeeklyIssue]);
+
+  const visibleStaff = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    return allStaff.filter(s => {
+      if (!groupMatches(s, filter)) return false;
+      if (section && rota.section(s.id, days) !== section) return false;
+      if (query && !s.name.toLowerCase().includes(query) && !s.role.toLowerCase().includes(query)) return false;
+      if (issuesOnly && !hasWeeklyIssue(s)) return false;
+      return true;
+    });
+  }, [allStaff, filter, q, issuesOnly, hasWeeklyIssue]);
+
+  const sectioned = useMemo(() => sectionedDepartments(rota.staff, rota, days, DEPARTMENTS), [rota, days]);
+  const segments = useMemo(
+    () => rosterSegments(visibleStaff, rota, days, DEPARTMENTS, section, sectioned),
+    [visibleStaff, rota, days, section],
+  );
+  const hasFilters = filter !== 'All' || q.trim() !== '' || issuesOnly;
+
+  return (
+    <VisualElement as="div" visualId="routes--app-weekly-tsx-div-106-4" className="flex flex-col">
+      <VisualScope visualId="routes--app-weekly-tsx-PageHeader-107-6"><PageHeader
+        title="Weekly Roster"
+        subtitle={`${VENUE_NAME} · Week of ${shortDate(week)} – ${shortDate(days[6])}`}
+        nav={
+          <VisualElement as="div" visualId="routes--app-weekly-tsx-div-111-10" className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
+            <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-112-12"
+              variant="ghost"
+              aria-label="Previous week"
+              size="icon"
+              className="h-9 w-9 rounded-full"
+              onClick={() => go(-1)}
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </VisualElement>
+            <VisualElement as="span" visualId="routes--app-weekly-tsx-span-121-12" className="min-w-[116px] px-2.5 text-center text-xs font-semibold tracking-[-0.014em]">
+              {shortDate(week)}
+            </VisualElement>
+            <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-124-12"
+              variant="ghost"
+              aria-label="Next week"
+              size="icon"
+              className="h-9 w-9 rounded-full"
+              onClick={() => go(1)}
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </VisualElement>
+          </VisualElement>
+        }
+        actions={
+          <>
+            {week !== thisWeek && (
+              <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-138-14"
+                variant="outline"
+                onClick={() => navigate({ to: '.', search: prev => ({ ...prev, week: thisWeek }) })}
+                className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
+              >
+                <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> This week
+              </VisualElement>
+            )}
+            <VisualScope visualId="routes--app-weekly-tsx-ExportMenu-146-12"><ExportMenu
+              items={[{ label: 'Excel - this week (.xlsx)', onSelect: () => exportWeeklyRosterExcel(rota, week) }]}
+            /></VisualScope>
+          </>
+        }
+      /></VisualScope>
+
+      {/* Unified Department/Group & Search Toolbar */}
+      <VisualElement as="div" visualId="routes--app-weekly-tsx-div-154-6" className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" data-foh-element="toolbar" style={{ order: visualBlocks.indexOf('toolbar') }}>
+        <VisualScope visualId="routes--app-weekly-tsx-DeptGroupTabs-155-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
+        <VisualScope visualId="routes--app-weekly-tsx-SectionFilter-156-8"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
+        <VisualScope visualId="routes--app-weekly-tsx-SearchInput-157-8"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name or role…" /></VisualScope>
+        <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-158-8"
+          type="button"
+          variant="outline"
+          aria-pressed={issuesOnly}
+          onClick={() => setSearch({ issuesOnly: !issuesOnly ? true : undefined })}
+          className={cn(
+            'h-9 rounded-full px-3.5 text-xs font-normal',
+            flaggedCount > 0
+              ? 'border-destructive text-destructive hover:bg-destructive/5'
+              : 'border-primary text-primary hover:bg-primary/5',
+            issuesOnly && 'bg-destructive/10 font-semibold',
+          )}
+        >
+          <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
+          Issues only ({flaggedCount})
+        </VisualElement>
+        {hasFilters && (
+          <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-175-10"
+            type="button"
+            variant="ghost"
+            onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined })}
+            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+          >
+            Reset ({visibleStaff.length}/{allStaff.length})
+          </VisualElement>
+        )}
+      </VisualElement>
+
+      <VisualElement as="div" visualId="routes--app-weekly-tsx-div-186-6" className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" data-foh-element="roster" style={{ order: visualBlocks.indexOf('roster') }}>
+        <VisualElement as="table" visualId="routes--app-weekly-tsx-table-187-8" className="w-full border-collapse text-xs">
+          <VisualElement as="thead" visualId="routes--app-weekly-tsx-thead-188-10">
+            <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-189-12" className="bg-[hsl(var(--ink))] text-white">
+              <VisualElement as="th" visualId="routes--app-weekly-tsx-th-190-14"
+                rowSpan={2}
+                className="sticky left-0 z-20 bg-[hsl(var(--ink))] px-2 py-1 text-left font-semibold leading-4"
+              >
+                Name
+              </VisualElement>
+              {days.map(d => {
+                const isToday = d === today;
+                return (
+                  <VisualElement as="th" visualId="routes--app-weekly-tsx-th-199-18" visualInstance={d}
+                    key={d}
+                    colSpan={2}
+                    className={cn(
+                      'border-l border-white/15 px-1 py-1 text-center text-xs font-semibold leading-4',
+                      rota.isHoliday(d) && 'bg-warning',
+                      isToday && 'bg-primary text-white',
+                    )}
+                  >
+                    {DOW[dow(d)].toUpperCase()} {Number(d.slice(8))}
+                    {isToday && (
+                      <VisualElement as="span" visualId="routes--app-weekly-tsx-span-210-22" className="ml-1 rounded-full bg-white/20 px-1 text-[10px] leading-4 tracking-wider">TODAY</VisualElement>
+                    )}
+                  </VisualElement>
+                );
+              })}
+              <VisualElement as="th" visualId="routes--app-weekly-tsx-th-215-14" rowSpan={2} className="border-l border-white/15 px-1.5 text-center font-semibold">
+                PH Lieu
+              </VisualElement>
+              <VisualElement as="th" visualId="routes--app-weekly-tsx-th-218-14" rowSpan={2} className="border-l border-white/15 px-1.5 text-left font-semibold">
+                Contact
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-222-12" className="bg-[hsl(var(--ink-muted))] text-[10px] leading-3 text-white/90">
+              {days.map(d => {
+                const isToday = d === today;
+                return (
+                  <Fragment key={d}>
+                    <VisualElement as="th" visualId="routes--app-weekly-tsx-th-227-20" className={cn('border-l border-white/15 px-1 py-0.5', isToday && 'bg-primary/80 text-white')}>
+                      START
+                    </VisualElement>
+                    <VisualElement as="th" visualId="routes--app-weekly-tsx-th-230-20" className={cn('px-1 py-0.5', isToday && 'bg-primary/80 text-white')}>END</VisualElement>
+                  </Fragment>
+                );
+              })}
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="routes--app-weekly-tsx-tbody-236-10">
+            {segments.length === 0 ? (
+              <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-238-14">
+                <VisualElement as="td" visualId="routes--app-weekly-tsx-td-239-16" colSpan={17} className="px-6 py-6 text-center text-xs text-muted-foreground">
+                  No staff match the current filters.
+                </VisualElement>
+              </VisualElement>
+            ) : (
+              segments.map(seg => {
+                const deptStaff = seg.staff;
+                return (
+                  <Fragment key={seg.key}>
+                    <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-248-20" className="sticky top-[40px] z-10">
+                      <VisualElement as="td" visualId="routes--app-weekly-tsx-td-249-22"
+                        colSpan={17}
+                        className="bg-muted/95 px-2 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-widest text-muted-foreground backdrop-blur-sm"
+                      >
+                        <VisualElement as="span" visualId="routes--app-weekly-tsx-span-253-24" className="sticky left-2 inline-block">
+                          {seg.label} ({deptStaff.length})
+                        </VisualElement>
+                      </VisualElement>
+                    </VisualElement>
+                    {deptStaff.map(s => {
+                      const lieu = rota.lieu(s.id);
+                      return (
+                        <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-261-24" visualInstance={s.id} key={s.id} className="border-b border-border align-middle hover:bg-muted/20">
+                          <VisualElement as="td" visualId="routes--app-weekly-tsx-td-262-26" className="sticky left-0 z-10 whitespace-nowrap border-r border-border bg-card px-2 py-0.5 font-semibold leading-4">
+                            {s.name}
+                            <VisualElement as="div" visualId="routes--app-weekly-tsx-div-264-28" className="text-xs font-normal leading-3 text-muted-foreground">{s.role}</VisualElement>
+                          </VisualElement>
+                          {days.map(d => {
+                            const isToday = d === today;
+                            const code = rota.get(s.id, d);
+                            const c = rota.codes.get(code);
+                            const bg = c?.colorHex ? { backgroundColor: c.colorHex } : undefined;
+                            if (c?.isWorkingShift)
+                              return (
+                                <Fragment key={d}>
+                                  <VisualElement as="td" visualId="routes--app-weekly-tsx-td-274-34"
+                                    className={cn(
+                                      'border-l border-border px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800',
+                                      isToday && !bg && 'bg-primary/5',
+                                    )}
+                                    style={bg}
+                                  >
+                                    {c.startTime}
+                                  </VisualElement>
+                                  <VisualElement as="td" visualId="routes--app-weekly-tsx-td-283-34"
+                                    className={cn(
+                                      'px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800',
+                                      isToday && !bg && 'bg-primary/5',
+                                    )}
+                                    style={bg}
+                                  >
+                                    {c.endTime}
+                                  </VisualElement>
+                                </Fragment>
+                              );
+                            return (
+                              <VisualElement as="td" visualId="routes--app-weekly-tsx-td-295-30" visualInstance={d}
+                                key={d}
+                                colSpan={2}
+                                className={cn(
+                                  'border-l border-border px-0.5 text-center text-xs font-semibold uppercase leading-4 text-neutral-700',
+                                  isToday && !bg && 'bg-primary/5',
+                                )}
+                                style={bg}
+                              >
+                                {code || '—'}
+                              </VisualElement>
+                            );
+                          })}
+                          <VisualElement as="td" visualId="routes--app-weekly-tsx-td-308-26"
+                            className={cn(
+                              'border-l border-border px-1.5 text-center font-mono font-semibold leading-4 tabular-nums',
+                              lieu.balance > data.settings.phLieuAlert && 'text-destructive',
+                            )}
+                          >
+                            {lieu.balance.toFixed(1)}
+                          </VisualElement>
+                          <VisualElement as="td" visualId="routes--app-weekly-tsx-td-316-26" className="whitespace-nowrap border-l border-border px-1.5 text-xs text-muted-foreground">
+                            {s.phoneNotes.replace(/^Tel:\s*/, '') || '—'}
+                          </VisualElement>
+                        </VisualElement>
+                      );
+                    })}
+                  </Fragment>
+                );
+              })
+            )}
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
+  );
+}

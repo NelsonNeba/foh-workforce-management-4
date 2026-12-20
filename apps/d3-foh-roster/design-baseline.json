@@ -1,0 +1,45 @@
+{
+  "tool": "mobile-design-review",
+  "version": 1,
+  "date": "2026-12-15",
+  "designScore": "A-",
+  "slopScore": "A",
+  "categories": {
+    "navigation": "A",
+    "screenAnatomy": "B+",
+    "typography": "B+",
+    "colorAndTheming": "A",
+    "surfacesAndGrouping": "A",
+    "states": "A",
+    "interactionAndMotion": "A",
+    "formsAndInput": "A",
+    "performanceSignals": "A",
+    "copyAndContent": "A"
+  },
+  "findings": [
+    {"id": "FINDING-001", "impact": "medium", "category": "colorAndTheming", "summary": "Browser theme color disagreed with the black chrome and blue application accent.", "status": "fixed"},
+    {"id": "FINDING-002", "impact": "medium", "category": "states", "summary": "No explicit offline state or confirmed safe retry behavior is present.", "status": "fixed"},
+    {"id": "FINDING-003", "impact": "medium", "category": "typography", "summary": "Primary management data and labels use 10-11px text (69 x 11px, 46 x 10px); the type ladder was reverted and 17 distinct sizes are back.", "status": "open"},
+    {"id": "FINDING-004", "impact": "medium", "category": "states", "summary": "PageSkeleton's main block uses h-90, not a Tailwind spacing value, so the large placeholder collapses to zero height on all 14 data routes.", "status": "fixed"},
+    {"id": "FINDING-005", "impact": "medium", "category": "states", "summary": "Day Board has no errorComponent; a failed read falls to the router's generic screen with no retry.", "status": "fixed"},
+    {"id": "FINDING-006", "impact": "medium", "category": "screenAnatomy", "summary": "Onboarding step edit/remove buttons are 28px (h-7 w-7); the coarse-pointer rule only raises h-9, so they stay below 44px on phones.", "status": "fixed"},
+    {"id": "FINDING-007", "impact": "medium", "category": "interactionAndMotion", "summary": "Removing an onboarding step is a single tap with no confirm or undo, against the app's irreversible-action rule.", "status": "fixed"},
+    {"id": "FINDING-008", "impact": "medium", "category": "colorAndTheming", "summary": "text-violet-700 on the long-run glyph has no dark variant: 2.57:1 on the dark background.", "status": "fixed"},
+    {"id": "FINDING-009", "impact": "medium", "category": "copyAndContent", "summary": "About 85 visible em-dashes in prose strings (tell #33); only the empty-value placeholder is defensible.", "status": "fixed"},
+    {"id": "FINDING-010", "impact": "medium", "category": "copyAndContent", "summary": "Staff home h1 is 'Hi {name}' (tell #30 greeting header) and does not name the screen; Trunk Test Q2 is PARTIAL on /me.", "status": "fixed"},
+    {"id": "FINDING-011", "impact": "medium", "category": "surfacesAndGrouping", "summary": "Onboarding introduces rounded-xl (14px) cards, text-lg (18px) headings and a near-black bg-secondary selected row, off the app's 10px card / primary-tint selection language.", "status": "fixed"},
+    {"id": "FINDING-012", "impact": "medium", "category": "screenAnatomy", "summary": "Small tap targets: Day Board shift picker buttons (~28px), SearchInput clear (20px), install-prompt dismiss (~22px), petty-cash row buttons (28px).", "status": "open"},
+    {"id": "FINDING-013", "impact": "polish", "category": "copyAndContent", "summary": "Onboarding 'All done 🎉' uses an emoji and exclamation voice (tell #1/#33).", "status": "fixed"},
+    {"id": "FINDING-014", "impact": "polish", "category": "typography", "summary": "27 font-medium (weight 500) and text-[13px] in OptionTiles; DESIGN.md ladder has no 500 and no 13px.", "status": "fixed"},
+    {"id": "FINDING-015", "impact": "polish", "category": "screenAnatomy", "summary": "Install prompt at bottom-20 (80px) overlaps the tab bar on iPhones with a home indicator (56px bar + 34px safe area = 90px).", "status": "fixed"},
+    {"id": "FINDING-016", "impact": "polish", "category": "typography", "summary": "MGR/PIC suffix is 7px, drifting from the documented 8px deliberate exception.", "status": "open"}
+  ],
+  "unverified": [
+    "All authenticated app screens; the live app redirects to the Zite sign-in wall and no credentials are saved",
+    "iOS Safari and installed PWA behavior",
+    "Android Chrome and installed PWA behavior",
+    "keyboard and date input handling",
+    "scroll performance and horizontal table interaction",
+    "large font settings and edge-to-edge safe areas"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bsvnzgpli8",
+  "accessMode": "external",
+  "pwaSettings": {
+    "enabled": true
+  },
+  "integrationSettings": {
+    "email": {
+      "fromName": "D3 FOH Roster"
+    }
+  },
+  "seoSettings": {
+    "faviconUrl": "https://images.fillout.com/orgid-954432/flowpublicid-account/widgetid-branding-kit-logo/jWQ1vbxgb5tbuYdmrKCZJ2/logo-icon.png"
+  },
+  "brandKitId": "bk_rbPbN5ZoVP",
+  "brandKitThemeHash": "1m846fh"
+}

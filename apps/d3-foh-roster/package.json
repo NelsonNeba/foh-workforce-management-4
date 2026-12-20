@@ -1,0 +1,14 @@
+{
+  "name": "@project/d3-foh-roster",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "typecheck": "zitejs check"
+  },
+  "dependencies": {
+    "xlsx-js-style": "^1.2.0"
+  }
+}
