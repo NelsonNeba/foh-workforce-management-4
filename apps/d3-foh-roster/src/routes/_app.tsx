@@ -144,7 +144,7 @@ function useTheme() {
  *  pinning anything. Explicit choices ('open' / 'collapsed') persist per device like the theme and win,
  *  so pinning it open keeps it open. */
 /** Collapsed rail width: wide enough for the avatar and a truncated email under it (68px showed neither). */
-const RAIL_WIDTH = 96;
+const RAIL_WIDTH = 72;
 function useCollapsed() {
   const [pref, setPref] = useState<'open' | 'collapsed' | null>(() => {
     try {
@@ -279,19 +279,19 @@ function Layout() {
       return <div key={group.label||'home'}>
         {!isCollapsed && group.label && (foldable ? (
           <button type="button" onClick={() => setAdminOpen(o => !o)} aria-expanded={open}
-            className="flex w-full items-center justify-between rounded-md px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-white/80">
+            className="flex w-full items-center justify-between rounded-md px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-white/80">
             <span>{group.label}</span>
             <ChevronDown className={cn('h-3 w-3 transition-transform', !open && '-rotate-90')} />
           </button>
         ) : (
-          <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">{group.label}</div>
+          <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">{group.label}</div>
         ))}
         {open && <div className="space-y-0.5">{group.items.map(item=>{
           const active=(item.to==='/'?path==='/':path.startsWith(item.to))&&(!item.view||meView===item.view);
           const Icon=item.icon;
           return <Link key={item.to+item.label} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
             aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
-            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
+            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-2.5 px-2.5',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
             <Icon className={cn('h-4 w-4 shrink-0',active?'text-accent':'text-white/60 group-hover:text-white')} style={{color:navConfig.color}}/>
             {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
           </Link>;
@@ -326,8 +326,8 @@ function Layout() {
   // Desktop sidebar footer. Expanded: the identity row (avatar, email, role) then one row of labelled
   // text buttons - My Shifts (managers), Dark/Light, Sign out. Collapsed rail: avatar, first name, and
   // the same three actions as icon buttons stacked. The phone drawer keeps the full-width buttons.
-  const iconBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors';
-  const footerBtn = 'flex h-7 shrink-0 items-center gap-1 rounded-md px-1 text-[11px] leading-none text-white/70 transition-colors hover:bg-white/10 hover:text-white';
+  const iconBtn = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors';
+  const footerBtn = 'flex h-7 shrink-0 items-center gap-0.5 rounded-md px-1 text-[11px] leading-none text-white/70 transition-colors hover:bg-white/10 hover:text-white';
   const myShiftsActive = path.startsWith('/me');
   const shortName = (me.email ?? 'U').split('@')[0];
   const footerIcons = (
@@ -412,7 +412,7 @@ function Layout() {
       {/* Desktop sidebar (>= lg). Collapsed = the 68px rail; hover or focus peeks it open as an overlay
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
-        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 208px)' }}
+        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 196px)' }}
         className="hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen"
         onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
         onPointerLeave={() => setPeek(false)}
@@ -425,9 +425,9 @@ function Layout() {
             collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
             collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
-          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
+          style={{ width: collapsed ? (peek ? 'var(--nav-width, 196px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
         >
-          <div className={cn('flex items-center border-b border-white/10 py-4', showFull ? 'justify-between px-4' : 'flex-col gap-2 px-2')}>
+          <div className={cn('flex items-center border-b border-white/10 py-3', showFull ? 'justify-between px-3' : 'flex-col gap-1.5 px-2')}>
             <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
               {brandMark}{showFull && brandText}
             </Link>
@@ -436,8 +436,8 @@ function Layout() {
               {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
             </button>
           </div>
-          <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(!showFull, undefined, false)}</nav>
-          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2.5' : 'px-2')}>
+          <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-2 py-3">{renderNavLinks(!showFull, undefined, false)}</nav>
+          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2' : 'px-1.5')}>
             {showFull ? (
               <div className="space-y-1">
                 {/* Expanded: the identity gets its own row so the email prints in full (the icon row
