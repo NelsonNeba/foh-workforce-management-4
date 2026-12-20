@@ -162,7 +162,7 @@ export function TeamPanel({
           /></VisualScope>
         </VisualElement>
       </VisualElement>
-      <VisualElement as="div" visualId="components-insights-team-tsx-div-164-6" className="grid grid-cols-2 gap-x-3 rounded-lg border border-border bg-card px-3 text-xs tabular-nums sm:grid-cols-4 [&>*]:flex [&>*]:min-h-11 [&>*]:items-center [&>*]:justify-between">
+      <VisualElement as="div" visualId="components-insights-team-tsx-div-164-6" className="grid grid-cols-2 gap-x-3 rounded-full border border-border bg-card px-3 text-xs tabular-nums sm:grid-cols-4 [&>*]:flex [&>*]:min-h-11 [&>*]:items-center [&>*]:justify-between">
         <VisualElement as="a" visualId="components-insights-team-tsx-a-165-8"
           href="#workforce"
           onClick={() => document.querySelector<HTMLDetailsElement>('#workforce')?.setAttribute('open', '')}

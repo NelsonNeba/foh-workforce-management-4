@@ -30,7 +30,7 @@ function AutoSchedulePage() {
   return <VisualScope visualId="routes--app-auto-schedule-tsx-Editor-29-9" key={ym} visualInstance={ym}><Editor key={ym} ym={ym} /></VisualScope>;
 }
 const pill =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:opacity-40 sm:px-3 [@media(pointer:fine)]:min-h-9';
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-xs font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:opacity-40 sm:px-3 [@media(pointer:fine)]:min-h-9';
 const row = 'flex flex-wrap items-center gap-1';
 const sheet =
   'max-h-[85dvh] overflow-auto text-sm max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:w-full max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none';
@@ -203,7 +203,7 @@ function Editor({ ym }: { ym: string }) {
     <VisualElement as="label" visualId="routes--app-auto-schedule-tsx-label-202-4">
       A starts{' '}
       <VisualElement as="input" visualId="routes--app-auto-schedule-tsx-input-204-6"
-        className="min-h-11 rounded-lg border bg-card px-2"
+        className="min-h-11 rounded-full border bg-card px-2"
         type="date"
         value={o.patternStart}
         onChange={e => e.target.value && setO({ ...o, patternStart: mondayOf(e.target.value) })}
@@ -397,7 +397,7 @@ function Editor({ ym }: { ym: string }) {
             {issues.length} issues
           </VisualElement>
           <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-398-10"
-            className="ml-auto min-h-11 rounded-lg bg-primary px-3 font-semibold text-primary-foreground disabled:opacity-50"
+            className="ml-auto min-h-11 rounded-full bg-primary px-3 font-semibold text-primary-foreground disabled:opacity-50"
             disabled={!active.length || stale || busy}
             onClick={() => show('Apply full draft?')}
           >

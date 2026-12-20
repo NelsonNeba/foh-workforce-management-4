@@ -170,7 +170,7 @@ function DailyPage() {
                 aria-label="Jump to a date"
                 title="Jump to a date"
                 className={cn(
-                  'h-11 w-11 rounded-lg px-0 transition-colors sm:h-9 sm:w-9',
+                  'h-11 w-11 rounded-full px-0 transition-colors sm:h-9 sm:w-9',
                   isToday ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground',
                 )}
               >
@@ -293,7 +293,7 @@ function DailyPage() {
             {(group !== 'All' || section) && (
               <Button
                 variant="ghost"
-                className="mt-2 h-11 rounded-lg px-3 text-[0.857em] text-accent sm:h-9"
+                className="mt-2 h-11 rounded-full px-3 text-[0.857em] text-accent sm:h-9"
                 onClick={() => setSearch({ group: undefined, section: undefined })}
               >
                 Reset filters

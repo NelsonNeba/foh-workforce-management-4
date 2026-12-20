@@ -56,7 +56,7 @@ export function InstallAppPopover() {
         <VisualElement as="div" visualId="components-install-app-tsx-div-55-8" className="mt-2.5 flex gap-2">
           {prompt && (
             <VisualElement as={Button} visualId="components-install-app-tsx-Button-57-12"
-              className="h-11 sm:h-9 rounded-lg px-4 text-xs font-normal"
+              className="h-11 sm:h-9 rounded-full px-4 text-xs font-normal"
               onClick={async () => {
                 await prompt.prompt();
                 await prompt.userChoice;
@@ -67,7 +67,7 @@ export function InstallAppPopover() {
               Install
             </VisualElement>
           )}
-          <VisualElement as={Button} visualId="components-install-app-tsx-Button-69-10" variant="outline" className="h-11 sm:h-9 rounded-lg px-4 text-xs font-normal" onClick={dismiss}>
+          <VisualElement as={Button} visualId="components-install-app-tsx-Button-69-10" variant="outline" className="h-11 sm:h-9 rounded-full px-4 text-xs font-normal" onClick={dismiss}>
             Not now
           </VisualElement>
         </VisualElement>

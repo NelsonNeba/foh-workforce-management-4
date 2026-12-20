@@ -215,11 +215,11 @@ export function PageHeader({
 /** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
 export function DayNav({ date, onChange }: { date: string; onChange: (d: string) => void }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-12 items-center rounded-lg border border-border bg-card px-0.5 shadow-sm sm:h-10">
+    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-12 items-center rounded-full border border-border bg-card px-0.5 shadow-sm sm:h-10">
       <VisualElement as={Button} visualId="components-bits-tsx-Button-218-6"
         variant="ghost"
         size="icon"
-        className="h-11 w-11 rounded-md sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(addDays(date, -1))}
         aria-label="Previous day"
       >
@@ -229,7 +229,7 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
       <VisualElement as={Button} visualId="components-bits-tsx-Button-228-6"
         variant="ghost"
         size="icon"
-        className="h-11 w-11 rounded-md sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(addDays(date, 1))}
         aria-label="Next day"
       >
@@ -241,11 +241,11 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
 
 export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: string) => void; full?: boolean }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-12 items-center rounded-lg border border-border bg-card px-0.5 shadow-sm sm:h-10', full && 'w-full')}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-12 items-center rounded-full border border-border bg-card px-0.5 shadow-sm sm:h-10', full && 'w-full')}>
       <VisualElement as={Button} visualId="components-bits-tsx-Button-244-6"
         variant="ghost"
         size="icon"
-        className="h-11 w-11 rounded-md sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(shiftYm(ym, -1))}
         aria-label="Previous month"
       >
@@ -262,7 +262,7 @@ export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: st
       <VisualElement as={Button} visualId="components-bits-tsx-Button-261-6"
         variant="ghost"
         size="icon"
-        className="h-11 w-11 rounded-md sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(shiftYm(ym, 1))}
         aria-label="Next month"
       >
@@ -310,7 +310,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            'h-10 whitespace-nowrap rounded-md px-3 text-[13px] font-medium transition-all sm:h-8',
+            'h-10 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-all sm:h-8',
             value === o.value ? 'bg-card text-foreground font-semibold shadow-sm ring-1 ring-border' : 'text-muted-foreground hover:text-foreground',
           )}
         >
@@ -497,7 +497,7 @@ export function ExportMenu({ items }: { items: { label: string; onSelect: () => 
       <DropdownMenuTrigger asChild>
         <VisualElement as={Button} visualId="components-bits-tsx-Button-496-8"
           variant="outline"
-          className="h-11 rounded-lg border-border bg-card px-4 text-sm font-semibold text-foreground shadow-sm sm:h-10 print:hidden"
+          className="h-11 rounded-full border-border bg-card px-4 text-sm font-semibold text-foreground shadow-sm sm:h-10 print:hidden"
         >
           <Download className="mr-1.5 h-3.5 w-3.5" /> Export
           <ChevronDown className="ml-1 h-3 w-3 opacity-70" />
@@ -568,7 +568,7 @@ export function SectionFilter({
           aria-pressed={value === o}
           onClick={() => onChange(o)}
           className={cn(
-            'h-11 whitespace-nowrap rounded-lg px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
             value === o
               ? 'bg-primary font-normal text-primary-foreground'
               : 'font-normal text-muted-foreground hover:text-foreground',

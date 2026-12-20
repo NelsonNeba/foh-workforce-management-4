@@ -190,7 +190,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
             variant={missingPatternOnly ? 'default' : 'outline'}
             onClick={() => setMissingPatternOnly(v => !v)}
             className={cn(
-              'h-9 rounded-lg px-3.5 text-xs font-normal',
+              'h-9 rounded-full px-3.5 text-xs font-normal',
               !missingPatternOnly && missingPatternCount > 0
                 ? 'border-warning-border text-warning hover:bg-warning-subtle'
                 : !missingPatternOnly && 'border-primary text-accent hover:bg-primary/5',
@@ -212,13 +212,13 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 setQ('');
                 setSort(null);
               }}
-              className="h-9 rounded-lg px-3 text-xs font-normal text-accent hover:bg-primary/5"
+              className="h-9 rounded-full px-3 text-xs font-normal text-accent hover:bg-primary/5"
             >
               Reset ({list.length}/{allStaff.length})
             </VisualElement>
           )}
         </VisualElement>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-220-8" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={() => setEdit({})}>
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-220-8" className="h-9 rounded-full px-4 text-xs font-normal" onClick={() => setEdit({})}>
           <Plus className="mr-1.5 h-3.5 w-3.5" />
           Add staff
         </VisualElement>
@@ -402,7 +402,7 @@ function StaffProfileDrawer({
               <SheetTitle className="mt-0.5 text-xl font-semibold">{staff.name}</SheetTitle>
               <VisualElement as="p" visualId="components-setup-parts-tsx-p-402-14" className="text-xs text-muted-foreground">{staff.role || 'FOH Team Member'}</VisualElement>
             </VisualElement>
-            <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-404-12" size="sm" variant="outline" className="h-11 sm:h-9 rounded-lg px-3 text-xs" onClick={onEdit}>
+            <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-404-12" size="sm" variant="outline" className="h-11 sm:h-9 rounded-full px-3 text-xs" onClick={onEdit}>
               <Pencil className="mr-1 h-3 w-3" /> Edit
             </VisualElement>
           </VisualElement>
@@ -628,7 +628,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.hireDate}
               onChange={e => setS({ ...s, hireDate: e.target.value })}
-              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-633-10"><F label="Date of birth (team overview)">
@@ -636,7 +636,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.dateOfBirth}
               onChange={e => setS({ ...s, dateOfBirth: e.target.value })}
-              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-641-10"><F label="Left on (set when they leave)">
@@ -644,7 +644,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.leftOn}
               onChange={e => setS({ ...s, leftOn: e.target.value })}
-              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
             />
             {s.leftOn !== '' && (
               <VisualElement as="p" visualId="components-setup-parts-tsx-p-649-14" className="text-xs text-muted-foreground">
@@ -657,7 +657,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
               type="date"
               value={s.certExpiryDate}
               onChange={e => setS({ ...s, certExpiryDate: e.target.value })}
-              className="h-9 w-full rounded-lg border border-border bg-background px-2.5 text-xs"
+              className="h-9 w-full rounded-full border border-border bg-background px-2.5 text-xs"
             />
           </F></VisualScope>
           {s.absenceKind && s.absenceFrom && (
@@ -787,7 +787,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
         </VisualElement>
         <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-782-8"
           variant="outline"
-          className="h-11 sm:h-9 rounded-lg border-primary px-3 text-xs font-normal text-accent hover:bg-primary/5"
+          className="h-11 sm:h-9 rounded-full border-primary px-3 text-xs font-normal text-accent hover:bg-primary/5"
           onClick={() => setOpen(o => !o)}
         >
           <Plus className="mr-1 h-3 w-3" /> {open ? 'Close' : 'Add line'}
@@ -937,7 +937,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
           </VisualElement>
           <VisualScope visualId="components-setup-parts-tsx-SearchInput-932-10"><SearchInput value={q} onChange={setQ} placeholder="Search code or label…" /></VisualScope>
         </VisualElement>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-934-8" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={() => setEdit({})}>
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-934-8" className="h-9 rounded-full px-4 text-xs font-normal" onClick={() => setEdit({})}>
           <Plus className="mr-1.5 h-3.5 w-3.5" />
           Add code
         </VisualElement>
@@ -1054,7 +1054,7 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
           </F></VisualScope>
           <VisualElement as="div" visualId="components-setup-parts-tsx-div-1049-10" className="space-y-1">
             <VisualElement as={Label} visualId="components-setup-parts-tsx-Label-1050-12" className="text-xs">Hours on site</VisualElement>
-            <VisualElement as="div" visualId="components-setup-parts-tsx-div-1051-12" className="flex h-9 items-center rounded-lg border border-border bg-muted px-3 font-mono text-xs">
+            <VisualElement as="div" visualId="components-setup-parts-tsx-div-1051-12" className="flex h-9 items-center rounded-full border border-border bg-muted px-3 font-mono text-xs">
               {c.kind === 'Working' || c.isWorkingShift ? `${hoursForCode({ ...c, isWorkingShift: true })}h` : '—'}
             </VisualElement>
             <VisualElement as="p" visualId="components-setup-parts-tsx-p-1054-12" className="text-xs text-muted-foreground">

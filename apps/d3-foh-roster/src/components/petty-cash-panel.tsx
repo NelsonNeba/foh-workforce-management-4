@@ -759,7 +759,7 @@ function EntryDialog({
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-758-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-759-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Head</VisualElement>
               <VisualElement as="select" visualId="components-petty-cash-panel-tsx-select-760-14"
-                className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
+                className="h-8 w-full rounded-full border border-input bg-background px-2 text-xs"
                 value={head}
                 onChange={event => setHead(event.target.value)}
               >
@@ -772,7 +772,7 @@ function EntryDialog({
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-771-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-772-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Branch</VisualElement>
               <VisualElement as="select" visualId="components-petty-cash-panel-tsx-select-773-14"
-                className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
+                className="h-8 w-full rounded-full border border-input bg-background px-2 text-xs"
                 value={branch}
                 onChange={event => setBranch(event.target.value)}
               >

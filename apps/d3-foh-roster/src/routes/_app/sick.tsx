@@ -221,7 +221,7 @@ function SickPage() {
         }
         actions={
           <>
-            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-9 rounded-lg px-3.5 text-xs font-normal" onClick={() => open()}>
+            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-9 rounded-full px-3.5 text-xs font-normal" onClick={() => open()}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Log episode
             </VisualElement>
@@ -362,7 +362,7 @@ function SickPage() {
               setSort(null);
               setSearch({ status: undefined, evidence: undefined, q: undefined });
             }}
-            className="h-9 rounded-lg px-3 text-xs font-normal text-accent hover:bg-primary/5"
+            className="h-9 rounded-full px-3 text-xs font-normal text-accent hover:bg-primary/5"
           >
             Reset ({visibleEps.length}/{eps.length})
           </VisualElement>
@@ -523,7 +523,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-522-14" className="text-xs">From</VisualElement>
               <VisualElement as="input" visualId="routes--app-sick-tsx-input-523-14"
                 type="date"
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
+                className="h-9 w-full rounded-full border border-border bg-background px-3 text-xs"
                 value={d.fromDate}
                 onChange={e => setD({ ...d, fromDate: e.target.value })}
               />
@@ -532,7 +532,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-531-14" className="text-xs">To</VisualElement>
               <VisualElement as="input" visualId="routes--app-sick-tsx-input-532-14"
                 type="date"
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
+                className="h-9 w-full rounded-full border border-border bg-background px-3 text-xs"
                 value={d.toDate}
                 onChange={e => setD({ ...d, toDate: e.target.value })}
               />

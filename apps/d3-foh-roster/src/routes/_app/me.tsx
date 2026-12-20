@@ -115,7 +115,7 @@ function MePage() {
         </VisualElement>
         <VisualElement as={Button} visualId="routes--app-me-tsx-Button-115-8"
           variant="outline"
-          className="mt-4 h-9 rounded-lg border-primary px-5 text-xs text-accent"
+          className="mt-4 h-9 rounded-full border-primary px-5 text-xs text-accent"
           onClick={() => logout()}
         >
           <LogOut className="mr-1.5 h-3.5 w-3.5" />
@@ -251,7 +251,7 @@ function MePage() {
         <>
           <VisualElement as="div" visualId="routes--app-me-tsx-div-251-10" className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             <VisualElement as={Button} visualId="routes--app-me-tsx-Button-252-12"
-              className="h-9 justify-start rounded-lg px-3.5 text-xs font-normal sm:justify-center"
+              className="h-9 justify-start rounded-full px-3.5 text-xs font-normal sm:justify-center"
               onClick={() => openSwapForDate(undefined)}
             >
               <ArrowLeftRight className="mr-1.5 h-3.5 w-3.5 shrink-0" />
@@ -259,7 +259,7 @@ function MePage() {
             </VisualElement>
             <VisualElement as={Button} visualId="routes--app-me-tsx-Button-259-12"
               variant="outline"
-              className="h-9 justify-start rounded-lg border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary sm:justify-center"
+              className="h-9 justify-start rounded-full border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary sm:justify-center"
               onClick={() => setDialog('leave')}
             >
               <Palmtree className="mr-1.5 h-3.5 w-3.5 shrink-0" />
@@ -267,7 +267,7 @@ function MePage() {
             </VisualElement>
             <VisualElement as={Button} visualId="routes--app-me-tsx-Button-267-12"
               variant="outline"
-              className="h-9 justify-start rounded-lg border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary sm:justify-center"
+              className="h-9 justify-start rounded-full border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary sm:justify-center"
               onClick={() => setDialog('off')}
             >
               <CalendarOff className="mr-1.5 h-3.5 w-3.5 shrink-0" />
@@ -275,7 +275,7 @@ function MePage() {
             </VisualElement>
             <VisualElement as={Button} visualId="routes--app-me-tsx-Button-275-12"
               variant="outline"
-              className="h-9 justify-start rounded-lg border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary sm:justify-center"
+              className="h-9 justify-start rounded-full border-primary bg-card px-3.5 text-xs font-normal text-accent hover:bg-primary/5 hover:text-primary sm:justify-center"
               onClick={() => setDialog('sick')}
             >
               <Stethoscope className="mr-1.5 h-3.5 w-3.5 shrink-0" />
@@ -341,7 +341,7 @@ function MePage() {
                         <VisualElement as={Button} visualId="routes--app-me-tsx-Button-340-24"
                           size="sm"
                           variant="ghost"
-                          className="h-11 rounded-lg px-3 text-xs text-destructive hover:bg-destructive/5 sm:h-9"
+                          className="h-11 rounded-full px-3 text-xs text-destructive hover:bg-destructive/5 sm:h-9"
                           disabled={cancel.isPending}
                           title={cancel.isPending ? 'Withdrawing…' : 'Withdraw this request'}
                           onClick={() => cancel.mutate(sw.id)}
@@ -351,7 +351,7 @@ function MePage() {
                       ) : (
                         <VisualElement as={Button} visualId="routes--app-me-tsx-Button-351-24"
                           size="sm"
-                          className="h-11 rounded-lg px-3 text-xs font-normal sm:h-9"
+                          className="h-11 rounded-full px-3 text-xs font-normal sm:h-9"
                           disabled={!sw.eligible || claim.isPending}
                           onClick={() => claim.mutate(sw.id)}
                           title={sw.eligible ? 'Claim shift for manager approval' : sw.issues.join(' · ')}
@@ -633,7 +633,7 @@ function MePage() {
                         <VisualElement as={Button} visualId="routes--app-me-tsx-Button-632-24"
                           size="sm"
                           variant="ghost"
-                          className="h-11 rounded-lg px-3 text-xs text-accent hover:bg-primary/10 hover:text-primary sm:h-9"
+                          className="h-11 rounded-full px-3 text-xs text-accent hover:bg-primary/10 hover:text-primary sm:h-9"
                           onClick={() => openSwapForDate(r.d)}
                         >
                           Swap
@@ -849,11 +849,11 @@ function LeaveDialog({
           </VisualElement>
         </VisualElement>
         <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-851-10" variant="outline" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-851-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-854-10"
-            className="h-9 rounded-lg px-4 text-xs font-normal"
+            className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={!valid || send.isPending}
             title={!valid ? 'Complete the required fields first' : undefined}
             onClick={() => send.mutate(undefined, { onSuccess: onClose })}
@@ -1068,12 +1068,12 @@ function SwapDialog({
           </VisualElement>
         )}
         <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1070-10" variant="outline" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1070-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
           {myUpcomingShifts.length > 0 && (
             <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1074-12"
-              className="h-9 rounded-lg px-4 text-xs font-normal"
+              className="h-9 rounded-full px-4 text-xs font-normal"
               disabled={!valid || send.isPending}
               title={!valid ? 'Complete the required fields first' : undefined}
               onClick={() => send.mutate(undefined, { onSuccess: onClose })}
@@ -1110,11 +1110,11 @@ function DayOffDialog({ onClose }: { onClose: () => void }) {
           </VisualElement>
         </VisualElement>
         <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1112-10" variant="outline" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1112-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1115-10"
-            className="h-9 rounded-lg px-4 text-xs font-normal"
+            className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={!valid || send.isPending}
             title={!valid ? 'Complete the required fields first' : undefined}
             onClick={() => send.mutate(undefined, { onSuccess: onClose })}
@@ -1191,11 +1191,11 @@ function SickDialog({ onClose }: { onClose: () => void }) {
           </VisualElement>
         </VisualElement>
         <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1193-10" variant="outline" className="h-9 rounded-lg px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1193-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1196-10"
-            className="h-9 rounded-lg px-4 text-xs font-normal"
+            className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={!valid || send.isPending || isUploading}
             title={!valid ? 'Complete the required fields first' : isUploading ? 'Uploading the certificate…' : undefined}
             onClick={() => send.mutate(undefined, { onSuccess: onClose })}

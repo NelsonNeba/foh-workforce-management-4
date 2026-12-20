@@ -76,11 +76,11 @@ function Hero({ name, isAdmin }: { name?: string; isAdmin: boolean }) {
             : 'Your shifts, requests and reviews, all in one place.'}
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Link to={primary.to} className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 sm:h-11">
+          <Link to={primary.to} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 sm:h-11">
             {primary.label} <ArrowRight className="h-4 w-4" />
           </Link>
           <Link to={secondary.to} search={(secondary.view ? { view: secondary.view } : {}) as never}
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10 sm:h-11">
+            className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10 sm:h-11">
             {secondary.label}
           </Link>
         </div>
