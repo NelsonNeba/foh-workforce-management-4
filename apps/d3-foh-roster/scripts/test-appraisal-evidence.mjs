@@ -41,7 +41,6 @@ const base = {
   today: '2026-12-01',
   goals: [],
   absence: { kind: '', from: '', to: '' },
-  episodes: [],
 };
 
 // Off days and holidays are rostered but not worked.
@@ -60,38 +59,7 @@ eq('hours', ev.hours, 22);
 eq('skills copied', ev.skills, ['Barista', 'POS']);
 eq('cert days left', ev.certDaysLeft, 90);
 
-// Sick: spells count distinct episodes, days clip to the period.
-eq(
-  'sick spells and days',
-  (({ sickSpells, sickDays }) => ({ sickSpells, sickDays }))(
-    buildEvidence({
-      ...base,
-      entries: [],
-      episodes: [
-        { fromDate: '2026-03-01', toDate: '2026-03-04', episodeKey: 'e1' },
-        { fromDate: '2026-05-10', toDate: '2026-05-10', episodeKey: 'e2' },
-        { fromDate: '2025-12-28', toDate: '2026-01-02', episodeKey: 'e3' },
-      ],
-    }),
-  ),
-  { sickSpells: 3, sickDays: 7 },
-);
-
-// A multi-month episode stored as several rows sharing a key is one spell.
-eq(
-  'sick multi row one spell',
-  buildEvidence({
-    ...base,
-    entries: [],
-    episodes: [
-      { fromDate: '2026-02-20', toDate: '2026-03-10', episodeKey: 'same' },
-      { fromDate: '2026-02-20', toDate: '2026-03-10', episodeKey: 'same' },
-    ],
-  }).sickSpells,
-  1,
-);
-
-// Protected leave is context, and never enters the sick count.
+// Protected leave is context, never a judgement - and no longer feeds any count.
 const protectedEv = buildEvidence({
   ...base,
   entries: [],
@@ -99,7 +67,6 @@ const protectedEv = buildEvidence({
 });
 eq('protected kind', protectedEv.protectedKind, 'Maternity');
 eq('protected days', protectedEv.protectedDays, 122);
-eq('protected not sick', protectedEv.sickDays, 0);
 eq('not protected kind', buildEvidence({ ...base, entries: [], absence: { kind: 'Annual', from: '2026-04-01', to: '2026-04-10' } }).protectedKind, '');
 
 // Goals: dropped goals are neither met nor counted.
@@ -119,7 +86,7 @@ eq(
 eq('cert missing', buildEvidence({ ...base, entries: [], certExpiryDate: '' }).certDaysLeft, null);
 eq('cert expired', buildEvidence({ ...base, entries: [], certExpiryDate: '2026-11-01' }).certDaysLeft, -30);
 
-// Stations, punctuality, guest moments and cover: measured, not remembered.
+// Stations, guest moments and cover: measured, not remembered. Sickness and lateness are not here.
 const rich = buildEvidence({
   ...base,
   entries: [],
@@ -129,23 +96,18 @@ const rich = buildEvidence({
     { station: 'PIC / Keyholder', level: 'Can train others' },
   ],
   notes: [
-    { kind: 'Late arrival', minutes: 10 },
-    { kind: 'Late arrival', minutes: 5 },
     { kind: 'Praise', minutes: null },
-    { kind: 'No-show', minutes: null },
     { kind: 'Complaint', minutes: null },
   ],
   swaps: { given: 2, taken: 1 },
 });
 eq('stations signed off of recorded', [rich.stationsSignedOff, rich.stationsTotal], [2, 3]);
-eq('late count and minutes', [rich.lateArrivals, rich.lateMinutes], [2, 15]);
-eq('no shows', rich.noShows, 1);
 eq('praise and complaints', [rich.praise, rich.complaints], [1, 1]);
 eq('swaps given and taken', [rich.swapsGiven, rich.swapsTaken], [2, 1]);
 
 // With nothing logged, the panel reports zeros rather than inventing anything.
 const bare = buildEvidence({ ...base, entries: [] });
-eq('bare panel is zero, not guessed', [bare.stationsSignedOff, bare.stationsTotal, bare.lateArrivals, bare.praise, bare.swapsGiven], [0, 0, 0, 0, 0]);
+eq('bare panel is zero, not guessed', [bare.stationsSignedOff, bare.stationsTotal, bare.praise, bare.swapsGiven], [0, 0, 0, 0]);
 
 rmSync(dir, { recursive: true, force: true });
 for (const f of fails) console.error('FAIL ' + f);

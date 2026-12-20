@@ -170,7 +170,52 @@ function PhPage() {
       </VisualElement>
 
       <VisualElement as="div" visualId="routes--app-ph-tsx-div-171-6" className="mb-8 overflow-auto rounded-lg border border-border bg-card" data-foh-element="balances" style={{ order: visualBlocks.indexOf('balances') }}>
-        <VisualElement as="table" visualId="routes--app-ph-tsx-table-172-8" className="w-full text-sm">
+      {/* Phones get cards: a column per public holiday plus eight figures cannot be read at 360px. */}
+      <div className="divide-y divide-border sm:hidden">
+        {visibleRows.length === 0 && (
+          <div className="px-4 py-6 text-center text-sm text-muted-foreground">No staff match the current filters.</div>
+        )}
+        {visibleRows.map(({ s, l }) => (
+          <div key={s.id} className="px-3 py-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="truncate text-xs font-semibold">{s.name}</div>
+                <div className="text-xs text-muted-foreground">{s.department}</div>
+              </div>
+              {l.balance > alert ? (
+                <Pill tone="bad">Schedule lieu</Pill>
+              ) : l.balance < 0 ? (
+                <Pill tone="bad">Negative</Pill>
+              ) : l.balance > 0 ? (
+                <Pill tone="warn">Lieu owed</Pill>
+              ) : (
+                <Pill tone="muted">Clear</Pill>
+              )}
+            </div>
+            <div className="mt-1.5 grid grid-cols-3 gap-x-3 gap-y-1 text-xs tabular-nums">
+              <span><span className="text-muted-foreground">PH worked </span>{l.phWorked}</span>
+              <span><span className="text-muted-foreground">Earned </span>{l.earned.toFixed(1)}</span>
+              <span><span className="text-muted-foreground">b/f </span>{l.bf.toFixed(1)}</span>
+              <span><span className="text-muted-foreground">Adjust </span>{l.adjust.toFixed(1)}</span>
+              <span><span className="text-muted-foreground">Taken </span>{l.taken.toFixed(1)}</span>
+              <span className={cn('font-semibold', (l.balance > alert || l.balance < 0) && 'text-danger')}>
+                <span className="font-normal text-muted-foreground">Balance </span>{l.balance.toFixed(1)}
+              </span>
+            </div>
+            {data.holidays.length > 0 && (
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                {data.holidays.map(h => (
+                  <span key={h.id} className="inline-flex items-center gap-1">
+                    <span className="text-muted-foreground">{h.name}</span>
+                    <ShiftChip code={hCode.get(`${s.id}|${h.date}`) ?? ''} rota={rota} />
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+        <VisualElement as="table" visualId="routes--app-ph-tsx-table-172-8" className="hidden w-full text-sm sm:table">
           <VisualElement as="thead" visualId="routes--app-ph-tsx-thead-173-10" className="bg-muted text-xs text-muted-foreground">
             <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-174-12">
               <VisualScope visualId="routes--app-ph-tsx-SortableHeader-175-14"><SortableHeader
@@ -279,7 +324,42 @@ function PhPage() {
             </Select>
           </VisualElement>
         </VisualElement>
-        <VisualElement as="table" visualId="routes--app-ph-tsx-table-281-8" className="w-full min-w-[560px] text-sm">
+        <div className="divide-y divide-border sm:hidden">
+          {visibleLog.map(l => (
+            <div key={l.id} className="flex items-start justify-between gap-2 px-3 py-2.5">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="font-semibold">{data.staff.find(s => s.id === l.staffId)?.name ?? 'Unknown'}</span>
+                  <Pill tone={l.type === 'PH taken' ? 'warn' : 'muted'}>{l.type}</Pill>
+                  <span className="text-muted-foreground">{l.date ? shortDate(l.date) : '—'}</span>
+                </div>
+                <div className="mt-0.5 text-xs text-muted-foreground">{l.description}</div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1">
+                <span className="font-mono text-xs tabular-nums">{l.amount > 0 ? '+' : ''}{l.amount}</span>
+                <ConfirmButton
+                  variant="ghost"
+                  ariaLabel="Delete ledger row"
+                  className="h-9 w-9 rounded-full p-0"
+                  title="Delete this ledger row?"
+                  description={`${shortDate(l.date)} · ${l.type} · ${l.amount > 0 ? '+' : ''}${l.amount}. This cannot be undone.`}
+                  confirmLabel="Delete row"
+                  onConfirm={() => removeLieu.mutate(l.id)}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </ConfirmButton>
+              </div>
+            </div>
+          ))}
+          {visibleLog.length === 0 && (
+            <div className="p-6 text-center text-sm text-muted-foreground">
+              {data.lieu.length === 0
+                ? 'No ledger entries yet. Add a “PH taken” row when someone takes a lieu day.'
+                : 'No ledger entries match the current filters.'}
+            </div>
+          )}
+        </div>
+        <VisualElement as="table" visualId="routes--app-ph-tsx-table-281-8" className="hidden w-full text-sm sm:table">
           <VisualElement as="tbody" visualId="routes--app-ph-tsx-tbody-282-10">
             {visibleLog.map(l => (
               <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-284-14" visualInstance={l.id} key={l.id} className="border-t border-border first:border-t-0 hover:bg-muted/20">

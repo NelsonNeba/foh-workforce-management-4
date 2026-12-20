@@ -3,10 +3,15 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
-import { cn } from '@project/components/lib/utils';
 import { FileCheck2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
+import {
+  ResponsiveDialog,
+  ResponsiveDialogContent,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from '../../components/responsive-dialog';
 import { Label } from '@project/components/ui/label';
 import { Textarea } from '@project/components/ui/textarea';
 import { Switch } from '@project/components/ui/switch';
@@ -49,7 +54,7 @@ import {
 import { deleteSick, saveSick } from '../../lib/roster.functions';
 import { EVIDENCE, SICK_STATUSES, type SickEp } from '../../lib/types';
 import { sumDaysByStatus } from '../../lib/leave';
-import { bradford, sickDaysUsed, sickSpells, sickTierForDay } from '../../lib/sick-tier';
+import { sickDaysUsed, sickSpells, sickTierForDay } from '../../lib/sick-tier';
 import { AwayBlocks } from '../../components/away-blocks';
 
 export const Route = createFileRoute('/_app/sick')({
@@ -105,8 +110,8 @@ function SickPage() {
   const count = (st: string) => sumDaysByStatus(eps, st);
   // Article 31 works on the leave YEAR, not the month: whoever has left the 15 full-pay days is heading into
   // half pay, which is a fact the person and their manager should see before the next absence.
-  // Spells, not only days: three separate absences matter more than one long one, and Bradford (spells^2
-  // x days) is the weighting managers actually act on. 100 is the usual trigger.
+  // Spells, not only days: three separate absences are a different pattern from one long one. Shown as
+  // two plain facts, spells and days, alphabetical by name - no score and no ranking.
   const yearRows = useMemo(() => {
     const year = ym.slice(0, 4);
     const ids = new Set(data.sick.filter(e => e.toDate.startsWith(year) || e.fromDate.startsWith(year)).map(e => e.staffId));
@@ -114,9 +119,9 @@ function SickPage() {
       .map(id => {
         const days = sickDaysUsed(data.sick, id, year);
         const spells = sickSpells(data.sick, id, year);
-        return { id, name: name(id), days, spells, bradford: bradford(spells, days) };
+        return { id, name: name(id), days, spells };
       })
-      .sort((a, b) => b.bradford - a.bradford);
+      .sort((a, b) => a.name.localeCompare(b.name));
   }, [data.sick, ym]);
 
   const bands = useMemo(() => {
@@ -242,22 +247,16 @@ function SickPage() {
       {yearRows.length > 0 && (
         <VisualElement as="div" visualId="routes--app-sick-tsx-div-242-8" className="mb-4 overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="year" style={{ order: visualBlocks.indexOf('year') }}>
           <VisualElement as="div" visualId="routes--app-sick-tsx-div-243-10" className="border-b border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {ym.slice(0, 4)} to date - spells, days and Bradford
+            {ym.slice(0, 4)} to date - spells and days
           </VisualElement>
-          <VisualElement as="table" visualId="routes--app-sick-tsx-table-246-10" className="w-full min-w-[520px] text-xs">
+          <VisualElement as="table" visualId="routes--app-sick-tsx-table-246-10" className="w-full text-xs">
             <VisualElement as="thead" visualId="routes--app-sick-tsx-thead-247-12" className="text-[10px] uppercase tracking-wide text-muted-foreground">
               <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-248-14">
                 <VisualElement as="th" visualId="routes--app-sick-tsx-th-249-16" className="px-3.5 py-1 text-left font-semibold">Name</VisualElement>
                 <VisualElement as="th" visualId="routes--app-sick-tsx-th-250-16" className="px-2 py-1 text-right font-semibold" title="Separate absences">
                   Spells
                 </VisualElement>
-                <VisualElement as="th" visualId="routes--app-sick-tsx-th-253-16" className="px-2 py-1 text-right font-semibold">Days</VisualElement>
-                <VisualElement as="th" visualId="routes--app-sick-tsx-th-254-16"
-                  className="px-3.5 py-1 text-right font-semibold"
-                  title="Spells squared x days - 100 is the usual trigger"
-                >
-                  Bradford
-                </VisualElement>
+                <VisualElement as="th" visualId="routes--app-sick-tsx-th-253-16" className="px-3.5 py-1 text-right font-semibold">Days</VisualElement>
               </VisualElement>
             </VisualElement>
             <VisualElement as="tbody" visualId="routes--app-sick-tsx-tbody-262-12">
@@ -265,15 +264,7 @@ function SickPage() {
                 <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-264-16" visualInstance={r.id} key={r.id} className="border-t border-border">
                   <VisualElement as="td" visualId="routes--app-sick-tsx-td-265-18" className="px-3.5 py-1 font-semibold">{r.name}</VisualElement>
                   <VisualElement as="td" visualId="routes--app-sick-tsx-td-266-18" className="px-2 py-1 text-right font-mono tabular-nums">{r.spells}</VisualElement>
-                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-267-18" className="px-2 py-1 text-right font-mono tabular-nums">{r.days}</VisualElement>
-                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-268-18"
-                    className={cn(
-                      'px-3.5 py-1 text-right font-mono tabular-nums',
-                      r.bradford >= 100 && 'font-semibold text-destructive',
-                    )}
-                  >
-                    {r.bradford}
-                  </VisualElement>
+                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-267-18" className="px-3.5 py-1 text-right font-mono tabular-nums">{r.days}</VisualElement>
                 </VisualElement>
               ))}
             </VisualElement>
@@ -370,7 +361,66 @@ function SickPage() {
       </Toolbar></VisualScope>
 
       <VisualElement as="div" visualId="routes--app-sick-tsx-div-371-6" data-foh-element="episodes" className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('episodes') }}>
-        <VisualElement as="table" visualId="routes--app-sick-tsx-table-372-8" className="w-full text-xs">
+        {/* Phones get cards: ten columns cannot be read at 360px, they can only be scrolled. */}
+        <div className="divide-y divide-border sm:hidden">
+          {visibleEps.map(e => {
+            const used = sickDaysUsed(data.sick, e.staffId, e.toDate.slice(0, 4));
+            return (
+              <div key={e.id} className="px-3 py-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold">{name(e.staffId)}</div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">
+                      {shortDate(e.fromDate)} – {shortDate(e.toDate)} · {e.totalDays} day{e.totalDays === 1 ? '' : 's'} · {e.month}
+                    </div>
+                    <div className="mt-0.5 text-xs text-muted-foreground">
+                      {used}/90 · {sickTierForDay(used).toLowerCase()}
+                    </div>
+                  </div>
+                  <Pill tone={e.status === 'Justified' ? 'good' : e.status === 'Unjustified' ? 'bad' : 'warn'}>{e.status}</Pill>
+                </div>
+                {e.note && <div className="mt-1 text-xs text-muted-foreground">{e.note}</div>}
+                <div className="mt-1.5 flex items-center justify-between gap-2">
+                  <span className="min-w-0 truncate text-xs text-muted-foreground">
+                    {e.evidence}
+                    {e.certificates.map(c => (
+                      <a key={c.url} href={c.url} target="_blank" rel="noreferrer" className="ml-1 inline-flex text-primary" title={c.filename}>
+                        <FileCheck2 className="h-3.5 w-3.5" />
+                      </a>
+                    ))}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    <Button aria-label="Edit this sick episode" size="icon" variant="ghost" className="h-9 w-9 rounded-full" onClick={() => open(e)}>
+                      <Pencil className="h-3 w-3" />
+                    </Button>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button aria-label="Delete this sick episode" size="icon" variant="ghost" className="h-9 w-9 rounded-full">
+                          <Trash2 className="h-3 w-3" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent className="rounded-lg">
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete this sick episode?</AlertDialogTitle>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel className="rounded-full">Cancel</AlertDialogCancel>
+                          <AlertDialogAction className="rounded-full" onClick={() => remove.mutate(e.id)}>Delete</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+          {visibleEps.length === 0 && (
+            <div className="p-6 text-center text-sm text-muted-foreground">
+              {eps.length === 0 ? `No sick episodes in ${monthLabel(ym)}.` : 'No sick episodes match the current filters.'}
+            </div>
+          )}
+        </div>
+        <VisualElement as="table" visualId="routes--app-sick-tsx-table-372-8" className="hidden w-full text-xs sm:table">
           <VisualElement as="thead" visualId="routes--app-sick-tsx-thead-373-10" className="bg-muted text-left text-xs text-muted-foreground">
             <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-374-12">
               <VisualScope visualId="routes--app-sick-tsx-SortableHeader-375-14"><SortableHeader
@@ -497,11 +547,11 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
   const crosses = d.fromDate.slice(0, 7) !== d.toDate.slice(0, 7);
   const valid = d.staffId && d.fromDate && d.toDate && d.toDate >= d.fromDate;
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>{d.id ? 'Edit' : 'Log'} sick episode</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{d.id ? 'Edit' : 'Log'} sick episode</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="routes--app-sick-tsx-div-504-8" className="grid gap-3">
           <VisualElement as="div" visualId="routes--app-sick-tsx-div-505-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-506-12" className="text-xs">Staff member</VisualElement>
@@ -587,7 +637,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
             <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-586-12" className="text-xs font-normal">Also mark these days as Sick on the schedule</VisualElement>
           </VisualElement>
         </VisualElement>
-        <DialogFooter>
+        <ResponsiveDialogFooter>
           <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-590-10" variant="outline" className="h-9 rounded-full text-xs" onClick={onClose}>
             Cancel
           </VisualElement>
@@ -599,8 +649,8 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
           >
             {save.isPending ? 'Saving…' : 'Save'}
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }

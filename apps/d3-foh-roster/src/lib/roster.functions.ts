@@ -865,7 +865,6 @@ async function loadAppraisalDetail(appraisalId: string) {
 
   const codeMap = new Map(codes.map(c => [c.code, c]));
   const entries = await loadEntries(appraisal.periodFrom, appraisal.periodTo, person.id);
-  const episodes = await loadSick(person.id);
 
   // The goal mark looks at goals set before this review, not the ones it will create.
   const previous = goals.filter(g => g.staffId === person.id && g.appraisalId !== appraisal.id);
@@ -873,7 +872,6 @@ async function loadAppraisalDetail(appraisalId: string) {
     periodFrom: appraisal.periodFrom,
     periodTo: appraisal.periodTo,
     entries: entries.map(e => ({ date: e.date, hours: hoursForCode(codeMap.get(e.code)) })),
-    episodes: episodes.map(e => ({ fromDate: e.fromDate, toDate: e.toDate, episodeKey: e.episodeKey })),
     absence: { kind: person.absenceKind, from: person.absenceFrom, to: person.absenceTo },
     certExpiryDate: person.certExpiryDate,
     skills: person.skills,

@@ -67,9 +67,9 @@ export function withinProbation(hireDate: string, date: string): boolean {
 }
 
 /**
- * Spells: how many separate absences, not how many days. Two colds cost more trust than one long one, so the
- * Absence Log reports spells beside days - and Bradform, spells^2 x days, is the standard way to weight them.
- * A multi-month episode is several rows with one episode key, so spells dedupe on the key.
+ * Spells: how many separate absences, not how many days. The Absence Log reports spells beside days as two
+ * plain facts - no score and no ranking. A multi-month episode is several rows with one episode key, so
+ * spells dedupe on the key.
  */
 export function sickSpells(
   episodes: readonly { staffId: string; fromDate: string; toDate: string; episodeKey?: string }[],
@@ -83,9 +83,4 @@ export function sickSpells(
     seen.add(e.episodeKey || `${e.staffId}|${e.fromDate}`);
   }
   return seen.size;
-}
-
-/** Bradford factor: spells squared times days. The score a manager acts on. */
-export function bradford(spells: number, days: number): number {
-  return spells * spells * days;
 }

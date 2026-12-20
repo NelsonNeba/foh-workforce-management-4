@@ -23,7 +23,7 @@ writeFileSync(
     `export { accruedInYear, accrualStart, bookableFor, monthlyCredit, summarizeAnnualLeave, defaultLeaveDays, leaveEndDate, LEAVE_DEFAULT_DAYS, LEAVE_LAW_NOTES, findOverlap, workingDaysBetween } from '${join(src, 'lib/leave.ts').replace(/\\/g, '/')}';`,
     `export { buildDraft, draftIssues } from '${join(src, 'lib/draft.ts').replace(/\\/g, '/')}';`,
     `export { checkPlan, daysPerMonth, monthTotals, usedInMonth } from '${join(src, 'lib/leave-plan.ts').replace(/\\/g, '/')}';`,
-    `export { sickDaysUsed, sickDaysBefore, sickSpells, bradford, sickTierForDay, SICK_DAYS_MAX, withinProbation } from '${join(src, 'lib/sick-tier.ts').replace(/\\/g, '/')}';`,
+    `export { sickDaysUsed, sickDaysBefore, sickSpells, sickTierForDay, SICK_DAYS_MAX, withinProbation } from '${join(src, 'lib/sick-tier.ts').replace(/\\/g, '/')}';`,
     `export { chargedDays, collectWarnings, holidaySet } from '${join(src, 'lib/warnings.ts').replace(/\\/g, '/')}';`,
   ].join('\n'),
 );
@@ -50,7 +50,7 @@ const {
   absenceOn, parentalWindowEnd,
   monthlyCredit, accruedInYear, accrualStart, summarizeAnnualLeave, bookableFor,
   defaultLeaveDays, leaveEndDate, LEAVE_LAW_NOTES, findOverlap, workingDaysBetween, unclassifiedRuns,
-  sickDaysUsed, sickDaysBefore, sickSpells, bradford, sickTierForDay, withinProbation, sickDaysInRange,
+  sickDaysUsed, sickDaysBefore, sickSpells, sickTierForDay, withinProbation, sickDaysInRange,
 } = mod;
 
 // ── dates ───────────────────────────────────────────────────────────────────
@@ -370,14 +370,13 @@ check('days before a date', sickDaysBefore(sickEps, 's1', '2026-12-03'), 5);
 check('probation covers the first six months', withinProbation('2026-07-01', '2026-10-01'), true);
 check('probation ends after six months', withinProbation('2026-07-01', '2027-02-02'), false);
 
-// ── spells, Bradford and the ledger rule ──────────────────────────────────
+// ── spells and the ledger rule ────────────────────────────────────────────
 const splitEpisode = [
   { staffId: 's1', fromDate: '2026-11-28', toDate: '2026-11-30', episodeKey: 'k1' },
   { staffId: 's1', fromDate: '2026-12-01', toDate: '2026-12-03', episodeKey: 'k1' },
   { staffId: 's1', fromDate: '2026-12-20', toDate: '2026-12-20', episodeKey: 'k2' },
 ];
 check('a month-split episode is one spell', sickSpells(splitEpisode, 's1', '2026'), 2);
-check('Bradford is spells squared times days', bradford(3, 10), 90);
 
 // Sick counts from the log and the cells, on days due in - but not on a rest day.
 const ledgerRota = new Rota({

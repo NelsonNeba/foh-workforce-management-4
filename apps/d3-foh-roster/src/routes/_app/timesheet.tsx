@@ -96,7 +96,7 @@ function TimesheetPage() {
             <VisualElement as="div" visualId="routes--app-timesheet-tsx-div-95-12" className="text-lg font-semibold print:text-sm">{monthLabel(ym)}</VisualElement>
           </VisualElement>
         </VisualElement>
-        <VisualElement as="table" visualId="routes--app-timesheet-tsx-table-98-8" className="w-full min-w-[520px] text-sm print:min-w-0 print:text-[10.5px] print:leading-[1.2]">
+        <VisualElement as="table" visualId="routes--app-timesheet-tsx-table-98-8" className="hidden w-full text-sm sm:table print:table print:min-w-0 print:text-[10.5px] print:leading-[1.2]">
           <VisualElement as="thead" visualId="routes--app-timesheet-tsx-thead-99-10" className="text-left text-xs text-muted-foreground print:text-[9.5px]">
             <VisualElement as="tr" visualId="routes--app-timesheet-tsx-tr-100-12" className="border-b border-border">
               <VisualElement as="th" visualId="routes--app-timesheet-tsx-th-101-14" className="py-2 font-semibold print:py-0.5">Date</VisualElement>
@@ -193,6 +193,77 @@ function TimesheetPage() {
             </VisualElement>
           </VisualElement>
         </VisualElement>
+        {/* Phones get cards: a five-column timesheet cannot be read at 360px without panning, and its
+            totals live in the table footer. The cards carry the same days and the same totals. */}
+        <div className="space-y-1.5 sm:hidden print:hidden">
+          {!days.some(d => rota.get(s.id, d)) && (
+            <div className="rounded-lg border border-border px-3 py-6 text-center text-sm text-muted-foreground">
+              No shifts on the roster for {monthLabel(ym)} - nothing to invoice yet.
+            </div>
+          )}
+          {days.map(d => {
+            const r = timesheetDay(rota, s.id, d, rota.settings.phPaidHours);
+            return (
+              <div
+                key={d}
+                className={cn(
+                  'flex items-center justify-between gap-2 rounded-lg border border-border px-3 py-2',
+                  r.ph && 'border-warning-border bg-warning-subtle dark:bg-warning/10',
+                )}
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <span className="font-mono font-semibold tabular-nums">{DOW[dow(d)]} {Number(d.slice(8, 10))}</span>
+                    <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px]">{r.code || '—'}</span>
+                  </div>
+                  <div className="mt-0.5 truncate text-xs text-muted-foreground">{r.label}</div>
+                </div>
+                <div className="shrink-0 text-right text-xs tabular-nums">
+                  <div className="font-mono font-semibold">{r.worked}<span className="font-normal text-muted-foreground"> worked</span></div>
+                  <div className="font-mono text-muted-foreground">{r.hours === null ? '—' : `${r.hours}h`}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 space-y-1 rounded-lg border border-border bg-muted/40 p-3 text-xs sm:hidden print:hidden">
+          <div className="flex justify-between gap-2 font-semibold">
+            <span>Total hours (on site + paid days off)</span>
+            <span className="font-mono tabular-nums">{sum.paidHours}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>Hours worked</span>
+            <span className="font-mono tabular-nums">{sum.workedHours}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>Days worked</span>
+            <span className="font-mono tabular-nums">{sum.worked}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>Public holidays - {sum.ph.phNotWorked} paid, not worked · {sum.ph.phWorked} worked</span>
+            <span className="font-mono tabular-nums">{sum.ph.phIdleHours}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>PH lieu taken - {sum.ph.lieuDays} day(s)</span>
+            <span className="font-mono tabular-nums">{sum.ph.lieuHours}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>Monthly cap ({s.weeklyCapDays} days/week, public holidays excluded)</span>
+            <span className="font-mono tabular-nums">{sum.cap}</span>
+          </div>
+          <div className={cn('flex justify-between gap-2', sum.worked > sum.cap ? 'text-danger' : 'text-success')}>
+            <span>Difference vs cap</span>
+            <span className="font-mono tabular-nums">{sum.worked - sum.cap > 0 ? '+' : ''}{sum.worked - sum.cap}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>Leave taken - {sum.leave.annual} annual · {sum.leave.sick} sick · {sum.leave.absence} absence · {sum.leave.unauthorised} unauthorised</span>
+            <span className="font-mono tabular-nums">{sum.leave.annual + sum.leave.sick + sum.leave.absence + sum.leave.unauthorised}</span>
+          </div>
+          <div className="flex justify-between gap-2 text-muted-foreground">
+            <span>PH lieu earned this month</span>
+            <span className="font-mono tabular-nums">{sum.ph.lieuEarned}</span>
+          </div>
+        </div>
         <VisualElement as="div" visualId="routes--app-timesheet-tsx-div-195-8" className="mt-12 grid grid-cols-2 gap-12 text-xs text-muted-foreground print:mt-4 print:gap-8 print:text-[11px]">
           <VisualElement as="div" visualId="routes--app-timesheet-tsx-div-196-10" className="border-t border-border pt-2 print:pt-1">Employee signature</VisualElement>
           <VisualElement as="div" visualId="routes--app-timesheet-tsx-div-197-10" className="border-t border-border pt-2 print:pt-1">Manager signature</VisualElement>

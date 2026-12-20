@@ -4,17 +4,19 @@
  * Every field here is either a number traced back to a stored row, or explicitly absent - there is no
  * default, no sample, and no estimate. The one rule that matters: protected absence (maternity, parental,
  * bereavement) is shown as context and never counted as something to judge.
+ *
+ * Sickness and lateness are deliberately NOT evidence here. Attendance never feeds a review: the panel
+ * reports work facts (days, hours, stations, guest moments, goals, certificate) and nothing derived
+ * from being unwell or late.
  */
 export const PROTECTED_KINDS = ['Maternity', 'Parental', 'Bereavement'];
 
 export type EvidenceEntry = { date: string; hours: number };
-export type EvidenceEpisode = { fromDate: string; toDate: string; episodeKey: string };
 
 export type EvidenceInput = {
   periodFrom: string;
   periodTo: string;
   entries: EvidenceEntry[];
-  episodes: EvidenceEpisode[];
   absence: { kind: string; from: string; to: string };
   certExpiryDate: string;
   skills: string[];
@@ -29,8 +31,6 @@ export type Evidence = {
   rosteredDays: number;
   workedDays: number;
   hours: number;
-  sickSpells: number;
-  sickDays: number;
   protectedKind: string;
   protectedDays: number;
   certExpiryDate: string;
@@ -40,9 +40,6 @@ export type Evidence = {
   goalsTotal: number;
   stationsSignedOff: number;
   stationsTotal: number;
-  lateArrivals: number;
-  lateMinutes: number;
-  noShows: number;
   praise: number;
   complaints: number;
   extraMile: number;
@@ -66,10 +63,6 @@ export function buildEvidence(input: EvidenceInput): Evidence {
   const worked = input.entries.filter(e => e.hours > 0);
   const uniqueDays = new Set(worked.map(e => e.date));
 
-  const inPeriod = input.episodes.filter(e => overlapDays(e.fromDate, e.toDate, input.periodFrom, input.periodTo) > 0);
-  const spells = new Set(inPeriod.map(e => e.episodeKey || `${e.fromDate}~${e.toDate}`));
-  const sickDays = inPeriod.reduce((sum, e) => sum + overlapDays(e.fromDate, e.toDate, input.periodFrom, input.periodTo), 0);
-
   const kind = input.absence.kind;
   const protectedKind = PROTECTED_KINDS.includes(kind) ? kind : '';
   const protectedDays =
@@ -91,8 +84,6 @@ export function buildEvidence(input: EvidenceInput): Evidence {
     rosteredDays: input.entries.length,
     workedDays: uniqueDays.size,
     hours: Math.round(worked.reduce((sum, e) => sum + e.hours, 0) * 10) / 10,
-    sickSpells: spells.size,
-    sickDays,
     protectedKind,
     protectedDays,
     certExpiryDate: input.certExpiryDate,
@@ -104,9 +95,6 @@ export function buildEvidence(input: EvidenceInput): Evidence {
       stations.filter(s => s.level === 'Signed off' || s.level === 'Can train others').map(s => s.station),
     ).size,
     stationsTotal: new Set(stations.map(s => s.station)).size,
-    lateArrivals: count('Late arrival'),
-    lateMinutes: notes.filter(n => n.kind === 'Late arrival').reduce((sum, n) => sum + (n.minutes ?? 0), 0),
-    noShows: count('No-show'),
     praise: count('Praise'),
     complaints: count('Complaint'),
     extraMile: count('Extra mile'),

@@ -596,23 +596,11 @@ function AppraisalDetail() {
                 hint={`of ${evidence.rosteredDays} rostered`}
               /></VisualScope>
               <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-597-14"><Measure label="Hours on site" value={`${evidence.hours}h`} hint="including paid breaks" /></VisualScope>
-              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-598-14"><Measure
-                label="Sick"
-                value={`${evidence.sickDays}d`}
-                hint={`${evidence.sickSpells} spell${evidence.sickSpells === 1 ? '' : 's'}`}
-                tone={evidence.sickDays > 0 ? 'warn' : undefined}
-              /></VisualScope>
               <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-604-14"><Measure
                 label="Stations"
                 value={evidence.stationsTotal ? `${evidence.stationsSignedOff}/${evidence.stationsTotal}` : 'None'}
                 hint={evidence.stationsTotal ? 'signed off' : 'nothing signed off yet'}
                 tone={evidence.stationsTotal && evidence.stationsSignedOff === evidence.stationsTotal ? 'good' : undefined}
-              /></VisualScope>
-              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-610-14"><Measure
-                label="Late / no-show"
-                value={`${evidence.lateArrivals} / ${evidence.noShows}`}
-                hint={evidence.lateMinutes ? `${evidence.lateMinutes} min late in total` : 'nothing recorded'}
-                tone={evidence.lateArrivals + evidence.noShows > 0 ? 'warn' : undefined}
               /></VisualScope>
               <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-616-14"><Measure
                 label="Guest moments"

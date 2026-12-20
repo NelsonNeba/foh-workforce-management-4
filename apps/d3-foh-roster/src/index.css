@@ -17,8 +17,9 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 4%;
 
-    /* 38% lightness: 5.10:1 on white and with white text (was 53% = 2.94:1 either way) */
-    --primary: 1 60% 56%;
+    /* Red action colour. 50% lightness: 5.07:1 with white text and 4.69:1 on the app canvas (was 56% =
+       4.26:1 with white, which failed AA on every primary button). Verify with scripts/design-audit.mjs. */
+    --primary: 1 60% 50%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 46% 23%;
@@ -41,9 +42,9 @@
 
     --border: 36 18% 86%;
     --input: 36 14% 80%;
-    --ring: 1 60% 56%;
+    --ring: 1 60% 50%;
 
-    --chart-1: 1 60% 56%;
+    --chart-1: 1 60% 50%;
     --chart-2: 72 70% 31%;
     --chart-3: 173 70% 32%;
     --chart-4: 197 70% 40%;
@@ -51,12 +52,12 @@
 
     --sidebar-background: 240 46% 23%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 1 60% 56%;
-    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-primary: 1 72% 68%;
+    --sidebar-primary-foreground: 0 0% 6%;
     --sidebar-accent: 353 67% 38%;
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 49 47% 76%;
-    --sidebar-ring: 1 60% 56%;
+    --sidebar-ring: 1 60% 50%;
 
     /* matches the surfaces (rounded-lg, 8px). Chips are 6px; nothing was ever 20.8px. */
     --radius: 0.75rem;
@@ -92,8 +93,11 @@
     --popover: 0 0% 14.9020%;
     --popover-foreground: 0 0% 89.8039%;
 
-    --primary: 217.2193 91.2195% 59.8039%;
-    --primary-foreground: 0 0% 100%;
+    /* Same red as light mode, lifted to 66% so it reads on the dark surface (#262626 = 4.87:1) and
+       pairs with a near-black label (6.36:1). The blue that used to live here made dark mode a
+       different product. */
+    --primary: 1 72% 66%;
+    --primary-foreground: 0 0% 6%;
 
     --secondary: 0 0% 14.9020%;
     --secondary-foreground: 0 0% 89.8039%;
@@ -101,17 +105,17 @@
     --muted: 0 0% 12.1569%;
     --muted-foreground: 0 0% 63.9216%;
 
-    --accent: 224.4444 64.2857% 32.9412%;
-    --accent-foreground: 213.3333 96.9231% 87.2549%;
+    --accent: 353 60% 34%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84% 67%;
     --destructive-foreground: 0 63% 10%;
 
     --border: 0 0% 25.0980%;
     --input: 0 0% 25.0980%;
-    --ring: 217.2193 91.2195% 59.8039%;
+    --ring: 1 72% 66%;
 
-    --chart-1: 213.1169 93.9024% 67.8431%;
+    --chart-1: 1 72% 66%;
     --chart-2: 217.2193 91.2195% 59.8039%;
     --chart-3: 221.2121 83.1933% 53.3333%;
     --chart-4: 224.2781 76.3265% 48.0392%;
@@ -119,12 +123,12 @@
 
     --sidebar-background: 0 0% 9.0196%;
     --sidebar-foreground: 0 0% 89.8039%;
-    --sidebar-primary: 217.2193 91.2195% 59.8039%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 224.4444 64.2857% 32.9412%;
-    --sidebar-accent-foreground: 213.3333 96.9231% 87.2549%;
+    --sidebar-primary: 1 72% 66%;
+    --sidebar-primary-foreground: 0 0% 6%;
+    --sidebar-accent: 353 60% 34%;
+    --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 0 0% 25.0980%;
-    --sidebar-ring: 217.2193 91.2195% 59.8039%;
+    --sidebar-ring: 1 72% 66%;
   }
 }
 
@@ -182,6 +186,14 @@
     [role='button'].h-9,
     input.h-9 {
       min-height: 44px;
+    }
+    /* Schedule cells: the phone chip stays 30px tall, but the button around it is 44px (see the
+       roster-cell height in schedule.tsx) and this invisible ::after widens the hit area to 44px,
+       so a thumb gets a real target without widening the grid or growing the pill. */
+    .roster-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0 -3px;
     }
   }
 

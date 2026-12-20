@@ -22,7 +22,13 @@ import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
+import {
+  ResponsiveDialog,
+  ResponsiveDialogContent,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from '../../components/responsive-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Switch } from '@project/components/ui/switch';
 import { cn } from '@project/components/lib/utils';
@@ -749,10 +755,12 @@ function LeaveDialog({
   plan: { month: string; days: number | null }[];
   onClose: () => void;
 }) {
-  // Each type opens at the length the law gives it: annual 30 days, maternity 60, parental 5 working days,
-  // bereavement 3 (5 for a spouse). Moving the start keeps that length and only moves the anchor.
+  // Annual leave opens on ONE day. It used to open on the statutory maximum (30 days, starting a week
+  // out), one tap from submitting a month-long request by accident; the 1/3/5-day chips are the fast
+  // path for a longer booking. Statutory types keep the length the law gives them: maternity 60,
+  // parental 5 working days, bereavement 3 (5 for a spouse).
   const [fromDate, setFromDate] = useState(addDays(todayIso(), 7));
-  const [toDate, setToDate] = useState(leaveEndDate('Annual Vacation', addDays(todayIso(), 7), 30));
+  const [toDate, setToDate] = useState(leaveEndDate('Annual Vacation', addDays(todayIso(), 7), 1));
   const setStart = (d: string) => {
     setFromDate(d);
     setToDate(leaveEndDate(leaveType, d, daysCount));
@@ -770,14 +778,18 @@ function LeaveDialog({
     'Leave request submitted for manager approval',
   );
 
-  const valid = Boolean(fromDate && toDate && toDate >= fromDate && fromDate >= todayIso() && daysCount <= 90);
+  // Annual leave cannot exceed the balance on file: a request larger than the days available is one the
+  // manager can only decline. Statutory types (maternity, parental, bereavement) are entitlements, not
+  // drawn from the annual balance, so they are not capped by it.
+  const overBalance = leaveType === 'Annual Vacation' && daysCount > remainingLeave;
+  const valid = Boolean(fromDate && toDate && toDate >= fromDate && fromDate >= todayIso() && daysCount <= 90 && !overBalance);
 
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>Request vacation or leave</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>Request vacation or leave</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="routes--app-me-tsx-div-780-8" className="space-y-3 text-xs">
           <VisualElement as="div" visualId="routes--app-me-tsx-div-781-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-me-tsx-Label-782-12" className="text-xs">Leave type</VisualElement>
@@ -811,6 +823,27 @@ function LeaveDialog({
               <DatePicker value={new Date(`${toDate}T00:00:00`)} onChange={d => d && setToDate(format(d, 'yyyy-MM-dd'))} />
             </VisualElement>
           </VisualElement>
+          {leaveType === 'Annual Vacation' && (
+            <div className="flex items-center gap-1.5">
+              {[1, 3, 5].map(n => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setToDate(leaveEndDate(leaveType, fromDate, n))}
+                  aria-pressed={daysCount === n}
+                  className="h-9 rounded-full border border-border px-3.5 text-xs text-muted-foreground hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                >
+                  {n} day{n === 1 ? '' : 's'}
+                </button>
+              ))}
+            </div>
+          )}
+          {overBalance && (
+            <p role="alert" className="text-xs text-danger">
+              That is {daysCount - remainingLeave} day{daysCount - remainingLeave === 1 ? '' : 's'} more than the{' '}
+              {remainingLeave.toFixed(1)} days you have available. Shorten the dates or pick fewer days.
+            </p>
+          )}
           {LEAVE_LAW_NOTES[leaveType] && <VisualElement as="p" visualId="routes--app-me-tsx-p-813-41" className="text-xs text-muted-foreground">{LEAVE_LAW_NOTES[leaveType]}</VisualElement>}
           {daysCount > 0 && (
             <VisualElement as="div" visualId="routes--app-me-tsx-div-815-12" className="flex items-center justify-between rounded-lg bg-muted px-3 py-1.5 text-xs">
@@ -818,7 +851,7 @@ function LeaveDialog({
                 Duration: <VisualElement as="strong" visualId="routes--app-me-tsx-strong-817-26" className="font-mono">{daysCount}</VisualElement> day{daysCount === 1 ? '' : 's'}
               </VisualElement>
               {leaveType === 'Annual Vacation' && (
-                <VisualElement as="span" visualId="routes--app-me-tsx-span-820-16" className={cn(daysCount > remainingLeave && 'font-semibold text-destructive')}>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-820-16" className={cn(daysCount > remainingLeave && 'font-semibold text-danger')}>
                   Available: <VisualElement as="strong" visualId="routes--app-me-tsx-strong-821-29" className="font-mono">{remainingLeave.toFixed(1)}d</VisualElement>
                   <VisualElement as="span" visualId="routes--app-me-tsx-span-822-18" className="opacity-70">
                     {' '}
@@ -848,7 +881,7 @@ function LeaveDialog({
             />
           </VisualElement>
         </VisualElement>
-        <DialogFooter>
+        <ResponsiveDialogFooter>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-851-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
@@ -860,9 +893,9 @@ function LeaveDialog({
           >
             {send.isPending ? 'Submitting…' : 'Submit request'}
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }
 
@@ -940,11 +973,11 @@ function SwapDialog({
         )));
 
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>Offer or swap a shift</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>Offer or swap a shift</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         {myUpcomingShifts.length === 0 ? (
           <VisualElement as="p" visualId="routes--app-me-tsx-p-948-10" className="text-xs text-muted-foreground">You don't have any upcoming working shifts rostered yet.</VisualElement>
         ) : (
@@ -1067,7 +1100,7 @@ function SwapDialog({
             </VisualElement>
           </VisualElement>
         )}
-        <DialogFooter>
+        <ResponsiveDialogFooter>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1070-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
@@ -1081,9 +1114,9 @@ function SwapDialog({
               {send.isPending ? 'Submitting…' : type === 'Open Shift' ? 'Post Open Shift' : 'Request Swap'}
             </VisualElement>
           )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }
 
@@ -1093,11 +1126,11 @@ function DayOffDialog({ onClose }: { onClose: () => void }) {
   const send = useRosterMutation(() => requestDayOff({ data: { date, reason } }), 'Request sent to your manager');
   const valid = date >= todayIso();
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>Request a day off</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>Request a day off</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="routes--app-me-tsx-div-1100-8" className="space-y-3 text-xs">
           <VisualElement as="div" visualId="routes--app-me-tsx-div-1101-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1102-12" className="text-xs">Date</VisualElement>
@@ -1109,7 +1142,7 @@ function DayOffDialog({ onClose }: { onClose: () => void }) {
             <VisualElement as={Input} type="text" autoComplete="off" aria-label="Reason (optional)" visualId="routes--app-me-tsx-Input-1108-12" value={reason} maxLength={200} onChange={e => setReason(e.target.value)} />
           </VisualElement>
         </VisualElement>
-        <DialogFooter>
+        <ResponsiveDialogFooter>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1112-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
@@ -1121,9 +1154,9 @@ function DayOffDialog({ onClose }: { onClose: () => void }) {
           >
             Send request
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }
 
@@ -1150,11 +1183,11 @@ function SickDialog({ onClose }: { onClose: () => void }) {
   const tooLong = addDays(from, 60) < to;
   const valid = file && to >= from && !tooLong;
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>Submit a sick certificate</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>Submit a sick certificate</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="routes--app-me-tsx-div-1157-8" className="space-y-3 text-xs">
           <VisualElement as="div" visualId="routes--app-me-tsx-div-1158-10" className="grid grid-cols-2 gap-3">
             <VisualElement as="div" visualId="routes--app-me-tsx-div-1159-12" className="space-y-1">
@@ -1190,7 +1223,7 @@ function SickDialog({ onClose }: { onClose: () => void }) {
             <VisualElement as={Input} type="text" autoComplete="off" aria-label="Note (optional - no medical details)" visualId="routes--app-me-tsx-Input-1189-12" value={note} maxLength={300} onChange={e => setNote(e.target.value)} />
           </VisualElement>
         </VisualElement>
-        <DialogFooter>
+        <ResponsiveDialogFooter>
           <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1193-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
@@ -1202,8 +1235,8 @@ function SickDialog({ onClose }: { onClose: () => void }) {
           >
             Submit
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }

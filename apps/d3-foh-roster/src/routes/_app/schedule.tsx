@@ -2383,19 +2383,27 @@ function CellView(props: CellProps) {
     f.missing && 'Unassigned',
   ].filter(Boolean) as string[];
 
-  const cellClass = cn(
+  // The phone chip stays 30px tall, but the button around it is 44px on touch pointers
+  // ([@media(pointer:coarse)]:h-11) so a thumb gets a real target - a 42 x 30 cell was the primary
+  // editing surface on a phone. .roster-cell::after in index.css widens the hit area to 44px across
+  // the 42px column. With a mouse the button is exactly the chip.
+  const chipClass = cn(
     // One shape for every cell: a 6px rounded chip, same radius as the picker's chips and the legend swatches.
     // A stadium radius made short codes ('Off', 'PH') read as circles next to long ones ('07-18').
     'relative flex w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-md text-center font-mono leading-none text-neutral-800',
     narrow ? 'h-[30px] px-0.5 text-[11px]' : 'h-[24px] px-1 text-xs',
-    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
-    isSelected && 'outline outline-1 -outline-offset-1 outline-primary',
     showFlags && f.missing && 'border-2 border-dashed border-warning-border',
     showFlags && (f.shortRest || f.overCap) && 'ring-2 ring-inset ring-red-600',
     showFlags && f.longRun && 'outline outline-2 -outline-offset-2 outline-violet-600',
     !code && 'bg-transparent',
   );
-  const cellStyle = { backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined };
+  const cellClass = cn(
+    'roster-cell relative flex w-full items-center justify-center',
+    narrow && '[@media(pointer:coarse)]:h-11',
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
+    isSelected && 'outline outline-1 -outline-offset-1 outline-primary',
+  );
+  const chipStyle = { backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined };
   const label = `${staff.name}, ${shortDate(date)}: ${code || 'unassigned'}${tips.length ? ` - ${tips.join(', ')}` : ''}`;
   const body = (
     <>
@@ -2465,9 +2473,10 @@ function CellView(props: CellProps) {
             aria-label={label}
             title={tips.join(' · ') || `${staff.name} · ${shortDate(date)}`}
             className={cellClass}
-            style={cellStyle}
           >
-            {body}
+            <span className={chipClass} style={chipStyle}>
+              {body}
+            </span>
           </VisualElement>
         </PopoverTrigger>
         <PopoverContent
