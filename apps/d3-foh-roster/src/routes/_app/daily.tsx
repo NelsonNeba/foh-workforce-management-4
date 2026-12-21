@@ -1,19 +1,19 @@
 import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { z } from 'zod';
-import { CalendarDays } from 'lucide-react';
+import { SlidersHorizontal, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
 import { Calendar } from '@project/components/ui/calendar';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@project/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@project/components/ui/sheet';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@project/components/ui/alert-dialog';
-import { DayNav, GroupTabs, PageHeader, PageSkeleton, RouteError, SectionFilter, Segmented, Stat } from '../../components/bits';
+import { DayNav, GroupTabs, OptionTiles, PageHeader, PageSkeleton, RouteError, SectionFilter, Segmented, Stat } from '../../components/bits';
 import { dailyVisualLayoutQuery, dayBoardQuery, useDayBoardRota, useRosterMutation } from '../../lib/queries';
 import {
   HOURS,
@@ -134,11 +134,13 @@ function DailyPage() {
 
   const [tab, setTab] = useState<'board' | 'stations' | 'cash'>('board');
   const [dateOpen, setDateOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   // Money is managers' business: the tab only exists for them, and every petty cash function checks again
   // server-side, because a hidden tab is not a permission.
   const { data: me } = useQuery(meQuery);
   const maySeeCash = !!me?.isAdmin;
   const isToday = date === todayIso();
+  const activeFilters = (group !== 'All' ? 1 : 0) + (section ? 1 : 0);
   const nowHour = venueHour();
   const onNow = isToday ? groupStaff.filter(s => rota.covers(s.id, date, nowHour)).length : null;
 
@@ -161,52 +163,50 @@ function DailyPage() {
       <VisualScope visualId="routes--app-daily-tsx-PageHeader-155-6"><PageHeader
         title="Day Board"
         subtitle={`${shortDate(date)} · ${day.onDuty} of ${day.target} on duty · ${Math.round(totalHours)}h`}
-        nav={<VisualScope visualId="routes--app-daily-tsx-DayNav-158-13"><DayNav date={date} onChange={d => setSearch({ date: d })} /></VisualScope>}
-        actions={
-          <Sheet open={dateOpen} onOpenChange={setDateOpen}>
-            <SheetTrigger asChild>
-              <VisualElement as={Button} visualId="routes--app-daily-tsx-Button-170-14"
-                variant="outline"
-                aria-label="Jump to a date"
-                title="Jump to a date"
-                className={cn(
-                  'h-11 w-11 rounded-full px-0 transition-colors sm:h-9 sm:w-9',
-                  isToday ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground',
-                )}
-              >
-                <CalendarDays className="h-4 w-4" />
-              </VisualElement>
-            </SheetTrigger>
-            <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
-              <SheetHeader className="text-left">
-                <SheetTitle className="text-sm font-semibold">Jump to a date</SheetTitle>
-              </SheetHeader>
-              <div className="flex justify-center">
-                <Calendar
-                  mode="single"
-                  selected={new Date(`${date}T12:00:00`)}
-                  defaultMonth={new Date(`${date}T12:00:00`)}
-                  onSelect={d => {
-                    if (!d) return;
-                    setSearch({ date: format(d, 'yyyy-MM-dd') });
-                    setDateOpen(false);
-                  }}
-                />
-              </div>
-              <Button
-                variant="ghost"
-                className="h-11 w-full rounded-full text-xs font-normal text-primary"
-                onClick={() => {
-                  setSearch({ date: todayIso() });
-                  setDateOpen(false);
-                }}
-              >
-                Jump to today
-              </Button>
-            </SheetContent>
-          </Sheet>
-        }
+        nav={<VisualScope visualId="routes--app-daily-tsx-DayNav-158-13"><DayNav date={date} onChange={d => setSearch({ date: d })} onPick={() => setDateOpen(true)} /></VisualScope>}
+        actions={!isToday ? (
+          <Button
+            variant="outline"
+            className="h-11 rounded-full px-3.5 text-xs font-normal sm:h-9"
+            onClick={() => setSearch({ date: todayIso() })}
+          >
+            Today
+          </Button>
+        ) : undefined}
       /></VisualScope>
+
+      {/* The date label in DayNav is the picker; this sheet is controlled from it. */}
+      <Sheet open={dateOpen} onOpenChange={setDateOpen}>
+        <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-sm font-semibold">Jump to a date</SheetTitle>
+          </SheetHeader>
+          <div className="flex justify-center">
+            <Calendar
+              mode="single"
+              selected={new Date(`${date}T12:00:00`)}
+              defaultMonth={new Date(`${date}T12:00:00`)}
+              onSelect={d => {
+                if (!d) return;
+                setSearch({ date: format(d, 'yyyy-MM-dd') });
+                setDateOpen(false);
+              }}
+            />
+          </div>
+          {!isToday && (
+            <Button
+              variant="ghost"
+              className="h-11 w-full rounded-full text-xs font-normal text-primary"
+              onClick={() => {
+                setSearch({ date: todayIso() });
+                setDateOpen(false);
+              }}
+            >
+              Jump to today
+            </Button>
+          )}
+        </SheetContent>
+      </Sheet>
 
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-182-6" className="mb-[var(--global-section-gap,16px)] max-w-full">
         <VisualScope visualId="routes--app-daily-tsx-Segmented-183-8"><Segmented<'board' | 'stations' | 'cash'>
@@ -260,16 +260,68 @@ function DailyPage() {
       </VisualElement>
 
 
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-234-6" className="mb-[var(--global-section-gap,16px)] flex flex-wrap items-center gap-2" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
-        <VisualElement as="div" visualId="routes--app-daily-tsx-div-235-8" className="flex items-center gap-1.5">
-          <VisualElement as="span" visualId="routes--app-daily-tsx-span-236-10" className="text-[0.714em] font-semibold uppercase tracking-wider text-muted-foreground">Team</VisualElement>
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-234-6" className="mb-[var(--global-section-gap,16px)] space-y-2" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
+        {/* Desktop keeps the two capsules (each named for a reader, not by a 10px label). */}
+        <div className="hidden flex-wrap items-center gap-2 sm:flex">
           <VisualScope visualId="routes--app-daily-tsx-GroupTabs-237-10"><GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} /></VisualScope>
-        </VisualElement>
-        <VisualElement as="div" visualId="routes--app-daily-tsx-div-239-8" className="flex items-center gap-1.5">
-          <VisualElement as="span" visualId="routes--app-daily-tsx-span-240-10" className="text-[0.714em] font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</VisualElement>
           <VisualScope visualId="routes--app-daily-tsx-SectionFilter-241-10"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
-        </VisualElement>
+        </div>
+        {/* Phone: one Filters button with a count, plus removable chips for whatever is active. */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Button
+            variant="outline"
+            className="h-11 rounded-full px-3.5 text-xs font-normal sm:hidden"
+            onClick={() => setFiltersOpen(true)}
+          >
+            <SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            Filters
+            {activeFilters > 0 && (
+              <span className="ml-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 font-mono text-[10px] font-semibold leading-none text-primary-foreground">{activeFilters}</span>
+            )}
+          </Button>
+          {group !== 'All' && (
+            <button type="button" onClick={() => setSearch({ group: undefined })}
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
+              Team: {group} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+              <span className="sr-only">Remove team filter</span>
+            </button>
+          )}
+          {section && (
+            <button type="button" onClick={() => setSearch({ section: undefined })}
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
+              Rows: {section} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+              <span className="sr-only">Remove staff rows filter</span>
+            </button>
+          )}
+          {activeFilters > 0 && (
+            <button type="button" onClick={() => setSearch({ group: undefined, section: undefined })}
+              className="inline-flex h-9 items-center px-2 text-xs font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:underline sm:h-8">
+              Reset filters
+            </button>
+          )}
+        </div>
       </VisualElement>
+
+      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+        <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-sm font-semibold">Filters</SheetTitle>
+          </SheetHeader>
+          <div className="space-y-4">
+            <div>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Team</h3>
+              <OptionTiles ariaLabel="Team" options={GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
+            </div>
+            <div>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</h3>
+              <OptionTiles ariaLabel="Staff rows" columns={3}
+                options={[{ value: 'All', label: 'Any' }, { value: 'Opening', label: 'Opening' }, { value: 'Closing', label: 'Closing' }]}
+                value={section ?? 'All'}
+                onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-245-6" className="space-y-[var(--global-section-gap,16px)]" data-foh-element="staff" style={{ order: blockOrder.indexOf('staff') }}>
         {byDept.map(({ key, dep, rows, on }) => (
@@ -399,6 +451,14 @@ function DayRow({
   note?: string;
 }) {
   const [open, setOpen] = useState(false);
+  // Phones get the picker as a bottom sheet (the house pattern); desktop keeps the anchored popover.
+  const [wide, setWide] = useState(() => typeof window === 'undefined' || window.matchMedia('(min-width: 640px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const on = () => setWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const [ruleConfirm, setRuleConfirm] = useState<{ code: string; issues: string[] } | null>(null);
   const save = useRosterMutation(
     (v: { code: string; prev?: string; undo?: boolean }) =>
@@ -475,22 +535,40 @@ function DayRow({
           {note && <VisualElement as="div" visualId="routes--app-daily-tsx-div-413-19" className="mt-0.5 truncate text-[0.857em] italic text-muted-foreground">{note}</VisualElement>}
         </VisualElement>
 
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover open={wide && open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <VisualElement as="button" visualId="routes--app-daily-tsx-button-418-12"
               type="button"
               aria-label={`${staff.name} on ${shortDate(date)}: ${code || 'unassigned'}. Change shift`}
               disabled={save.isPending}
-              className="day-chip flex shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[0.857em] font-semibold text-neutral-900"
+              className={cn(
+                'day-chip flex shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[0.857em] font-semibold text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                // An empty cell used to look like plain text; the dashed plate says "tap to set".
+                !code && !away && 'border border-dashed border-border bg-muted/40 text-foreground hover:bg-muted',
+              )}
               style={{ backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined }}
             >
               {code || (away ? '—' : 'Set')}
             </VisualElement>
           </PopoverTrigger>
-          <PopoverContent className="w-[min(17rem,calc(100vw-1rem))] rounded-lg border-border p-2" align="end" sideOffset={4} collisionPadding={8}>
-            <ShiftChoices rota={rota} staff={staff} date={date} onSet={next => chooseShift(next)} />
-          </PopoverContent>
+          {wide && (
+            <PopoverContent className="w-[min(17rem,calc(100vw-1rem))] rounded-lg border-border p-2" align="end" sideOffset={4} collisionPadding={8}>
+              <ShiftChoices rota={rota} staff={staff} date={date} onSet={next => chooseShift(next)} />
+            </PopoverContent>
+          )}
         </Popover>
+        {/* Phone: the same picker as a bottom sheet - the anchored popover re-anchors to whichever row
+            was tapped and covers its neighbours on a 390px screen. */}
+        {!wide && (
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+              <SheetHeader className="text-left">
+                <SheetTitle className="text-sm font-semibold">Change shift</SheetTitle>
+              </SheetHeader>
+              <ShiftChoices rota={rota} staff={staff} date={date} onSet={next => chooseShift(next)} />
+            </SheetContent>
+          </Sheet>
+        )}
       </VisualElement>
       <AlertDialog open={!!ruleConfirm} onOpenChange={open => !open && setRuleConfirm(null)}>
         <AlertDialogContent className="rounded-lg">

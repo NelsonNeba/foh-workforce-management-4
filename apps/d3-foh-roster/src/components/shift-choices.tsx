@@ -44,8 +44,10 @@ export function ShiftChoices({
   const statusChoices = choices.filter(c => !isWork(c.code));
   const currentChoice = choices.find(c => c.code === current);
   const flagged = choices.filter(c => c.notes.length > 0);
-  // The reason for whichever marked option the pointer or the keyboard is on; null falls back to the count.
+  // The reason for whichever marked option the pointer or the keyboard is on; null falls back to the
+  // current shift's own notes, then to the count. Touch has no hover, so the baseline must say something.
   const [hint, setHint] = useState<string | null>(null);
+  const currentReason = currentChoice?.notes.join(' · ') || null;
 
   const option = (c: ShiftChoice) => {
     const isCurrent = c.code === current;
@@ -70,7 +72,7 @@ export function ShiftChoices({
         className={cn(
           // The same chip as a schedule cell: h-30/11px below 1024, h-24/12px above it, mono, leading-none.
           'shift-choice relative flex h-[30px] items-center justify-center overflow-hidden whitespace-nowrap rounded-md border px-0.5',
-          'text-center font-mono text-[11px] leading-none transition-colors lg:h-[24px] lg:px-1 lg:text-xs',
+          'text-center font-mono text-[11px] leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:h-[24px] lg:px-1 lg:text-xs',
           isCurrent ? 'border-primary bg-primary/10 font-semibold ring-1 ring-primary' : 'border-border hover:bg-muted',
         )}
         style={{ backgroundColor: fill, color: fill ? FILL_INK : undefined }}
@@ -119,7 +121,7 @@ export function ShiftChoices({
           onClick={() => onSet('')}
           aria-label={`Clear ${staff.name}'s shift on ${shortDate(date)}`}
           title="Clear cell"
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:w-8"
         >
           <X aria-hidden="true" className="size-4" />
         </VisualElement>
@@ -131,9 +133,9 @@ export function ShiftChoices({
           <VisualElement as="div" visualId="components-shift-choices-tsx-div-130-10" className="grid grid-cols-3 gap-1">{statusChoices.map(option)}</VisualElement>
         </VisualElement>
       )}
-      {(hint || flagged.length > 0) && (
-        <VisualElement as="p" visualId="components-shift-choices-tsx-p-134-8" className={cn('text-[10px] leading-tight', hint ? 'font-semibold text-warning' : 'text-muted-foreground')}>
-          {hint ?? `${flagged.length} of ${choices.length} would break a rule`}
+      {(hint || currentReason || flagged.length > 0) && (
+        <VisualElement as="p" visualId="components-shift-choices-tsx-p-134-8" className={cn('text-[10px] leading-tight', hint || currentReason ? 'font-semibold text-warning' : 'text-muted-foreground')}>
+          {hint ?? (currentReason ? `Current: ${currentReason}` : `${flagged.length} of ${choices.length} would break a rule`)}
         </VisualElement>
       )}
     </VisualElement>

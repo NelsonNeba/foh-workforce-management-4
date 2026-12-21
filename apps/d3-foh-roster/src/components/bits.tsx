@@ -213,7 +213,7 @@ export function PageHeader({
 }
 
 /** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
-export function DayNav({ date, onChange }: { date: string; onChange: (d: string) => void }) {
+export function DayNav({ date, onChange, onPick }: { date: string; onChange: (d: string) => void; onPick?: () => void }) {
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-12 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
       <VisualElement as={Button} visualId="components-bits-tsx-Button-218-6"
@@ -225,7 +225,20 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
       >
         <ChevronLeft className="h-3.5 w-3.5" />
       </VisualElement>
-      <VisualElement as="span" visualId="components-bits-tsx-span-227-6" className="min-w-[116px] text-center text-xs font-semibold tracking-[-0.014em]">{shortDate(date)}</VisualElement>
+      {onPick ? (
+        <VisualElement as="button" visualId="components-bits-tsx-button-227-5"
+          type="button"
+          onClick={onPick}
+          aria-haspopup="dialog"
+          aria-label={`Change date, currently ${shortDate(date)}`}
+          title="Change date"
+          className="inline-flex h-11 min-w-[116px] items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[-0.014em] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8"
+        >
+          {shortDate(date)}
+        </VisualElement>
+      ) : (
+        <VisualElement as="span" visualId="components-bits-tsx-span-227-6" className="min-w-[116px] text-center text-xs font-semibold tracking-[-0.014em]">{shortDate(date)}</VisualElement>
+      )}
       <VisualElement as={Button} visualId="components-bits-tsx-Button-228-6"
         variant="ghost"
         size="icon"
@@ -290,14 +303,18 @@ export function Segmented<T extends string>({
   value,
   onChange,
   gap,
+  ariaLabel,
 }: {
   options: { value: T; label: string }[];
   value: T;
   onChange: (v: T) => void;
   gap?: boolean;
+  ariaLabel?: string;
 }) {
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-299-4"
+      role="group"
+      aria-label={ariaLabel}
       className={cn(
         'no-scrollbar flex h-12 max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-border bg-card p-0.5 sm:h-9',
         gap && 'gap-0.5',
@@ -310,7 +327,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] font-normal tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            'h-11 whitespace-nowrap rounded-full px-2 text-xs font-normal tracking-[-0.014em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:px-3',
             value === o.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
           )}
         >
@@ -367,7 +384,7 @@ export function OptionTiles<T extends string>({
 }
 
 export function GroupTabs({ value, onChange }: { value: GroupFilter; onChange: (g: GroupFilter) => void }) {
-  return <VisualScope visualId="components-bits-tsx-Segmented-369-9"><Segmented options={GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={value} onChange={onChange} /></VisualScope>;
+  return <VisualScope visualId="components-bits-tsx-Segmented-369-9"><Segmented ariaLabel="Team" options={GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={value} onChange={onChange} /></VisualScope>;
 }
 
 const DEPT_GROUP_LABELS: Record<DeptGroupFilter, string> = {
@@ -381,6 +398,7 @@ export function DeptGroupTabs({ value, onChange }: { value: DeptGroupFilter; onC
   return (
     <VisualScope visualId="components-bits-tsx-Segmented-381-4"><Segmented
       gap
+      ariaLabel="Department"
       options={DEPT_GROUP_FILTERS.map(d => ({ value: d, label: DEPT_GROUP_LABELS[d] }))}
       value={value}
       onChange={onChange}
@@ -554,7 +572,10 @@ export function SectionFilter({
   value: 'All' | 'Opening' | 'Closing';
   onChange: (v: 'All' | 'Opening' | 'Closing') => void;
 }) {
+  // 'All' as a value keeps the route param stable; the label reads 'Any' so it never repeats the Team
+  // capsule's 'All' beside it.
   const options: ('All' | 'Opening' | 'Closing')[] = ['All', 'Opening', 'Closing'];
+  const label = (o: 'All' | 'Opening' | 'Closing') => (o === 'All' ? 'Any' : o);
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-557-4"
       role="group"
@@ -568,13 +589,13 @@ export function SectionFilter({
           aria-pressed={value === o}
           onClick={() => onChange(o)}
           className={cn(
-            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            'h-11 whitespace-nowrap rounded-full px-2 text-xs tracking-[-0.014em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:px-3',
             value === o
               ? 'bg-primary font-normal text-primary-foreground'
               : 'font-normal text-muted-foreground hover:text-foreground',
           )}
         >
-          {o}
+          {label(o)}
         </VisualElement>
       ))}
     </VisualElement>

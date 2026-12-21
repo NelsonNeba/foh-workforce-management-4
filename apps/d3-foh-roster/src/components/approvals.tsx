@@ -2,7 +2,7 @@ import { VisualElement, VisualScope } from './visual-content';
 import { useMemo, useState } from 'react';
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { ArrowLeftRight, CalendarOff, Check, Inbox, Palmtree, X } from 'lucide-react';
+import { ArrowLeftRight, CalendarOff, Check, ChevronDown, Inbox, Palmtree, X } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import {
   AlertDialog,
@@ -86,8 +86,8 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
           )}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="h-9 rounded-full">Back</AlertDialogCancel>
-          <AlertDialogAction className="h-9 rounded-full" onClick={onApprove}>
+          <AlertDialogCancel className="h-11 rounded-full sm:h-9">Back</AlertDialogCancel>
+          <AlertDialogAction className="h-11 rounded-full sm:h-9" onClick={onApprove}>
             Approve and overwrite
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -177,21 +177,22 @@ export function UnifiedApprovals({
         <VisualElement as="button" visualId="components-approvals-tsx-button-176-8"
           type="button"
           onClick={() => setExpanded(e => !e)}
-          className="flex items-center gap-1.5 text-[0.857em] font-semibold uppercase tracking-wider text-foreground"
+          aria-expanded={expanded}
+          className="flex min-h-11 items-center gap-1.5 rounded-md text-[0.857em] font-semibold uppercase tracking-wider text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
         >
           <Inbox className="h-3.5 w-3.5 text-primary" />
           <VisualElement as="span" visualId="components-approvals-tsx-span-182-10">Requests awaiting approval ({totalCount})</VisualElement>
-          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-[0.857em] font-semibold text-primary">{expanded ? '▴' : '▾'}</VisualElement>
+          <ChevronDown aria-hidden="true" className={cn('h-3.5 w-3.5 shrink-0 text-primary transition-transform', !expanded && '-rotate-90')} />
         </VisualElement>
 
         {expanded && (
-          <VisualElement as="div" visualId="components-approvals-tsx-div-187-10" className="flex flex-wrap rounded-full border border-border bg-background p-0.5">
+          <VisualElement as="div" visualId="components-approvals-tsx-div-187-10" role="group" aria-label="Request type" className="no-scrollbar flex max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto rounded-full border border-border bg-background p-0.5">
             {(
               [
                 ['all', `All (${totalCount})`],
-                ['leave', `Vacation / Leave (${pendingLeaves.length})`],
-                ['off', `Day Off (${dayOffs.length})`],
-                ['swap', `Shift Swaps (${swaps.length})`],
+                ['leave', `Leave (${pendingLeaves.length})`],
+                ['off', `Day off (${dayOffs.length})`],
+                ['swap', `Swaps (${swaps.length})`],
               ] as const
             ).map(([k, lbl]) => (
               <VisualElement as="button" visualId="components-approvals-tsx-button-196-14" visualInstance={k}
@@ -200,7 +201,7 @@ export function UnifiedApprovals({
                 aria-pressed={kindFilter === k}
                 onClick={() => setKindFilter(k)}
                 className={cn(
-                  'rounded-full px-2.5 py-0.5 text-[0.857em] font-normal transition-colors active:opacity-70',
+                  'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[0.857em] font-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-70 sm:h-7 sm:px-2.5',
                   kindFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
