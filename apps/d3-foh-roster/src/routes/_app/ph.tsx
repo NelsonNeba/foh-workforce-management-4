@@ -125,7 +125,7 @@ function PhPage() {
           </>
         }
       /></VisualScope>
-      <VisualElement as="div" visualId="routes--app-ph-tsx-div-127-6" className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-127-6" className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
         <VisualScope visualId="routes--app-ph-tsx-Stat-128-8"><Stat label="PH days on calendar" value={data.holidays.length} /></VisualScope>
         <VisualScope visualId="routes--app-ph-tsx-Stat-129-8"><Stat label="PH worked (staff-days)" value={total('phWorked')} /></VisualScope>
         <VisualScope visualId="routes--app-ph-tsx-Stat-130-8"><Stat label="Lieu earned" value={total('earned').toFixed(1)} /></VisualScope>

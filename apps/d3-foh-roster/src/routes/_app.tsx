@@ -261,7 +261,7 @@ function Layout() {
           const Icon=item.icon;
           return <Link key={item.to+item.label} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
             aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
-            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors lg:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
+            className={cn('group relative flex min-h-[44px] items-center rounded-lg text-sm transition-colors md:min-h-[var(--nav-row-height,36px)]',isCollapsed?'justify-center px-0':'gap-3 px-3',active?'bg-white font-semibold text-secondary shadow-sm':'font-medium text-white/80 hover:bg-white/10 hover:text-white')}>
             <Icon className={cn('h-4 w-4 shrink-0',active?'text-accent':'text-white/60 group-hover:text-white')} style={{color:navConfig.color}}/>
             {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
           </Link>;
@@ -315,11 +315,11 @@ function Layout() {
   );
 
   return (
-    <div className="foh-design flex min-h-screen flex-col bg-background lg:flex-row">
+    <div className="foh-design flex min-h-screen flex-col bg-background md:flex-row">
       <style>{navCss+elementCss}</style>
 
-      {/* Phone & tablet header (< lg): compact white bar, hamburger opens the drawer. */}
-      <header className="sticky top-0 z-40 border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur supports-[backdrop-filter]:bg-card/85 print:hidden lg:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
+      {/* Phone header (< md): compact white bar, hamburger opens the drawer. Tablets (>= 768) get the rail. */}
+      <header className="sticky top-0 z-40 border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] backdrop-blur supports-[backdrop-filter]:bg-card/85 print:hidden md:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
         <div className="flex h-14 items-center gap-2 px-2 sm:px-4">
           <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu"
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-foreground hover:bg-muted active:bg-muted">
@@ -359,7 +359,7 @@ function Layout() {
         </SheetContent>
       </Sheet>
 
-      {/* Desktop sidebar (>= lg). Collapsed = the 56px rail; hover or focus peeks it open as an overlay
+      {/* Sidebar (>= md, so tablets get it too). Collapsed = the 56px rail; hover or focus peeks it open as an overlay
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
         style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 208px)' }}
@@ -367,7 +367,7 @@ function Layout() {
         // peek panel's inner z-50 is trapped inside it and the page's positioned table cells
         // (sticky name column z-10, pinned header z-30, fullscreen grid z-45) painted over the peek.
         // Lifting the aside itself to the root layer puts the whole peek on top of the page.
-        className={cn('hidden shrink-0 transition-[width] duration-200 print:hidden lg:sticky lg:top-0 lg:flex lg:h-screen', collapsed && 'z-50')}
+        className={cn('hidden shrink-0 transition-[width] duration-200 print:hidden md:sticky md:top-0 md:flex md:h-screen', collapsed && 'z-50')}
         onPointerEnter={e => { if (collapsed && e.pointerType !== 'touch') setPeek(true); }}
         onPointerLeave={() => setPeek(false)}
         onFocusCapture={() => { if (collapsed) setPeek(true); }}
@@ -422,12 +422,12 @@ function Layout() {
           <VisualContentProvider screen={visualScreen} saved={pageContent.data??EMPTY_CONTENT} savedGlobal={globalPrefs.data??DEFAULT_GLOBAL_SETTINGS}><Outlet /></VisualContentProvider>
         </main>
         {/* Space for the phone tab bar so the page end is never hidden under it. */}
-        <div className="h-[calc(3.75rem+env(safe-area-inset-bottom))] lg:hidden print:hidden" aria-hidden />
+        <div className="h-[calc(3.75rem+env(safe-area-inset-bottom))] md:hidden print:hidden" aria-hidden />
       </div>
 
       {/* Phone bottom tab bar (< lg) */}
       <nav data-foh-nav aria-label="Quick navigation"
-        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur print:hidden lg:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
+        className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur print:hidden md:hidden" style={{backgroundColor:navConfig.background,color:navConfig.color}}>
         <div className="flex h-[3.75rem] items-stretch justify-around px-1">
           {mobileQuickTabs.slice(0, 4).map(tab => {
             const active = path.startsWith(tab.to) && (!tab.view || meView === tab.view);
