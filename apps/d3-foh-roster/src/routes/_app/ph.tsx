@@ -113,7 +113,7 @@ function PhPage() {
   return (
     <VisualElement as="div" visualId="routes--app-ph-tsx-div-113-4" className="flex flex-col">
       <VisualScope visualId="routes--app-ph-tsx-PageHeader-114-6"><PageHeader
-        title="PH & Lieu"
+        title="PH & Lieu Ledger"
         subtitle={`Working a public holiday earns ${data.settings.phLieuRate.toFixed(1)} day in lieu. Balance = b/f + earned + adjustments − taken.`}
         nav={<VisualScope visualId="routes--app-ph-tsx-RouteMonthNav-117-13"><RouteMonthNav ym={ym} /></VisualScope>}
         actions={

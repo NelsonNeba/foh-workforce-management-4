@@ -186,15 +186,13 @@ export function PageHeader({
   style?: React.CSSProperties;
   'data-foh-element'?: string;
 }) {
-  // Phone: the title is sr-only - the sticky phone header already shows the page name, so keeping a
-  // visible h1 here printed the same words twice in the same 15px semibold. The row is just the time
-  // stepper / actions now; the h1 stays in the tree for screen readers. Desktop keeps the 22/26px
-  // title with its subtitle.
+  // Phone: one row - a 15px title and the time stepper beside it, no subtitle. Desktop keeps the
+  // 22/26px title with its subtitle. The subtitle was 1–3 lines of grey explanation on every screen.
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-191-4" data-foh-element={element} style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
       <VisualElement as="div" visualId="components-bits-tsx-div-192-6" className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:items-end sm:gap-x-3 sm:gap-y-2">
         <VisualElement as="div" visualId="components-bits-tsx-div-193-8" className="min-w-0 flex-1 sm:flex-none">
-          <VisualElement as="h1" visualId="components-bits-tsx-h1-194-10" data-foh-element="page-title" className="sr-only truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:not-sr-only sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
+          <VisualElement as="h1" visualId="components-bits-tsx-h1-194-10" data-foh-element="page-title" className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
             {title}
           </VisualElement>
           {subtitle && (
