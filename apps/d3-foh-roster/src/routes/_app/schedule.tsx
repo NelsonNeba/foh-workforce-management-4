@@ -2783,7 +2783,7 @@ function hintLocked() {
   const now = Date.now();
   if (now - lastLockHint < 4000) return;
   lastLockHint = now;
-  toast('Roster is locked', { description: 'Tap the padlock by the date bar to start editing.' });
+  toast('Viewing only - tap the padlock by the date to edit.');
 }
 
 function FooterRows({ rota, days, today }: { rota: Rota; days: string[]; today: string }) {
