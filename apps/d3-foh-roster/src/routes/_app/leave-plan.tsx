@@ -69,7 +69,7 @@ function LeavePlanPage() {
               variant="ghost"
               aria-label="Previous year"
               size="icon"
-              className="h-9 w-9 rounded-full"
+              className="rounded-full"
               onClick={() => go(-1)}
             >
               <ChevronLeft className="h-3.5 w-3.5" />
@@ -79,7 +79,7 @@ function LeavePlanPage() {
               variant="ghost"
               aria-label="Next year"
               size="icon"
-              className="h-9 w-9 rounded-full"
+              className="rounded-full"
               onClick={() => go(1)}
             >
               <ChevronRight className="h-3.5 w-3.5" />
@@ -281,11 +281,11 @@ function PlanDialog({
             <VisualElement as="span" visualId="routes--app-leave-plan-tsx-span-280-12" />
           )}
           <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-282-10" className="flex gap-2">
-            <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-283-12" variant="outline" className="h-9 rounded-full" onClick={onClose}>
+            <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-283-12" variant="outline" className="rounded-full" onClick={onClose}>
               Cancel
             </VisualElement>
             <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-286-12"
-              className="h-9 rounded-full"
+              className="rounded-full"
               disabled={invalid || save.isPending}
               title={invalid ? 'Enter between 0.5 and 31 days, or leave it blank' : undefined}
               onClick={() => save.mutate()}

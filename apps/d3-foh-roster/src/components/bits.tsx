@@ -106,7 +106,7 @@ export function RouteError({ error, reset }: { error: Error; reset: () => void }
       <AlertTriangle className="h-6 w-6 text-warning" />
       <VisualElement as="p" visualId="components-bits-tsx-p-106-6" className="text-sm font-semibold text-foreground">This page couldn't load</VisualElement>
       <VisualElement as="p" visualId="components-bits-tsx-p-107-6" className="max-w-md text-xs text-muted-foreground">{error.message}</VisualElement>
-      <VisualElement as={Button} visualId="components-bits-tsx-Button-108-6" variant="outline" className="mt-1 h-9 rounded-full" onClick={reset}>
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-108-6" variant="outline" className="mt-1 rounded-full" onClick={reset}>
         Try again
       </VisualElement>
     </VisualElement>
@@ -232,7 +232,7 @@ export function WeekNav({ week, onChange, onPick }: { week: string; onChange: (w
           aria-haspopup="dialog"
           aria-label={`Change week, currently ${shortDate(week)}`}
           title="Change week"
-          className="inline-flex h-11 min-w-[116px] items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[-0.014em] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8"
+          className="inline-flex h-11 min-w-[116px] items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[-0.014em] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
         >
           {shortDate(week)}
         </VisualElement>
@@ -272,7 +272,7 @@ export function DayNav({ date, onChange, onPick }: { date: string; onChange: (d:
           aria-haspopup="dialog"
           aria-label={`Change date, currently ${shortDate(date)}`}
           title="Change date"
-          className="inline-flex h-11 min-w-[116px] items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[-0.014em] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8"
+          className="inline-flex h-11 min-w-[116px] items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[-0.014em] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
         >
           {shortDate(date)}
         </VisualElement>

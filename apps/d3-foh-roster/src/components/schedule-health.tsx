@@ -88,16 +88,16 @@ export function IssueNavigator({
       <VisualElement as="span" visualId="components-schedule-health-tsx-span-87-6" className="shrink-0 tabular-nums text-muted-foreground">
         {index + 1}/{checks.length}
       </VisualElement>
-      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-90-6" variant="ghost" size="icon" className="h-8 w-8" aria-label="Previous issue" onClick={() => onStep(-1)}>
+      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-90-6" variant="ghost" size="icon" aria-label="Previous issue" onClick={() => onStep(-1)}>
         <ChevronLeft className="h-4 w-4" />
       </VisualElement>
-      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-93-6" variant="ghost" size="icon" className="h-8 w-8" aria-label="Next issue" onClick={() => onStep(1)}>
+      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-93-6" variant="ghost" size="icon" aria-label="Next issue" onClick={() => onStep(1)}>
         <ChevronRight className="h-4 w-4" />
       </VisualElement>
-      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-96-6" variant="outline" size="sm" className="h-8" onClick={() => onJump(item)}>
+      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-96-6" variant="outline" size="sm" onClick={() => onJump(item)}>
         Show in grid
       </VisualElement>
-      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-99-6" variant="ghost" size="icon" className="h-8 w-8" aria-label="Close the issue navigator" onClick={onClose}>
+      <VisualElement as={Button} visualId="components-schedule-health-tsx-Button-99-6" variant="ghost" size="icon" aria-label="Close the issue navigator" onClick={onClose}>
         <ChevronRight className="h-4 w-4 rotate-90" />
       </VisualElement>
     </VisualElement>

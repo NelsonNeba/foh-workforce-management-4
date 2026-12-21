@@ -1296,7 +1296,7 @@ function ScheduleBody({
                   disabled={undoDepth === 0}
                   aria-label="Undo"
                   title={undoDepth ? `Undo (${undoDepth})` : 'Nothing to undo'}
-                  className="h-9 w-9 rounded-full"
+                  className="rounded-full"
                 >
                   <Undo2 className="h-4 w-4" />
                 </VisualElement>
@@ -1307,7 +1307,7 @@ function ScheduleBody({
                   disabled={redoDepth === 0}
                   aria-label="Redo"
                   title={redoDepth ? `Redo (${redoDepth})` : 'Nothing to redo'}
-                  className="h-9 w-9 rounded-full"
+                  className="rounded-full"
                 >
                   <Redo2 className="h-4 w-4" />
                 </VisualElement>
@@ -1387,7 +1387,7 @@ function ScheduleBody({
           <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1379-10"
             asChild
             variant="outline"
-            className="mt-2 h-9 rounded-full border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
+            className="mt-2 rounded-full border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
           >
             <Link to="/auto-schedule">Build the next week</Link>
           </VisualElement>
@@ -1653,7 +1653,7 @@ function ScheduleBody({
           </VisualElement>
           <Popover>
             <PopoverTrigger asChild>
-              <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1646-14" variant="outline" size="sm" className="h-8 shrink-0" disabled={locked}>
+              <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1646-14" variant="outline" size="sm" className="shrink-0" disabled={locked}>
                 Assign
               </VisualElement>
             </PopoverTrigger>
@@ -1673,25 +1673,25 @@ function ScheduleBody({
               </VisualElement>
             </PopoverContent>
           </Popover>
-          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1666-10" variant="ghost" size="sm" className="h-8 shrink-0" onClick={copySelection}>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1666-10" variant="ghost" size="sm" className="shrink-0" onClick={copySelection}>
             Copy
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1669-10"
             variant="ghost"
             size="sm"
-            className="h-8 shrink-0"
+            className="shrink-0"
             onClick={pasteSelection}
             disabled={locked || !clipboardRef.current}
           >
             Paste
           </VisualElement>
-          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1678-10" variant="ghost" size="sm" className="h-8 shrink-0" onClick={clearSelection} disabled={locked}>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1678-10" variant="ghost" size="sm" className="shrink-0" onClick={clearSelection} disabled={locked}>
             Clear
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1681-10"
             variant="ghost"
             size="icon"
-            className="h-8 w-8 shrink-0"
+            className="shrink-0"
             aria-label="Clear the selection"
             onClick={() => {
               setSelAnchor(null);
@@ -1965,7 +1965,7 @@ function FilterRow({
       type="button"
       variant="ghost"
       onClick={onReset}
-      className="h-10 shrink-0 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
+      className="shrink-0 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
     >
       Reset ({shown}/{total})
     </VisualElement>
@@ -2109,7 +2109,7 @@ function RangeNav({
       <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2098-6"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="w-10 rounded-full sm:h-9 sm:w-9"
         onClick={onPrev}
         aria-label="Previous"
       >
@@ -2126,7 +2126,7 @@ function RangeNav({
       <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2115-6"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="w-10 rounded-full sm:h-9 sm:w-9"
         onClick={onNext}
         aria-label="Next"
       >
@@ -2751,11 +2751,11 @@ function CopyWeekDialog({
         </VisualElement>
 
         <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2734-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2734-10" variant="outline" className="rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2737-10"
-            className="h-9 rounded-full px-4 text-xs font-normal"
+            className="rounded-full px-4 text-xs font-normal"
             disabled={sourceWeek === targetWeek || simulation.planned.length === 0}
             title={
               sourceWeek === targetWeek
