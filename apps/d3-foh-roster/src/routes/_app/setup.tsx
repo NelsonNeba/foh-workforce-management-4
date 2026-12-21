@@ -8,6 +8,7 @@ import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
 import { Switch } from '@project/components/ui/switch';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@project/components/ui/alert-dialog';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { cn } from '@project/components/lib/utils';
@@ -44,28 +45,28 @@ function SetupPage() {
       <VisualScope visualId="routes--app-setup-tsx-PageHeader-43-6"><PageHeader title="Setup" subtitle="Staff, shift codes, rules, coverage targets and data health." /></VisualScope>
       <VisualElement as="div" visualId="routes--app-setup-tsx-div-44-6" className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <Tabs defaultValue="staff">
-          <TabsList className="mb-4 h-9 rounded-full border border-border bg-card p-1">
+          <TabsList className="mb-4 h-auto max-w-full flex-wrap rounded-full border border-border bg-card p-1 sm:h-9 sm:flex-nowrap">
             <TabsTrigger
               value="staff"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-full px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:min-h-8"
             >
               Staff
             </TabsTrigger>
             <TabsTrigger
               value="codes"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-full px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:min-h-8"
             >
               Shift codes
             </TabsTrigger>
             <TabsTrigger
               value="rules"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-full px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:min-h-8"
             >
               Rules & targets
             </TabsTrigger>
             <TabsTrigger
               value="access"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 rounded-full px-3 text-xs font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:min-h-8"
             >
               Manager access
             </TabsTrigger>
@@ -123,12 +124,12 @@ function RulesTab({ rota }: { rota: Rota }) {
       step="0.5"
       value={v[k]}
       onChange={e => setV({ ...v, [k]: e.target.value })}
-      className="h-9 w-24 rounded-full text-center font-mono"
+      className="h-11 w-24 rounded-full text-center font-mono sm:h-9"
       aria-label={label ?? k}
     />
   );
   return (
-    <VisualElement as="div" visualId="routes--app-setup-tsx-div-129-4" className="space-y-6 rounded-lg border border-border bg-card p-6">
+    <VisualElement as="div" visualId="routes--app-setup-tsx-div-129-4" className="space-y-6 rounded-lg border border-border bg-card p-4 sm:p-6">
       <VisualElement as="div" visualId="routes--app-setup-tsx-div-130-6" className="grid gap-3 sm:grid-cols-2">
         {RULES.map(([k, label]) => (
           <VisualElement as="div" visualId="routes--app-setup-tsx-div-132-10" visualInstance={k} key={k} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3.5">
@@ -150,7 +151,7 @@ function RulesTab({ rota }: { rota: Rota }) {
             max={14}
             value={v.utcOffset}
             onChange={e => setV({ ...v, utcOffset: e.target.value })}
-            className="h-9 w-24 rounded-full text-center font-mono"
+            className="h-11 w-24 rounded-full text-center font-mono sm:h-9"
           />
         </VisualElement>
         <VisualElement as="div" visualId="routes--app-setup-tsx-div-154-8" className="flex items-center justify-between gap-3 rounded-lg border border-border p-3.5 sm:col-span-2">
@@ -193,7 +194,7 @@ function RulesTab({ rota }: { rota: Rota }) {
       </VisualElement>
       {invalid && <VisualElement as="p" role="alert" visualId="routes--app-setup-tsx-p-192-18" className="text-xs text-destructive">Every value must be a number of 0 or more.</VisualElement>}
       <VisualElement as={Button} visualId="routes--app-setup-tsx-Button-193-6"
-        className="h-9 rounded-full px-6 text-sm font-normal"
+        className="h-11 rounded-full px-6 text-sm font-normal sm:h-9"
         disabled={invalid || save.isPending}
         title={invalid ? 'Every value must be a number of 0 or more' : undefined}
         onClick={() => save.mutate(undefined)}
@@ -227,6 +228,7 @@ function AccessTab() {
     onError: (e: Error) => toast.error(e.message),
   });
   const valid = /^\S+@\S+\.\S+$/.test(email);
+  const [revoke, setRevoke] = useState<string | null>(null);
   return (
     <VisualElement as="div" visualId="routes--app-setup-tsx-div-229-4" className="rounded-lg border border-border bg-card p-6">
       <VisualElement as="p" visualId="routes--app-setup-tsx-p-230-6" className="mb-4 text-sm text-muted-foreground">
@@ -238,10 +240,10 @@ function AccessTab() {
           placeholder="manager@example.com"
           value={email}
           onChange={e => setEmail(e.target.value)}
-          className="h-9 max-w-xs rounded-full px-4"
+          className="h-11 w-full rounded-full px-4 sm:h-9 sm:w-auto sm:max-w-xs"
         />
         <VisualElement as={Button} visualId="routes--app-setup-tsx-Button-241-8"
-          className="h-9 rounded-full px-5 text-sm font-normal"
+          className="h-11 rounded-full px-5 text-sm font-normal sm:h-9"
           disabled={!valid || add.isPending}
           title={!valid ? 'Enter a full email address' : undefined}
           onClick={() => add.mutate()}
@@ -260,8 +262,8 @@ function AccessTab() {
                 aria-label={`Remove manager access for ${a.email}`}
                 size="icon"
                 variant="ghost"
-                className="h-9 w-9 rounded-full"
-                onClick={() => remove.mutate(a.id)}
+                className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
+                onClick={() => setRevoke(a.id)}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </VisualElement>
@@ -269,6 +271,20 @@ function AccessTab() {
           ))}
         </VisualElement>
       )}
+      <AlertDialog open={!!revoke} onOpenChange={o2 => !o2 && setRevoke(null)}>
+        <AlertDialogContent className="rounded-lg">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remove manager access?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {admins.find(a => a.id === revoke)?.email ?? 'This person'} will no longer see the manager admin modules. Their own shifts stay.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="h-11 rounded-full sm:h-9">Keep access</AlertDialogCancel>
+            <AlertDialogAction className="h-11 rounded-full sm:h-9" onClick={() => { if (revoke) remove.mutate(revoke); setRevoke(null); }}>Remove access</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </VisualElement>
   );
 }

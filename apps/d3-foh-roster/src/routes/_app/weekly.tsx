@@ -1,10 +1,13 @@
 import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { Fragment, useCallback, useMemo } from 'react';
+import { Fragment, useCallback, useMemo, useState } from 'react';
 import { z } from 'zod';
-import { AlertTriangle, CalendarCheck2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { AlertTriangle, CalendarCheck2 } from 'lucide-react';
+import { format } from 'date-fns';
 import { Button } from '@project/components/ui/button';
+import { Calendar } from '@project/components/ui/calendar';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@project/components/ui/sheet';
 import { cn } from '@project/components/lib/utils';
 import {
   RouteError,
@@ -14,6 +17,7 @@ import {
   ExportMenu,
   SearchInput,
   SectionFilter,
+  WeekNav,
 } from '../../components/bits';
 import { exportWeeklyRosterExcel } from '../../lib/export-excel';
 import { rosterQuery, visualLayoutQuery } from '../../lib/queries';
@@ -62,6 +66,7 @@ function WeeklyPage() {
   const issuesOnly = search.issuesOnly ?? false;
 
   const navigate = useNavigate();
+  const [weekOpen, setWeekOpen] = useState(false);
   const { data } = useSuspenseQuery(weekQuery(week));
   const { data: visualLayout } = useQuery(visualLayoutQuery('weekly-roster'));
   const visualBlocks = visualLayout?.blocks ?? ['toolbar', 'roster'];
@@ -108,38 +113,14 @@ function WeeklyPage() {
       <VisualScope visualId="routes--app-weekly-tsx-PageHeader-107-6"><PageHeader
         title="Weekly Roster"
         subtitle={`${VENUE_NAME} · Week of ${shortDate(week)} – ${shortDate(days[6])}`}
-        nav={
-          <VisualElement as="div" visualId="routes--app-weekly-tsx-div-111-10" className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
-            <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-112-12"
-              variant="ghost"
-              aria-label="Previous week"
-              size="icon"
-              className="h-9 w-9 rounded-full"
-              onClick={() => go(-1)}
-            >
-              <ChevronLeft className="h-3.5 w-3.5" />
-            </VisualElement>
-            <VisualElement as="span" visualId="routes--app-weekly-tsx-span-121-12" className="min-w-[116px] px-2.5 text-center text-xs font-semibold tracking-[-0.014em]">
-              {shortDate(week)}
-            </VisualElement>
-            <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-124-12"
-              variant="ghost"
-              aria-label="Next week"
-              size="icon"
-              className="h-9 w-9 rounded-full"
-              onClick={() => go(1)}
-            >
-              <ChevronRight className="h-3.5 w-3.5" />
-            </VisualElement>
-          </VisualElement>
-        }
+        nav={<VisualScope visualId="routes--app-weekly-tsx-WeekNav-111-10"><WeekNav week={week} onChange={w2 => navigate({ to: '.', search: prev => ({ ...prev, week: w2 }) })} onPick={() => setWeekOpen(true)} /></VisualScope>}
         actions={
           <>
             {week !== thisWeek && (
               <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-138-14"
                 variant="outline"
                 onClick={() => navigate({ to: '.', search: prev => ({ ...prev, week: thisWeek }) })}
-                className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
+                className="h-11 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
               >
                 <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> This week
               </VisualElement>
@@ -150,6 +131,39 @@ function WeeklyPage() {
           </>
         }
       /></VisualScope>
+
+      {/* The week label in WeekNav is the picker; this sheet is controlled from it. */}
+      <Sheet open={weekOpen} onOpenChange={setWeekOpen}>
+        <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-sm font-semibold">Pick a week</SheetTitle>
+          </SheetHeader>
+          <div className="flex justify-center">
+            <Calendar
+              mode="single"
+              selected={new Date(`${week}T12:00:00`)}
+              defaultMonth={new Date(`${week}T12:00:00`)}
+              onSelect={d => {
+                if (!d) return;
+                navigate({ to: '.', search: prev => ({ ...prev, week: mondayOf(format(d, 'yyyy-MM-dd')) }) });
+                setWeekOpen(false);
+              }}
+            />
+          </div>
+          {week !== thisWeek && (
+            <Button
+              variant="ghost"
+              className="h-11 w-full rounded-full text-xs font-normal text-primary"
+              onClick={() => {
+                navigate({ to: '.', search: prev => ({ ...prev, week: thisWeek }) });
+                setWeekOpen(false);
+              }}
+            >
+              This week
+            </Button>
+          )}
+        </SheetContent>
+      </Sheet>
 
       {/* Unified Department/Group & Search Toolbar */}
       <VisualElement as="div" visualId="routes--app-weekly-tsx-div-154-6" className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" data-foh-element="toolbar" style={{ order: visualBlocks.indexOf('toolbar') }}>
@@ -162,7 +176,7 @@ function WeeklyPage() {
           aria-pressed={issuesOnly}
           onClick={() => setSearch({ issuesOnly: !issuesOnly ? true : undefined })}
           className={cn(
-            'h-9 rounded-full px-3.5 text-xs font-normal',
+            'h-11 rounded-full px-3.5 text-xs font-normal sm:h-9',
             flaggedCount > 0
               ? 'border-destructive text-destructive hover:bg-destructive/5'
               : 'border-primary text-primary hover:bg-primary/5',
@@ -177,7 +191,7 @@ function WeeklyPage() {
             type="button"
             variant="ghost"
             onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined })}
-            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+            className="h-11 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
           >
             Reset ({visibleStaff.length}/{allStaff.length})
           </VisualElement>
@@ -220,7 +234,7 @@ function WeeklyPage() {
                 Contact
               </VisualElement>
             </VisualElement>
-            <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-222-12" className="bg-[hsl(var(--ink-muted))] text-[10px] leading-3 text-white/90">
+            <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-222-12" className="hidden bg-[hsl(var(--ink-muted))] text-[10px] leading-3 text-white/90 sm:table-row">
               {days.map(d => {
                 const isToday = d === today;
                 return (
@@ -274,7 +288,7 @@ function WeeklyPage() {
                                 <Fragment key={d}>
                                   <VisualElement as="td" visualId="routes--app-weekly-tsx-td-274-34"
                                     className={cn(
-                                      'border-l border-border px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800',
+                                      'hidden border-l border-border px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800 sm:table-cell',
                                       isToday && !bg && 'bg-primary/5',
                                     )}
                                     style={bg}
@@ -283,12 +297,24 @@ function WeeklyPage() {
                                   </VisualElement>
                                   <VisualElement as="td" visualId="routes--app-weekly-tsx-td-283-34"
                                     className={cn(
-                                      'px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800',
+                                      'hidden px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800 sm:table-cell',
                                       isToday && !bg && 'bg-primary/5',
                                     )}
                                     style={bg}
                                   >
                                     {c.endTime}
+                                  </VisualElement>
+                                  {/* Phone: one column per day showing the whole shift, so the table is 10
+                                      columns wide instead of 17. */}
+                                  <VisualElement as="td" visualId="routes--app-weekly-tsx-td-283-34" visualInstance={`${d}-range`}
+                                    colSpan={2}
+                                    className={cn(
+                                      'border-l border-border px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800 sm:hidden',
+                                      isToday && !bg && 'bg-primary/5',
+                                    )}
+                                    style={bg}
+                                  >
+                                    {c.startTime}–{c.endTime}
                                   </VisualElement>
                                 </Fragment>
                               );

@@ -7,7 +7,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
+import { ResponsiveDialog, ResponsiveDialogContent, ResponsiveDialogFooter, ResponsiveDialogHeader, ResponsiveDialogTitle } from '../../components/responsive-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { cn } from '@project/components/lib/utils';
 import {
@@ -118,7 +118,7 @@ function PhPage() {
         nav={<VisualScope visualId="routes--app-ph-tsx-RouteMonthNav-117-13"><RouteMonthNav ym={ym} /></VisualScope>}
         actions={
           <>
-            <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-120-12" className="h-9 rounded-full px-5 text-xs font-normal" onClick={() => setLieuOpen(true)}>
+            <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-120-12" className="h-11 rounded-full px-5 text-xs font-normal sm:h-9" onClick={() => setLieuOpen(true)}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Ledger entry
             </VisualElement>
@@ -142,7 +142,7 @@ function PhPage() {
       <VisualElement as="div" visualId="routes--app-ph-tsx-div-141-6" className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
         <VisualScope visualId="routes--app-ph-tsx-DeptGroupTabs-142-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
         <Select value={statusFilter} onValueChange={v => setSearch({ status: v === 'All' ? undefined : v })}>
-          <SelectTrigger className="h-9 w-44 rounded-full text-sm font-normal" aria-label="Status filter">
+          <SelectTrigger className="h-11 w-full rounded-full text-xs font-normal sm:h-9 sm:w-44" aria-label="Status filter">
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
@@ -162,7 +162,7 @@ function PhPage() {
               setSort(null);
               setSearch({ filter: undefined, status: undefined, q: undefined });
             }}
-            className="h-9 rounded-full px-4 text-sm font-normal text-primary hover:bg-primary/5"
+            className="h-11 rounded-full px-4 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
           >
             Reset ({visibleRows.length}/{rows.length})
           </VisualElement>
@@ -297,7 +297,7 @@ function PhPage() {
           <VisualElement as="h2" visualId="routes--app-ph-tsx-h2-251-10" className="text-sm font-semibold">PH log (b/f, adjustments, lieu taken)</VisualElement>
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-252-10" className="flex flex-wrap items-center gap-2">
             <Select value={logStaff} onValueChange={v => setSearch({ logStaff: v === 'All' ? undefined : v })}>
-              <SelectTrigger aria-label="PH log (b/f, adjustments, lieu taken)" className="h-9 w-44 rounded-full text-xs">
+              <SelectTrigger aria-label="PH log (b/f, adjustments, lieu taken)" className="h-11 w-full rounded-full text-xs sm:h-9 sm:w-44">
                 <SelectValue placeholder="All staff" />
               </SelectTrigger>
               <SelectContent>
@@ -310,7 +310,7 @@ function PhPage() {
               </SelectContent>
             </Select>
             <Select value={logType} onValueChange={v => setSearch({ logType: v === 'All' ? undefined : v })}>
-              <SelectTrigger aria-label="PH log (b/f, adjustments, lieu taken)" className="h-9 w-40 rounded-full text-xs">
+              <SelectTrigger aria-label="PH log (b/f, adjustments, lieu taken)" className="h-11 w-full rounded-full text-xs sm:h-9 sm:w-40">
                 <SelectValue placeholder="All types" />
               </SelectTrigger>
               <SelectContent>
@@ -340,7 +340,7 @@ function PhPage() {
                 <ConfirmButton
                   variant="ghost"
                   ariaLabel="Delete ledger row"
-                  className="h-9 w-9 rounded-full p-0"
+                  className="h-11 w-11 rounded-full p-0 sm:h-9 sm:w-9"
                   title="Delete this ledger row?"
                   description={`${shortDate(l.date)} · ${l.type} · ${l.amount > 0 ? '+' : ''}${l.amount}. This cannot be undone.`}
                   confirmLabel="Delete row"
@@ -441,7 +441,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
             <VisualScope visualId="routes--app-ph-tsx-ConfirmButton-360-12"><ConfirmButton
               variant="ghost"
               ariaLabel={`Delete ${h.name}`}
-              className="h-9 w-9 rounded-full p-0 text-muted-foreground hover:text-destructive"
+              className="h-11 w-11 rounded-full p-0 text-muted-foreground hover:text-destructive sm:h-9 sm:w-9"
               title={`Remove ${h.name}?`}
               description={`${shortDate(h.date)} · this holiday comes off the ledger for everyone.`}
               confirmLabel="Remove"
@@ -457,17 +457,17 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           placeholder="Holiday name"
           value={name}
           onChange={e => setName(e.target.value)}
-          className="h-9 w-56 rounded-full px-4"
+          className="h-11 w-full rounded-full px-4 sm:h-9 sm:w-56"
         />
         <VisualElement as="input" visualId="routes--app-ph-tsx-input-381-8"
           type="date"
           value={date}
           onChange={e => setDate(e.target.value)}
-          className="h-9 rounded-full border border-border bg-background px-4 text-sm"
+          className="h-11 rounded-full border border-border bg-background px-4 text-sm sm:h-9"
         />
         <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-387-8"
           variant="outline"
-          className="h-9 rounded-full border-primary px-5 text-sm font-normal text-primary hover:bg-primary/5"
+          className="h-11 rounded-full border-primary px-5 text-sm font-normal text-primary hover:bg-primary/5 sm:h-9"
           disabled={!name || !date || add.isPending}
           title={!name || !date ? 'Enter a name and a date' : undefined}
           onClick={() =>
@@ -486,7 +486,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
         <VisualElement as="button" visualId="routes--app-ph-tsx-button-405-8"
           type="button"
           onClick={() => setBulkOpen(o => !o)}
-          className="text-xs text-muted-foreground underline-offset-2 hover:underline"
+          className="inline-flex h-11 items-center text-xs text-muted-foreground underline-offset-2 hover:underline sm:h-9"
         >
           {bulkOpen ? 'Hide bulk import' : 'Paste a list instead'}
         </VisualElement>
@@ -502,7 +502,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
             />
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-422-12" className="flex flex-wrap items-center gap-2">
               <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-423-14"
-                className="h-9 rounded-full px-5 text-sm font-normal"
+                className="h-11 rounded-full px-5 text-sm font-normal sm:h-9"
                 disabled={parsed.length === 0 || imp.isPending}
                 title={parsed.length === 0 ? 'Paste at least one line with a date in it' : undefined}
                 onClick={() => imp.mutate(undefined, { onSuccess: () => setBulk('') })}
@@ -592,11 +592,11 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
     'Ledger entry added',
   );
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>Add PH ledger entry</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>Add PH ledger entry</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="routes--app-ph-tsx-div-519-8" className="grid gap-4">
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-520-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-521-12">Staff member</VisualElement>
@@ -613,7 +613,7 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
               </SelectContent>
             </Select>
           </VisualElement>
-          <VisualElement as="div" visualId="routes--app-ph-tsx-div-535-10" className="grid grid-cols-3 gap-3">
+          <VisualElement as="div" visualId="routes--app-ph-tsx-div-535-10" className="grid gap-3 sm:grid-cols-3">
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-536-12" className="space-y-1.5">
               <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-537-14">Type</VisualElement>
               <Select value={v.type} onValueChange={x => setV({ ...v, type: x as typeof v.type })}>
@@ -635,12 +635,12 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
                 type="date"
                 value={v.date}
                 onChange={e => setV({ ...v, date: e.target.value })}
-                className="h-9 w-full rounded-lg border border-border bg-background px-2 text-sm"
+                className="h-11 w-full rounded-lg border border-border bg-background px-2 text-sm sm:h-9"
               />
             </VisualElement>
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-560-12" className="space-y-1.5">
               <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-561-14">Days</VisualElement>
-              <VisualElement as={Input} autoComplete="off" aria-label="Days" visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
+              <VisualElement as={Input} autoComplete="off" className="h-11 sm:h-9" aria-label="Days" visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
             </VisualElement>
           </VisualElement>
           {v.type !== 'PH adjustment' && amount < 0 && (
@@ -648,23 +648,23 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
           )}
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-568-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-569-12">Note</VisualElement>
-            <VisualElement as={Input} type="text" autoComplete="off" aria-label="Note" visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" className="h-11 sm:h-9" aria-label="Note" visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
           </VisualElement>
         </VisualElement>
-        <DialogFooter>
-          <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-574-10" variant="outline" className="h-9 rounded-full" onClick={onClose}>
+        <ResponsiveDialogFooter>
+          <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-574-10" variant="outline" className="h-11 rounded-full sm:h-9" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-577-10"
-            className="h-9 rounded-full"
+            className="h-11 rounded-full sm:h-9"
             disabled={!v.staffId || !v.date || !Number.isFinite(amount) || amount === 0 || save.isPending}
             title={!v.staffId ? 'Choose a staff member' : undefined}
             onClick={() => save.mutate(undefined, { onSuccess: onClose })}
           >
             Save
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }

@@ -212,6 +212,46 @@ export function PageHeader({
   );
 }
 
+/** Week stepper for the weekly roster - the same pill as DayNav/MonthNav. */
+export function WeekNav({ week, onChange, onPick }: { week: string; onChange: (w: string) => void; onPick?: () => void }) {
+  return (
+    <VisualElement as="div" visualId="components-bits-tsx-div-241-4" className="flex h-12 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-242-6"
+        variant="ghost"
+        size="icon"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
+        onClick={() => onChange(addDays(week, -7))}
+        aria-label="Previous week"
+      >
+        <ChevronLeft className="h-3.5 w-3.5" />
+      </VisualElement>
+      {onPick ? (
+        <VisualElement as="button" visualId="components-bits-tsx-button-246-6"
+          type="button"
+          onClick={onPick}
+          aria-haspopup="dialog"
+          aria-label={`Change week, currently ${shortDate(week)}`}
+          title="Change week"
+          className="inline-flex h-11 min-w-[116px] items-center justify-center rounded-full px-2 text-xs font-semibold tracking-[-0.014em] transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8"
+        >
+          {shortDate(week)}
+        </VisualElement>
+      ) : (
+        <VisualElement as="span" visualId="components-bits-tsx-span-246-6" className="min-w-[116px] text-center text-xs font-semibold tracking-[-0.014em]">{shortDate(week)}</VisualElement>
+      )}
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-250-6"
+        variant="ghost"
+        size="icon"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
+        onClick={() => onChange(addDays(week, 7))}
+        aria-label="Next week"
+      >
+        <ChevronRight className="h-3.5 w-3.5" />
+      </VisualElement>
+    </VisualElement>
+  );
+}
+
 /** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
 export function DayNav({ date, onChange, onPick }: { date: string; onChange: (d: string) => void; onPick?: () => void }) {
   return (
@@ -425,14 +465,14 @@ export function SearchInput({
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-11 rounded-full border-border bg-card pl-8 pr-7 text-xs tracking-[-0.014em] focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
+        className="h-11 rounded-full border-border bg-card pl-8 pr-11 text-xs tracking-[-0.014em] focus-visible:ring-2 focus-visible:ring-ring sm:h-9 sm:pr-7"
       />
       {value && (
         <VisualElement as="button" visualId="components-bits-tsx-button-411-8"
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
-          className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted"
+          className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted sm:right-2 sm:h-6 sm:w-6"
         >
           <X className="h-3 w-3" />
         </VisualElement>
@@ -515,7 +555,7 @@ export function ExportMenu({ items }: { items: { label: string; onSelect: () => 
       <DropdownMenuTrigger asChild>
         <VisualElement as={Button} visualId="components-bits-tsx-Button-496-8"
           variant="outline"
-          className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary print:hidden"
+          className="h-11 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary print:hidden sm:h-9"
         >
           <Download className="mr-1.5 h-3.5 w-3.5" /> Export
           <ChevronDown className="ml-1 h-3 w-3 opacity-70" />

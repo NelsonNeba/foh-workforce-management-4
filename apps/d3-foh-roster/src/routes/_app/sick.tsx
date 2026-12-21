@@ -219,14 +219,14 @@ function SickPage() {
         title="Absence Log"
         subtitle="One row per sickness episode per calendar month. Record status and evidence only - never the medical reason."
         nav={
-          <VisualElement as="div" visualId="routes--app-sick-tsx-div-216-10" className="flex items-center gap-1.5">
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-216-10" className="flex flex-wrap items-center gap-1.5">
             {viewSwitch}
             <VisualScope visualId="routes--app-sick-tsx-RouteMonthNav-218-12"><RouteMonthNav ym={ym} /></VisualScope>
           </VisualElement>
         }
         actions={
           <>
-            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-9 rounded-full px-3.5 text-xs font-normal" onClick={() => open()}>
+            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-11 rounded-full px-3.5 text-xs font-normal sm:h-9" onClick={() => open()}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Log episode
             </VisualElement>
@@ -316,23 +316,14 @@ function SickPage() {
 
       {/* Filter & Search Toolbar */}
       <VisualScope visualId="routes--app-sick-tsx-Toolbar-326-6"><Toolbar data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
-        <VisualElement as="div" visualId="routes--app-sick-tsx-div-327-8" className="flex h-9 items-center rounded-full border border-border bg-card p-0.5">
-          {(['All', ...SICK_STATUSES] as const).map(st => (
-            <VisualElement as="button" visualId="routes--app-sick-tsx-button-329-12" visualInstance={st}
-              key={st}
-              type="button"
-              aria-pressed={statusFilter === st}
-              onClick={() => setSearch({ status: st === 'All' ? undefined : st })}
-              className={`rounded-full px-3 py-1 text-xs font-normal transition-colors active:opacity-70 ${
-                statusFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {st}
-            </VisualElement>
-          ))}
-        </VisualElement>
+        <VisualScope visualId="routes--app-sick-tsx-Segmented-status-327-8"><Segmented
+          ariaLabel="Status"
+          options={(['All', ...SICK_STATUSES] as const).map(st => ({ value: st, label: st }))}
+          value={statusFilter}
+          onChange={st => setSearch({ status: st === 'All' ? undefined : st })}
+        /></VisualScope>
         <Select value={evidenceFilter} onValueChange={v => setSearch({ evidence: v === 'All' ? undefined : v })}>
-          <SelectTrigger className="h-9 w-44 rounded-full text-xs font-normal" aria-label="All evidence">
+          <SelectTrigger className="h-11 w-full rounded-full text-xs font-normal sm:h-9 sm:w-44" aria-label="All evidence">
             <SelectValue placeholder="All evidence" />
           </SelectTrigger>
           <SelectContent>
@@ -353,7 +344,7 @@ function SickPage() {
               setSort(null);
               setSearch({ status: undefined, evidence: undefined, q: undefined });
             }}
-            className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+            className="h-11 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
           >
             Reset ({visibleEps.length}/{eps.length})
           </VisualElement>
@@ -390,12 +381,12 @@ function SickPage() {
                     ))}
                   </span>
                   <span className="flex shrink-0 items-center gap-1">
-                    <Button aria-label="Edit this sick episode" size="icon" variant="ghost" className="h-9 w-9 rounded-full" onClick={() => open(e)}>
+                    <Button aria-label="Edit this sick episode" size="icon" variant="ghost" className="h-11 w-11 rounded-full sm:h-9 sm:w-9" onClick={() => open(e)}>
                       <Pencil className="h-3 w-3" />
                     </Button>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button aria-label="Delete this sick episode" size="icon" variant="ghost" className="h-9 w-9 rounded-full">
+                        <Button aria-label="Delete this sick episode" size="icon" variant="ghost" className="h-11 w-11 rounded-full sm:h-9 sm:w-9">
                           <Trash2 className="h-3 w-3" />
                         </Button>
                       </AlertDialogTrigger>
@@ -404,8 +395,8 @@ function SickPage() {
                           <AlertDialogTitle>Delete this sick episode?</AlertDialogTitle>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                          <AlertDialogCancel className="rounded-full">Cancel</AlertDialogCancel>
-                          <AlertDialogAction className="rounded-full" onClick={() => remove.mutate(e.id)}>Delete</AlertDialogAction>
+                          <AlertDialogCancel className="h-11 rounded-full sm:h-9">Cancel</AlertDialogCancel>
+                          <AlertDialogAction className="h-11 rounded-full sm:h-9" onClick={() => remove.mutate(e.id)}>Delete</AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>
                     </AlertDialog>
@@ -490,7 +481,7 @@ function SickPage() {
                     aria-label="Edit this sick episode"
                     size="icon"
                     variant="ghost"
-                    className="h-9 w-9 rounded-full"
+                    className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
                     onClick={() => open(e)}
                   >
                     <Pencil className="h-3 w-3" />
@@ -501,7 +492,7 @@ function SickPage() {
                         aria-label="Delete this sick episode"
                         size="icon"
                         variant="ghost"
-                        className="h-9 w-9 rounded-full"
+                        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
                       >
                         <Trash2 className="h-3 w-3" />
                       </VisualElement>
@@ -511,8 +502,8 @@ function SickPage() {
                         <AlertDialogTitle>Delete this sick episode?</AlertDialogTitle>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel className="rounded-full">Cancel</AlertDialogCancel>
-                        <AlertDialogAction className="rounded-full" onClick={() => remove.mutate(e.id)}>
+                        <AlertDialogCancel className="h-11 rounded-full sm:h-9">Cancel</AlertDialogCancel>
+                        <AlertDialogAction className="h-11 rounded-full sm:h-9" onClick={() => remove.mutate(e.id)}>
                           Delete
                         </AlertDialogAction>
                       </AlertDialogFooter>
@@ -573,7 +564,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-522-14" className="text-xs">From</VisualElement>
               <VisualElement as="input" visualId="routes--app-sick-tsx-input-523-14"
                 type="date"
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
+                className="h-11 w-full rounded-lg border border-border bg-background px-3 text-xs sm:h-9"
                 value={d.fromDate}
                 onChange={e => setD({ ...d, fromDate: e.target.value })}
               />
@@ -582,7 +573,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-531-14" className="text-xs">To</VisualElement>
               <VisualElement as="input" visualId="routes--app-sick-tsx-input-532-14"
                 type="date"
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
+                className="h-11 w-full rounded-lg border border-border bg-background px-3 text-xs sm:h-9"
                 value={d.toDate}
                 onChange={e => setD({ ...d, toDate: e.target.value })}
               />
@@ -638,11 +629,11 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
           </VisualElement>
         </VisualElement>
         <ResponsiveDialogFooter>
-          <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-590-10" variant="outline" className="h-9 rounded-full text-xs" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-590-10" variant="outline" className="h-11 rounded-full text-xs sm:h-9" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-593-10"
-            className="h-9 rounded-full text-xs"
+            className="h-11 rounded-full text-xs sm:h-9"
             disabled={!valid || save.isPending}
             title={!valid ? 'Choose staff, dates and status first' : undefined}
             onClick={() => save.mutate(undefined, { onSuccess: onClose })}

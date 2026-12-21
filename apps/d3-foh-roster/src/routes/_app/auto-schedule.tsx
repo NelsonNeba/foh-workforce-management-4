@@ -2,6 +2,7 @@ import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, Link, useBlocker } from '@tanstack/react-router';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@project/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@project/components/ui/alert-dialog';
 import { Settings, Maximize, Minimize, Undo2, Redo2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { RouteMonthNav, PageSkeleton, RouteError } from '../../components/bits';
@@ -30,7 +31,7 @@ function AutoSchedulePage() {
   return <VisualScope visualId="routes--app-auto-schedule-tsx-Editor-29-9" key={ym} visualInstance={ym}><Editor key={ym} ym={ym} /></VisualScope>;
 }
 const pill =
-  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-xs font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:opacity-40 sm:px-3 [@media(pointer:fine)]:min-h-9';
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-xs font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground disabled:opacity-40 sm:px-3 [@media(pointer:fine)_and_(min-width:640px)]:min-h-9';
 const row = 'flex flex-wrap items-center gap-1';
 const sheet =
   'max-h-[85dvh] overflow-auto text-sm max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:w-full max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none';
@@ -61,6 +62,7 @@ function Editor({ ym }: { ym: string }) {
   const [focus, jump] = useState<(Issue & { serial: number }) | null>(null);
   const [kind, filter] = useState('');
   const [cursor, move] = useState(0);
+  const [confirmReset, setConfirmReset] = useState<{ scope: 'all' } | { scope: 'one'; id: string } | null>(null);
   const serial = useRef(0);
   const weekStart = weekOptions.includes(o.weekStart) ? o.weekStart : weekOptions[0];
   const days = o.mode === 'month' ? mDays : Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
@@ -232,10 +234,10 @@ function Editor({ ym }: { ym: string }) {
           <VisualElement as="div" visualId="routes--app-auto-schedule-tsx-div-231-10" className="order-last w-full sm:order-none sm:w-auto">
             <VisualScope visualId="routes--app-auto-schedule-tsx-RouteMonthNav-232-12"><RouteMonthNav ym={ym} full /></VisualScope>
           </VisualElement>
-          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-234-10" className={pill} aria-label="Settings" onClick={() => show('Settings')}>
+          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-234-10" className={pill} aria-label="Settings" title="Settings" onClick={() => show('Settings')}>
             <Settings size={16} />
           </VisualElement>
-          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-237-10" className={pill} aria-label={full ? 'Exit full screen' : 'Full screen'} onClick={() => expand(!full)}>
+          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-237-10" className={pill} aria-label={full ? 'Exit full screen' : 'Full screen'} title={full ? 'Exit full screen' : 'Full screen'} onClick={() => expand(!full)}>
             {full ? <Minimize size={16} /> : <Maximize size={16} />}
           </VisualElement>
         </VisualElement>
@@ -255,7 +257,7 @@ function Editor({ ym }: { ym: string }) {
           {o.mode === 'week' && (
             <VisualElement as="select" visualId="routes--app-auto-schedule-tsx-select-255-12"
               aria-label="Generate week starting"
-              className="min-h-11 rounded-lg border bg-card"
+              className="min-h-11 rounded-lg border border-border bg-card px-2 sm:px-3"
               value={weekStart}
               onChange={e => setO({ ...o, weekStart: e.target.value })}
             >
@@ -326,7 +328,7 @@ function Editor({ ym }: { ym: string }) {
             <VisualElement as="label" visualId="routes--app-auto-schedule-tsx-label-325-12" className="ml-auto">
               Preview{' '}
               <VisualElement as="select" visualId="routes--app-auto-schedule-tsx-select-327-14"
-                className="min-h-11 rounded-lg border bg-card"
+                className="min-h-11 rounded-lg border border-border bg-card px-2 sm:px-3"
                 value={week}
                 onChange={e => {
                   preview(e.target.value);
@@ -370,26 +372,23 @@ function Editor({ ym }: { ym: string }) {
           full={full}
           focus={focus}
           onPick={select}
-          onReset={id => {
-            if (window.confirm('Reset this employee’s edits?'))
-              record(new Map([...edits].filter(([k]) => !k.startsWith(id + '|'))));
-          }}
+          onReset={id => setConfirmReset({ scope: 'one', id })}
         /></VisualScope>
         <VisualElement as="div" visualId="routes--app-auto-schedule-tsx-div-377-8"
           className={
             'sticky z-20 flex flex-wrap items-center gap-1 border-t bg-background py-1 ' +
-            (full ? 'bottom-0 pb-safe' : 'bottom-14 lg:bottom-0')
+            (full ? 'bottom-0 pb-safe' : 'bottom-[calc(3.75rem+env(safe-area-inset-bottom))] lg:bottom-0')
           }
         >
           <VisualElement as="span" visualId="routes--app-auto-schedule-tsx-span-383-10">{edits.size} edits</VisualElement>
-          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-384-10" aria-label="Undo" className={pill} disabled={!past.length} onClick={undo}>
+          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-384-10" aria-label="Undo" title="Undo" className={pill} disabled={!past.length} onClick={undo}>
             <Undo2 size={16} />
           </VisualElement>
-          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-387-10" aria-label="Redo" className={pill} disabled={!future.length} onClick={redo}>
+          <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-387-10" aria-label="Redo" title="Redo" className={pill} disabled={!future.length} onClick={redo}>
             <Redo2 size={16} />
           </VisualElement>
           {!!edits.size && (
-            <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-391-12" className={pill} onClick={() => window.confirm('Reset all edits?') && record(new Map())}>
+            <VisualElement as="button" visualId="routes--app-auto-schedule-tsx-button-391-12" className={pill} onClick={() => setConfirmReset({ scope: 'all' })}>
               Reset
             </VisualElement>
           )}
@@ -600,6 +599,27 @@ function Editor({ ym }: { ym: string }) {
           )}
         </DialogContent>
       </Dialog>
+      <AlertDialog open={!!confirmReset} onOpenChange={o2 => !o2 && setConfirmReset(null)}>
+        <AlertDialogContent className="rounded-lg">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirmReset?.scope === 'one' ? 'Reset this employee’s edits?' : 'Reset all edits?'}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirmReset?.scope === 'one'
+                ? 'Their manual shifts go back to the generated draft. Other staff are untouched.'
+                : `All ${edits.size} manual edits go back to the generated draft.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="h-11 rounded-full sm:h-9">Keep edits</AlertDialogCancel>
+            <AlertDialogAction className="h-11 rounded-full sm:h-9" onClick={() => {
+              if (!confirmReset) return;
+              if (confirmReset.scope === 'all') record(new Map());
+              else record(new Map([...edits].filter(([k]) => !k.startsWith(confirmReset.id + '|'))));
+              setConfirmReset(null);
+            }}>Reset</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </VisualElement>
   );
 }

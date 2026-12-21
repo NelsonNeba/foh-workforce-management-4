@@ -5,7 +5,7 @@ import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
 import { Switch } from '@project/components/ui/switch';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
+import { ResponsiveDialog, ResponsiveDialogContent, ResponsiveDialogFooter, ResponsiveDialogHeader, ResponsiveDialogTitle } from './responsive-dialog';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@project/components/ui/sheet';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import {
@@ -20,7 +20,7 @@ import {
   AlertDialogTrigger,
 } from '@project/components/ui/alert-dialog';
 import { cn } from '@project/components/lib/utils';
-import { DeptGroupTabs, Pill, SearchInput, ShiftChip, SortableHeader, Stat, type SortState } from './bits';
+import { DeptGroupTabs, Pill, SearchInput, Segmented, ShiftChip, SortableHeader, Stat, type SortState } from './bits';
 import { useRosterMutation } from '../lib/queries';
 import { groupMatches, hoursForCode, monthDays, personMonth, shortDate, sortStaff, todayIso, type Rota } from '../lib/rota';
 import {
@@ -50,7 +50,7 @@ function ConfirmDelete({ what, onConfirm }: { what: string; onConfirm: () => voi
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-52-8" aria-label={`Delete ${what}`} size="icon" variant="ghost" className="h-9 w-9 rounded-full">
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-52-8" aria-label={`Delete ${what}`} size="icon" variant="ghost" className="h-11 w-11 rounded-full sm:h-9 sm:w-9">
           <Trash2 className="h-3.5 w-3.5" />
         </VisualElement>
       </AlertDialogTrigger>
@@ -60,8 +60,8 @@ function ConfirmDelete({ what, onConfirm }: { what: string; onConfirm: () => voi
           <AlertDialogDescription>This can't be undone.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="rounded-full">Cancel</AlertDialogCancel>
-          <AlertDialogAction className="rounded-full" onClick={onConfirm}>
+          <AlertDialogCancel className="h-11 rounded-full sm:h-9">Cancel</AlertDialogCancel>
+          <AlertDialogAction className="h-11 rounded-full sm:h-9" onClick={onConfirm}>
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -156,24 +156,14 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
       <VisualElement as="div" visualId="components-setup-parts-tsx-div-155-6" className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-3">
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-156-8" className="flex flex-wrap items-center gap-2">
           <VisualScope visualId="components-setup-parts-tsx-DeptGroupTabs-157-10"><DeptGroupTabs value={filter} onChange={setFilter} /></VisualScope>
-          <VisualElement as="div" visualId="components-setup-parts-tsx-div-158-10" className="flex h-9 items-center rounded-full border border-border bg-card p-0.5">
-            {(['all', 'active', 'inactive'] as const).map(st => (
-              <VisualElement as="button" visualId="components-setup-parts-tsx-button-160-14" visualInstance={st}
-                key={st}
-                type="button"
-                aria-pressed={activeFilter === st}
-                onClick={() => setActiveFilter(st)}
-                className={cn(
-                  'rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors active:opacity-70',
-                  activeFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                {st}
-              </VisualElement>
-            ))}
-          </VisualElement>
+          <VisualScope visualId="components-setup-parts-tsx-Segmented-158-10"><Segmented<'all' | 'active' | 'inactive'>
+            ariaLabel="Status"
+            options={[{ value: 'all', label: 'All' }, { value: 'active', label: 'Active' }, { value: 'inactive', label: 'Inactive' }]}
+            value={activeFilter}
+            onChange={setActiveFilter}
+          /></VisualScope>
           <Select value={skillFilter} onValueChange={setSkillFilter}>
-            <SelectTrigger className="h-9 w-48 rounded-full text-xs" aria-label="All skills">
+            <SelectTrigger className="h-11 w-full rounded-full text-xs sm:h-9 sm:w-48" aria-label="All skills">
               <SelectValue placeholder="All skills" />
             </SelectTrigger>
             <SelectContent>
@@ -190,7 +180,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
             variant={missingPatternOnly ? 'default' : 'outline'}
             onClick={() => setMissingPatternOnly(v => !v)}
             className={cn(
-              'h-9 rounded-full px-3.5 text-xs font-normal',
+              'h-11 rounded-full px-3.5 text-xs font-normal sm:h-9',
               !missingPatternOnly && missingPatternCount > 0
                 ? 'border-warning-border text-warning hover:bg-warning-subtle'
                 : !missingPatternOnly && 'border-primary text-primary hover:bg-primary/5',
@@ -212,13 +202,13 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 setQ('');
                 setSort(null);
               }}
-              className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
+              className="h-11 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
             >
               Reset ({list.length}/{allStaff.length})
             </VisualElement>
           )}
         </VisualElement>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-220-8" className="h-9 rounded-full px-4 text-xs font-normal" onClick={() => setEdit({})}>
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-220-8" className="h-11 rounded-full px-4 text-xs font-normal sm:h-9" onClick={() => setEdit({})}>
           <Plus className="mr-1.5 h-3.5 w-3.5" />
           Add staff
         </VisualElement>
@@ -322,7 +312,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                         size="icon"
                         variant="ghost"
                         title="View profile"
-                        className="h-9 w-9 rounded-full"
+                        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
                         onClick={() => setProfileStaff(s)}
                       >
                         <UserCheck className="h-3.5 w-3.5" />
@@ -332,7 +322,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                         size="icon"
                         variant="ghost"
                         title="Edit staff"
-                        className="h-9 w-9 rounded-full"
+                        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
                         onClick={() => setEdit(s)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
@@ -554,11 +544,11 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
     }));
 
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-lg">
-        <DialogHeader>
-          <DialogTitle>{s.id ? `Edit ${s.name}` : 'Add staff member'}</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{s.id ? `Edit ${s.name}` : 'Add staff member'}</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-561-8" className="grid grid-cols-2 gap-3 text-xs">
           <VisualScope visualId="components-setup-parts-tsx-F-562-10"><F label="Name">
             <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-563-12" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} />
@@ -730,21 +720,21 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             </VisualElement>
           </VisualElement>
         ))}
-        <DialogFooter>
-          <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-733-10" variant="outline" className="h-9 rounded-full" onClick={onClose}>
+        <ResponsiveDialogFooter>
+          <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-733-10" variant="outline" className="h-11 rounded-full sm:h-9" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-736-10"
-            className="h-9 rounded-full"
+            className="h-11 rounded-full sm:h-9"
             disabled={!s.name.trim() || !emailOk || save.isPending}
             title={!s.name.trim() ? 'Enter a staff name' : !emailOk ? 'Enter a valid email or leave it blank' : undefined}
             onClick={() => save.mutate(undefined, { onSuccess: onClose })}
           >
             Save
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }
 
@@ -937,7 +927,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
           </VisualElement>
           <VisualScope visualId="components-setup-parts-tsx-SearchInput-932-10"><SearchInput value={q} onChange={setQ} placeholder="Search code or label…" /></VisualScope>
         </VisualElement>
-        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-934-8" className="h-9 rounded-full px-4 text-xs font-normal" onClick={() => setEdit({})}>
+        <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-934-8" className="h-11 rounded-full px-4 text-xs font-normal sm:h-9" onClick={() => setEdit({})}>
           <Plus className="mr-1.5 h-3.5 w-3.5" />
           Add code
         </VisualElement>
@@ -988,7 +978,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
                       aria-label="Edit"
                       size="icon"
                       variant="ghost"
-                      className="h-9 w-9 rounded-full"
+                      className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
                       onClick={() => setEdit(c)}
                     >
                       <Pencil className="h-3.5 w-3.5" />
@@ -1023,11 +1013,11 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
   const save = useRosterMutation(() => saveShiftCode({ data: c }), 'Code saved');
   const timeOk = !c.isWorkingShift || (/^\d{2}:\d{2}$/.test(c.startTime) && /^\d{2}:\d{2}$/.test(c.endTime));
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg">
-        <DialogHeader>
-          <DialogTitle>{c.id ? 'Edit' : 'Add'} shift code</DialogTitle>
-        </DialogHeader>
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{c.id ? 'Edit' : 'Add'} shift code</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-1025-8" className="grid grid-cols-2 gap-3 text-xs">
           <VisualScope visualId="components-setup-parts-tsx-F-1026-10"><F label="Code">
             <VisualElement as={Input} type="text" autoComplete="off" aria-label="07:00-18:00" visualId="components-setup-parts-tsx-Input-1027-12" value={c.code} onChange={e => setC({ ...c, code: e.target.value })} placeholder="07:00-18:00" />
@@ -1074,7 +1064,7 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
               value={c.kind || (c.isWorkingShift ? 'Working' : 'Off')}
               onValueChange={v => setC({ ...c, kind: v as CodeKind, isWorkingShift: v === 'Working' })}
             >
-              <SelectTrigger className="h-9 rounded-full text-sm font-normal" aria-label="Kind">
+              <SelectTrigger className="h-11 rounded-full text-xs font-normal sm:h-9" aria-label="Kind">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -1088,12 +1078,12 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
           </F></VisualScope>
         </VisualElement>
         {!timeOk && <VisualElement as="p" role="alert" visualId="components-setup-parts-tsx-p-1084-20" className="text-xs text-destructive">Working shifts need start and end times like 07:00.</VisualElement>}
-        <DialogFooter>
-          <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-1086-10" variant="outline" className="h-9 rounded-full" onClick={onClose}>
+        <ResponsiveDialogFooter>
+          <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-1086-10" variant="outline" className="h-11 rounded-full sm:h-9" onClick={onClose}>
             Cancel
           </VisualElement>
           <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-1089-10"
-            className="h-9 rounded-full"
+            className="h-11 rounded-full sm:h-9"
             disabled={!c.code || !timeOk || save.isPending}
             title={
               !c.code ? 'Enter a shift code' : !timeOk ? 'Working shifts need start and end times like 07:00' : undefined
@@ -1102,8 +1092,8 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
           >
             Save
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }

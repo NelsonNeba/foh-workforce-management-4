@@ -311,7 +311,7 @@ function AnalyticsPage() {
           <VisualElement as="td" visualId="routes--app-analytics-tsx-td-310-10" className="sticky left-0 bg-card px-2">
             <VisualElement as="button" visualId="routes--app-analytics-tsx-button-311-12"
               aria-expanded={show}
-              className="min-h-9 text-left font-semibold text-primary"
+              className="min-h-11 text-left font-semibold text-primary sm:min-h-9"
               onClick={() => setExpanded(show ? null : id)}
             >
               {show ? '−' : '+'} {row.s.name} <VisualElement as="span" visualId="routes--app-analytics-tsx-span-316-46" className="font-normal text-muted-foreground">{row.s.department}</VisualElement>
@@ -347,7 +347,7 @@ function AnalyticsPage() {
         }
         nav={
           tab === 'overview' ? (
-            <VisualElement as="div" visualId="routes--app-analytics-tsx-div-349-12" className="flex gap-1">
+            <VisualElement as="div" visualId="routes--app-analytics-tsx-div-349-12" role="group" aria-label="Period" className="flex gap-1">
               {([30, 90] as const).map(d => (
                 <VisualElement as="button" visualId="routes--app-analytics-tsx-button-351-16" visualInstance={d}
                   key={d}
@@ -443,7 +443,7 @@ function AnalyticsPage() {
                         setAuditSort(null);
                         setSearch({ issue: undefined, filter: undefined, q: undefined, flaggedOnly: undefined });
                       }}
-                      className="h-9 min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal text-primary hover:bg-primary/5"
+                      className="min-h-11 rounded-full px-1 text-xs font-normal text-primary hover:bg-primary/5 sm:min-h-9 sm:px-3"
                     >
                       Reset ({baseFiltered.length}/{allRows.length})
                     </VisualElement>
