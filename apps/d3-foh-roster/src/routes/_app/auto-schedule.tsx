@@ -19,7 +19,7 @@ export const Route = createFileRoute('/_app/auto-schedule')({
   validateSearch: z.object({ month: z.string().optional() }),
   loaderDeps: ({ search }) => ({ ym: search.month ?? todayIso().slice(0, 7) }),
   loader: ({ context, deps }) => context.queryClient.query(monthQuery(deps.ym)),
-  head: () => ({ meta: [{ title: 'Auto Schedule · D3 FOH' }] }),
+  head: () => ({ meta: [{ title: 'Auto-schedule · D3 FOH' }] }),
   pendingComponent: PageSkeleton,
   errorComponent: RouteError,
   component: AutoSchedulePage,
@@ -230,7 +230,7 @@ function Editor({ ym }: { ym: string }) {
         className="min-w-0 space-y-2 text-xs tabular-nums [&_summary]:cursor-pointer [&_summary]:py-3 [&_summary]:font-semibold"
       >
         <VisualElement as="div" visualId="routes--app-auto-schedule-tsx-div-229-8" className="flex flex-wrap items-center gap-1">
-          <VisualElement as="h1" visualId="routes--app-auto-schedule-tsx-h1-230-10" className="mr-auto text-lg font-semibold sm:text-[22px]">Auto Schedule</VisualElement>
+          <VisualElement as="h1" visualId="routes--app-auto-schedule-tsx-h1-230-10" className="sr-only mr-auto text-lg font-semibold sm:not-sr-only sm:text-[22px]">Auto-schedule</VisualElement>
           <VisualElement as="div" visualId="routes--app-auto-schedule-tsx-div-231-10" className="order-last w-full sm:order-none sm:w-auto">
             <VisualScope visualId="routes--app-auto-schedule-tsx-RouteMonthNav-232-12"><RouteMonthNav ym={ym} full /></VisualScope>
           </VisualElement>

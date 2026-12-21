@@ -1098,11 +1098,12 @@ function ScheduleBody({
 
       {compactHeader ? (
         <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1094-8" className="mb-2">
-          {/* Phone chrome, matching the schedule design: the page names itself, the range sits under it,
-              and the date bar gets its own full-width row. */}
+          {/* Phone/tablet chrome: the sticky phone header already names the page (< md), so the title
+              is sr-only there; tablets (md-1023) have no sticky header and keep the visible title.
+              The status line and the date bar keep their own rows. */}
           <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1097-10" className="flex items-center gap-2">
             <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1098-12" className="min-w-0 flex-1">
-              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1099-14" className="truncate text-[15px] font-semibold tracking-[-0.014em] text-foreground">Schedule</VisualElement>
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1099-14" className="sr-only truncate text-[15px] font-semibold tracking-[-0.014em] text-foreground md:not-sr-only">Schedule</VisualElement>
               <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1100-14" className="truncate text-xs text-muted-foreground">
                 {freshLabel ?? 'live'}
                 {saveBatch.isPending ? ' · saving' : ''}
