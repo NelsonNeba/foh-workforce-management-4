@@ -7,7 +7,7 @@ import { absenceOn, isPendingOff, addDays, shortDate, sortStaff, mondayOf, isWee
 import { DEPARTMENTS, DEPT_GROUP_FILTERS } from '../lib/types';
 type Draft = ReturnType<typeof buildDraft>;
 const btn =
-  'min-h-11 rounded-full px-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground [@media(pointer:fine)]:min-h-8';
+  'min-h-11 rounded-full px-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground [@media(pointer:fine)_and_(min-width:640px)]:min-h-8';
 export function DraftPreview({
   draft,
   days,
@@ -200,7 +200,7 @@ export function DraftPreview({
             <Fragment key={dep}>
               <VisualElement as="div" visualId="components-draft-preview-tsx-div-200-14" className="bg-muted">
                 <VisualElement as="button" visualId="components-draft-preview-tsx-button-201-16"
-                  className="sticky left-0 min-h-6 px-2.5 font-semibold uppercase tracking-widest"
+                  className="sticky left-0 min-h-11 px-2.5 font-semibold uppercase tracking-widest sm:min-h-6"
                   aria-expanded={!closed.includes(dep)}
                   onClick={() => C(closed.includes(dep) ? closed.filter(x => x !== dep) : [...closed, dep])}
                 >
@@ -209,7 +209,7 @@ export function DraftPreview({
               </VisualElement>
               {!closed.includes(dep) &&
                 rows.map(s => (
-                  <VisualElement as="div" visualId="components-draft-preview-tsx-div-211-18" visualInstance={s.id} key={s.id} style={grid} className="grid min-h-[35px] border-b lg:min-h-[29px]">
+                  <VisualElement as="div" visualId="components-draft-preview-tsx-div-211-18" visualInstance={s.id} key={s.id} style={grid} className="grid min-h-[44px] border-b lg:min-h-[29px]">
                     <VisualElement as="div" visualId="components-draft-preview-tsx-div-212-20" className="sticky left-0 z-[1] flex items-center justify-between border-r bg-card px-1.5 font-semibold lg:px-2.5">
                       <VisualElement as="span" visualId="components-draft-preview-tsx-span-213-22" className="truncate" title={s.name}>
                         {s.name}
@@ -217,7 +217,7 @@ export function DraftPreview({
                       {edited.has(s.id) && (
                         <VisualElement as="button" visualId="components-draft-preview-tsx-button-217-24"
                           aria-label={'Reset ' + s.name}
-                          className="h-7 w-6 shrink-0 text-primary"
+                          className="h-11 w-11 shrink-0 text-primary sm:h-7 sm:w-6"
                           onClick={() => onReset(s.id)}
                         >
                           ↺
@@ -262,7 +262,7 @@ export function DraftPreview({
                               }}
                               style={{ backgroundColor: color, color: dark ? 'white' : color ? '#181818' : undefined }}
                               className={
-                                'relative h-[30px] min-w-0 w-full scroll-mt-32 scroll-mb-40 scroll-ml-20 overflow-hidden whitespace-nowrap rounded-md px-0.5 font-mono text-[11px] leading-none focus-visible:outline-2 focus-visible:outline-primary lg:h-[24px] lg:scroll-ml-32 lg:px-1 lg:text-xs ' +
+                                'draft-cell relative h-[30px] min-w-0 w-full scroll-mt-32 scroll-mb-40 scroll-ml-20 overflow-hidden whitespace-nowrap rounded-md px-0.5 font-mono text-[11px] leading-none focus-visible:outline-2 focus-visible:outline-primary lg:h-[24px] lg:scroll-ml-32 lg:px-1 lg:text-xs ' +
                                 (lock ? 'cursor-default ' : '') +
                                 (hit ? 'ring-2 ring-primary' : '')
                               }

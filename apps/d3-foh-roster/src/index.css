@@ -231,6 +231,12 @@
       height: max(var(--schedule-cell-height, 22px), 44px);
     }
   }
+  /* Auto Schedule's draft cells: 30px on a mouse, 44px under a finger (same rule as day-chip). */
+  @media (pointer: coarse) and (max-width: 1023px) {
+    .draft-cell {
+      height: 44px;
+    }
+  }
   /* iOS home indicator: fixed bottom chrome has to clear it or the last 34px are untappable. */
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);

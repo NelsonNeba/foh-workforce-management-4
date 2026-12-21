@@ -3,8 +3,9 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
-import { FileCheck2, Pencil, Plus, Trash2 } from 'lucide-react';
+import { FileCheck2, Pencil, Plus, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@project/components/ui/sheet';
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
@@ -31,6 +32,7 @@ import {
   PageHeader,
   PageSkeleton,
   Pill,
+  OptionTiles,
   RouteMonthNav,
   SearchInput,
   Segmented,
@@ -184,6 +186,8 @@ function SickPage() {
     });
   }, [eps, statusFilter, evidenceFilter, q, sort, data.staff]);
 
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount = (statusFilter !== 'All' ? 1 : 0) + (evidenceFilter !== 'All' ? 1 : 0);
   const hasFilters = statusFilter !== 'All' || evidenceFilter !== 'All' || q.trim() !== '' || sort !== null;
 
   const setView = (v: 'blocks' | 'sickness') => navigate({ to: '/sick', search: prev => ({ ...prev, view: v }) });
@@ -316,25 +320,52 @@ function SickPage() {
 
       {/* Filter & Search Toolbar */}
       <VisualScope visualId="routes--app-sick-tsx-Toolbar-326-6"><Toolbar data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
-        <VisualScope visualId="routes--app-sick-tsx-Segmented-status-327-8"><Segmented
-          ariaLabel="Status"
-          options={(['All', ...SICK_STATUSES] as const).map(st => ({ value: st, label: st }))}
-          value={statusFilter}
-          onChange={st => setSearch({ status: st === 'All' ? undefined : st })}
-        /></VisualScope>
-        <Select value={evidenceFilter} onValueChange={v => setSearch({ evidence: v === 'All' ? undefined : v })}>
-          <SelectTrigger className="h-11 w-full rounded-full text-xs font-normal sm:h-9 sm:w-44" aria-label="All evidence">
-            <SelectValue placeholder="All evidence" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="All">All evidence</SelectItem>
-            {EVIDENCE.map(ev => (
-              <SelectItem key={ev} value={ev}>
-                {ev}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="hidden flex-wrap items-center gap-2 sm:flex">
+          <VisualScope visualId="routes--app-sick-tsx-Segmented-status-327-8"><Segmented
+            ariaLabel="Status"
+            options={(['All', ...SICK_STATUSES] as const).map(st => ({ value: st, label: st }))}
+            value={statusFilter}
+            onChange={st => setSearch({ status: st === 'All' ? undefined : st })}
+          /></VisualScope>
+          <Select value={evidenceFilter} onValueChange={v => setSearch({ evidence: v === 'All' ? undefined : v })}>
+            <SelectTrigger className="h-11 w-full rounded-full text-xs font-normal sm:h-9 sm:w-44" aria-label="All evidence">
+              <SelectValue placeholder="All evidence" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="All">All evidence</SelectItem>
+              {EVIDENCE.map(ev => (
+                <SelectItem key={ev} value={ev}>
+                  {ev}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <Button
+          variant="outline"
+          className="h-11 rounded-full px-3.5 text-xs font-normal sm:hidden"
+          onClick={() => setFiltersOpen(true)}
+        >
+          <SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+          Filters
+          {activeFilterCount > 0 && (
+            <span className="ml-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 font-mono text-[10px] font-semibold leading-none text-primary-foreground">{activeFilterCount}</span>
+          )}
+        </Button>
+        {statusFilter !== 'All' && (
+          <button type="button" onClick={() => setSearch({ status: undefined })}
+            className="inline-flex h-11 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
+            Status: {statusFilter} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+            <span className="sr-only">Remove status filter</span>
+          </button>
+        )}
+        {evidenceFilter !== 'All' && (
+          <button type="button" onClick={() => setSearch({ evidence: undefined })}
+            className="inline-flex h-11 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
+            Evidence: {evidenceFilter} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+            <span className="sr-only">Remove evidence filter</span>
+          </button>
+        )}
         <VisualScope visualId="routes--app-sick-tsx-SearchInput-355-8"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search staff or note…" /></VisualScope>
         {hasFilters && (
           <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-357-10"
@@ -350,6 +381,24 @@ function SickPage() {
           </VisualElement>
         )}
       </Toolbar></VisualScope>
+
+      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+        <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-sm font-semibold">Filters</SheetTitle>
+          </SheetHeader>
+          <div className="space-y-4">
+            <div>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</h3>
+              <OptionTiles ariaLabel="Status" options={(['All', ...SICK_STATUSES] as const).map(st => ({ value: st as string, label: st }))} value={statusFilter} onChange={st => setSearch({ status: st === 'All' ? undefined : (st as (typeof SICK_STATUSES)[number]) })} />
+            </div>
+            <div>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Evidence</h3>
+              <OptionTiles ariaLabel="Evidence" options={['All', ...EVIDENCE].map(ev => ({ value: ev as string, label: ev }))} value={evidenceFilter} onChange={ev => setSearch({ evidence: ev === 'All' ? undefined : (ev as (typeof EVIDENCE)[number]) })} />
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <VisualElement as="div" visualId="routes--app-sick-tsx-div-371-6" data-foh-element="episodes" className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('episodes') }}>
         {/* Phones get cards: ten columns cannot be read at 360px, they can only be scrolled. */}

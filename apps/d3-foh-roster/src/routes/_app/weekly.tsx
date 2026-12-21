@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { Fragment, useCallback, useMemo, useState } from 'react';
 import { z } from 'zod';
-import { AlertTriangle, CalendarCheck2 } from 'lucide-react';
+import { AlertTriangle, CalendarCheck2, SlidersHorizontal, X } from 'lucide-react';
 import { format } from 'date-fns';
 import { Button } from '@project/components/ui/button';
 import { Calendar } from '@project/components/ui/calendar';
@@ -15,6 +15,7 @@ import {
   PageHeader,
   PageSkeleton,
   ExportMenu,
+  OptionTiles,
   SearchInput,
   SectionFilter,
   WeekNav,
@@ -67,6 +68,7 @@ function WeeklyPage() {
 
   const navigate = useNavigate();
   const [weekOpen, setWeekOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const { data } = useSuspenseQuery(weekQuery(week));
   const { data: visualLayout } = useQuery(visualLayoutQuery('weekly-roster'));
   const visualBlocks = visualLayout?.blocks ?? ['toolbar', 'roster'];
@@ -107,6 +109,7 @@ function WeeklyPage() {
     [visibleStaff, rota, days, section],
   );
   const hasFilters = filter !== 'All' || q.trim() !== '' || issuesOnly;
+  const activeFilterCount = (filter !== 'All' ? 1 : 0) + (section ? 1 : 0);
 
   return (
     <VisualElement as="div" visualId="routes--app-weekly-tsx-div-106-4" className="flex flex-col">
@@ -167,8 +170,35 @@ function WeeklyPage() {
 
       {/* Unified Department/Group & Search Toolbar */}
       <VisualElement as="div" visualId="routes--app-weekly-tsx-div-154-6" className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" data-foh-element="toolbar" style={{ order: visualBlocks.indexOf('toolbar') }}>
-        <VisualScope visualId="routes--app-weekly-tsx-DeptGroupTabs-155-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
-        <VisualScope visualId="routes--app-weekly-tsx-SectionFilter-156-8"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
+        <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
+          <VisualScope visualId="routes--app-weekly-tsx-DeptGroupTabs-155-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
+          <VisualScope visualId="routes--app-weekly-tsx-SectionFilter-156-8"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
+        </div>
+        <Button
+          variant="outline"
+          className="h-11 rounded-full px-3.5 text-xs font-normal sm:hidden"
+          onClick={() => setFiltersOpen(true)}
+        >
+          <SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+          Filters
+          {activeFilterCount > 0 && (
+            <span className="ml-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 font-mono text-[10px] font-semibold leading-none text-primary-foreground">{activeFilterCount}</span>
+          )}
+        </Button>
+        {filter !== 'All' && (
+          <button type="button" onClick={() => setSearch({ filter: undefined })}
+            className="inline-flex h-11 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
+            Team: {filter} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+            <span className="sr-only">Remove team filter</span>
+          </button>
+        )}
+        {section && (
+          <button type="button" onClick={() => setSearch({ section: undefined })}
+            className="inline-flex h-11 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
+            Rows: {section} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
+            <span className="sr-only">Remove staff rows filter</span>
+          </button>
+        )}
         <VisualScope visualId="routes--app-weekly-tsx-SearchInput-157-8"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name or role…" /></VisualScope>
         <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-158-8"
           type="button"
@@ -190,13 +220,34 @@ function WeeklyPage() {
           <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-175-10"
             type="button"
             variant="ghost"
-            onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined })}
+            onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined, section: undefined })}
             className="h-11 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
           >
             Reset ({visibleStaff.length}/{allStaff.length})
           </VisualElement>
         )}
       </VisualElement>
+
+      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+        <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+          <SheetHeader className="text-left">
+            <SheetTitle className="text-sm font-semibold">Filters</SheetTitle>
+          </SheetHeader>
+          <div className="space-y-4">
+            <div>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Team</h3>
+              <OptionTiles ariaLabel="Team" options={DEPT_GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={filter} onChange={g => setSearch({ filter: g === 'All' ? undefined : g })} />
+            </div>
+            <div>
+              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</h3>
+              <OptionTiles ariaLabel="Staff rows" columns={3}
+                options={[{ value: 'All', label: 'Any' }, { value: 'Opening', label: 'Opening' }, { value: 'Closing', label: 'Closing' }]}
+                value={section ?? 'All'}
+                onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <VisualElement as="div" visualId="routes--app-weekly-tsx-div-186-6" className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" data-foh-element="roster" style={{ order: visualBlocks.indexOf('roster') }}>
         <VisualElement as="table" visualId="routes--app-weekly-tsx-table-187-8" className="w-full border-collapse text-xs">

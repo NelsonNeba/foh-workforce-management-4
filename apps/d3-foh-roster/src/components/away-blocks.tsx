@@ -2,7 +2,7 @@ import { VisualElement, VisualScope } from './visual-content';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
+import { ResponsiveDialog, ResponsiveDialogContent, ResponsiveDialogFooter, ResponsiveDialogHeader, ResponsiveDialogTitle } from './responsive-dialog';
 import { Input } from '@project/components/ui/input';
 import { Label } from '@project/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
@@ -44,7 +44,7 @@ export function AwayBlocks({ staff }: { staff: Staff[] }) {
   );
 
   return (
-    <VisualElement as="section" visualId="components-away-blocks-tsx-section-46-4" className="mb-4 rounded-lg border border-border bg-card">
+    <VisualElement as="section" visualId="components-away-blocks-tsx-section-46-4" className="mb-4 overflow-x-auto rounded-lg border border-border bg-card">
       <VisualElement as="header" visualId="components-away-blocks-tsx-header-47-6" className="flex flex-wrap items-start justify-between gap-2 border-b border-border px-3 py-2">
         <VisualElement as="div" visualId="components-away-blocks-tsx-div-48-8">
           <VisualElement as="h2" visualId="components-away-blocks-tsx-h2-49-10" className="text-xs font-semibold tracking-tight">Away on a block</VisualElement>
@@ -56,7 +56,7 @@ export function AwayBlocks({ staff }: { staff: Staff[] }) {
         <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-55-8"
           variant="outline"
           size="sm"
-          className="h-9 text-xs"
+          className="h-11 text-xs sm:h-9"
           onClick={() => setEdit(staff.find(s => !s.absenceKind) ?? staff[0] ?? null)}
           disabled={staff.length === 0}
         >
@@ -88,10 +88,10 @@ export function AwayBlocks({ staff }: { staff: Staff[] }) {
                 <VisualElement as="td" visualId="components-away-blocks-tsx-td-87-16" className="px-2 py-1.5 text-right font-mono tabular-nums">{spanDays(s.absenceFrom, s.absenceTo)}</VisualElement>
                 <VisualElement as="td" visualId="components-away-blocks-tsx-td-88-16" className="px-2 py-1.5 text-right">
                   <VisualElement as="div" visualId="components-away-blocks-tsx-div-89-18" className="inline-flex gap-1">
-                    <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-90-20" variant="ghost" size="sm" className="h-9 px-2 text-xs" onClick={() => setEdit(s)}>
+                    <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-90-20" variant="ghost" size="sm" className="h-11 px-2 text-xs sm:h-9" onClick={() => setEdit(s)}>
                       Edit
                     </VisualElement>
-                    <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-93-20" variant="ghost" size="sm" className="h-9 px-2 text-xs" onClick={() => paint.mutate(s.id)}>
+                    <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-93-20" variant="ghost" size="sm" className="h-11 px-2 text-xs sm:h-9" onClick={() => paint.mutate(s.id)}>
                       Paint
                     </VisualElement>
                   </VisualElement>
@@ -127,16 +127,16 @@ function BlockDialog({ person, staff, onClose }: { person: Staff; staff: Staff[]
   const overParental = dating && kind === 'Parental' && working > LEAVE_DEFAULT_DAYS.Parental;
 
   return (
-    <Dialog open onOpenChange={o => !o && onClose()}>
-      <DialogContent className="rounded-lg sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle className="text-base">Absence block · {person.name}</DialogTitle>
-        </DialogHeader>
-        <VisualElement as="div" visualId="components-away-blocks-tsx-div-134-8" className="grid grid-cols-2 gap-3 text-xs">
+    <ResponsiveDialog open onOpenChange={o => !o && onClose()}>
+      <ResponsiveDialogContent className="rounded-lg sm:max-w-md">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>Absence block · {person.name}</ResponsiveDialogTitle>
+        </ResponsiveDialogHeader>
+        <VisualElement as="div" visualId="components-away-blocks-tsx-div-134-8" className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-135-10" className="col-span-2">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-136-12" className="text-xs text-muted-foreground">Staff</VisualElement>
             <Select value={staffId} onValueChange={setStaffId}>
-              <SelectTrigger aria-label="Staff" className="mt-1 h-9">
+              <SelectTrigger aria-label="Staff" className="mt-1 h-11 sm:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -151,7 +151,7 @@ function BlockDialog({ person, staff, onClose }: { person: Staff; staff: Staff[]
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-150-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-151-12" className="text-xs text-muted-foreground">Kind</VisualElement>
             <Select value={kind} onValueChange={setKind}>
-              <SelectTrigger aria-label="Kind" className="mt-1 h-9">
+              <SelectTrigger aria-label="Kind" className="mt-1 h-11 sm:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -163,15 +163,15 @@ function BlockDialog({ person, staff, onClose }: { person: Staff; staff: Staff[]
           </VisualElement>
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-163-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-164-12" className="text-xs text-muted-foreground">Birth date (parental window)</VisualElement>
-            <VisualElement as={Input} autoComplete="off" aria-label="Birth date (parental window)" visualId="components-away-blocks-tsx-Input-165-12" type="date" className="mt-1 h-9" value={birth} onChange={e => setBirth(e.target.value)} />
+            <VisualElement as={Input} autoComplete="off" aria-label="Birth date (parental window)" visualId="components-away-blocks-tsx-Input-165-12" type="date" className="mt-1 h-11 sm:h-9" value={birth} onChange={e => setBirth(e.target.value)} />
           </VisualElement>
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-167-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-168-12" className="text-xs text-muted-foreground">From</VisualElement>
-            <VisualElement as={Input} autoComplete="off" aria-label="From" visualId="components-away-blocks-tsx-Input-169-12" type="date" className="mt-1 h-9" value={from} onChange={e => setFrom(e.target.value)} />
+            <VisualElement as={Input} autoComplete="off" aria-label="From" visualId="components-away-blocks-tsx-Input-169-12" type="date" className="mt-1 h-11 sm:h-9" value={from} onChange={e => setFrom(e.target.value)} />
           </VisualElement>
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-171-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-172-12" className="text-xs text-muted-foreground">To (inclusive)</VisualElement>
-            <VisualElement as={Input} autoComplete="off" aria-label="To (inclusive)" visualId="components-away-blocks-tsx-Input-173-12" type="date" className="mt-1 h-9" value={to} onChange={e => setTo(e.target.value)} />
+            <VisualElement as={Input} autoComplete="off" aria-label="To (inclusive)" visualId="components-away-blocks-tsx-Input-173-12" type="date" className="mt-1 h-11 sm:h-9" value={to} onChange={e => setTo(e.target.value)} />
           </VisualElement>
           {kind === 'Parental' && parentalLate && (
             <VisualElement as="p" visualId="components-away-blocks-tsx-p-176-12" className="col-span-2 text-xs text-warning">
@@ -199,23 +199,23 @@ function BlockDialog({ person, staff, onClose }: { person: Staff; staff: Staff[]
             {to === '' && from !== '' ? 'No end date means one day.' : ''}
           </VisualElement>
         </VisualElement>
-        <DialogFooter className="gap-2">
+        <ResponsiveDialogFooter className="gap-2">
           <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-202-10"
             variant="ghost"
-            className="text-xs text-destructive"
+            className="h-11 text-xs text-destructive sm:h-9"
             onClick={() => save.mutate({ staffId, kind: '', from: '', to: '', birthDate: birth })}
           >
             Remove block
           </VisualElement>
           <VisualElement as={Button} visualId="components-away-blocks-tsx-Button-209-10"
-            className="text-xs"
+            className="h-11 text-xs sm:h-9"
             disabled={from === ''}
             onClick={() => save.mutate({ staffId, kind, from, to, birthDate: birth })}
           >
             Save block
           </VisualElement>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
   );
 }
