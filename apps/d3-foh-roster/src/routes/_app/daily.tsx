@@ -3,7 +3,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { z } from 'zod';
-import { SlidersHorizontal, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
 import { Calendar } from '@project/components/ui/calendar';
@@ -13,7 +12,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@project/components/ui/alert-dialog';
-import { DayNav, GroupTabs, OptionTiles, PageHeader, PageSkeleton, RouteError, SectionFilter, Segmented, Stat } from '../../components/bits';
+import { DayNav, GroupTabs, PageHeader, PageSkeleton, RouteError, SectionFilter, Segmented, Stat } from '../../components/bits';
 import { dailyVisualLayoutQuery, dayBoardQuery, useDayBoardRota, useRosterMutation } from '../../lib/queries';
 import {
   HOURS,
@@ -134,7 +133,6 @@ function DailyPage() {
 
   const [tab, setTab] = useState<'board' | 'stations' | 'cash'>('board');
   const [dateOpen, setDateOpen] = useState(false);
-  const [filtersOpen, setFiltersOpen] = useState(false);
   // Money is managers' business: the tab only exists for them, and every petty cash function checks again
   // server-side, because a hidden tab is not a permission.
   const { data: me } = useQuery(meQuery);
@@ -260,68 +258,18 @@ function DailyPage() {
       </VisualElement>
 
 
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-234-6" className="mb-[var(--global-section-gap,16px)] space-y-2" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
-        {/* Desktop keeps the two capsules (each named for a reader, not by a 10px label). */}
-        <div className="hidden flex-wrap items-center gap-2 sm:flex">
-          <VisualScope visualId="routes--app-daily-tsx-GroupTabs-237-10"><GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} /></VisualScope>
-          <VisualScope visualId="routes--app-daily-tsx-SectionFilter-241-10"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
-        </div>
-        {/* Phone: one Filters button with a count, plus removable chips for whatever is active. */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Button
-            variant="outline"
-            className="h-11 rounded-full px-3.5 text-xs font-normal sm:hidden"
-            onClick={() => setFiltersOpen(true)}
-          >
-            <SlidersHorizontal className="mr-1.5 h-3.5 w-3.5" aria-hidden />
-            Filters
-            {activeFilters > 0 && (
-              <span className="ml-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 font-mono text-[10px] font-semibold leading-none text-primary-foreground">{activeFilters}</span>
-            )}
-          </Button>
-          {group !== 'All' && (
-            <button type="button" onClick={() => setSearch({ group: undefined })}
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
-              Team: {group} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
-              <span className="sr-only">Remove team filter</span>
-            </button>
-          )}
-          {section && (
-            <button type="button" onClick={() => setSearch({ section: undefined })}
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-card px-2.5 text-xs text-foreground transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8">
-              Rows: {section} <X className="h-3 w-3 text-muted-foreground" aria-hidden />
-              <span className="sr-only">Remove staff rows filter</span>
-            </button>
-          )}
-          {activeFilters > 0 && (
-            <button type="button" onClick={() => setSearch({ group: undefined, section: undefined })}
-              className="inline-flex h-9 items-center px-2 text-xs font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:underline sm:h-8">
-              Reset filters
-            </button>
-          )}
-        </div>
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-234-6" className="mb-[var(--global-section-gap,16px)] flex flex-wrap items-center gap-1.5" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
+        {/* Both capsules are visible at every width. On phones Segmented/SectionFilter tighten to px-1.5 and
+            'Any / Open / Close', so Team + Staff rows sit side by side in ~280px (a 320px phone fits). */}
+        <VisualScope visualId="routes--app-daily-tsx-GroupTabs-237-10"><GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} /></VisualScope>
+        <VisualScope visualId="routes--app-daily-tsx-SectionFilter-241-10"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
+        {activeFilters > 0 && (
+          <button type="button" onClick={() => setSearch({ group: undefined, section: undefined })}
+            className="inline-flex h-11 shrink-0 items-center px-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-9">
+            Reset
+          </button>
+        )}
       </VisualElement>
-
-      <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
-        <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
-          <SheetHeader className="text-left">
-            <SheetTitle className="text-sm font-semibold">Filters</SheetTitle>
-          </SheetHeader>
-          <div className="space-y-4">
-            <div>
-              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Team</h3>
-              <OptionTiles ariaLabel="Team" options={GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
-            </div>
-            <div>
-              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</h3>
-              <OptionTiles ariaLabel="Staff rows" columns={3}
-                options={[{ value: 'All', label: 'Any' }, { value: 'Opening', label: 'Opening' }, { value: 'Closing', label: 'Closing' }]}
-                value={section ?? 'All'}
-                onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
-            </div>
-          </div>
-        </SheetContent>
-      </Sheet>
 
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-245-6" className="space-y-[var(--global-section-gap,16px)]" data-foh-element="staff" style={{ order: blockOrder.indexOf('staff') }}>
         {byDept.map(({ key, dep, rows, on }) => (

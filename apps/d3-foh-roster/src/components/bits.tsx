@@ -367,7 +367,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            'h-11 whitespace-nowrap rounded-full px-2 text-xs font-normal tracking-[-0.014em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:px-3',
+            'h-11 whitespace-nowrap rounded-full px-1.5 text-xs font-normal tracking-[-0.014em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:px-3',
             value === o.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
           )}
         >
@@ -629,13 +629,15 @@ export function SectionFilter({
           aria-pressed={value === o}
           onClick={() => onChange(o)}
           className={cn(
-            'h-11 whitespace-nowrap rounded-full px-2 text-xs tracking-[-0.014em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:px-3',
+            'h-11 whitespace-nowrap rounded-full px-1.5 text-xs tracking-[-0.014em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-8 sm:px-3',
             value === o
               ? 'bg-primary font-normal text-primary-foreground'
               : 'font-normal text-muted-foreground hover:text-foreground',
           )}
         >
-          {label(o)}
+          {/* Phones get the short words so the Team and Staff-rows capsules fit side by side. */}
+          <span className="sm:hidden">{o === 'All' ? 'Any' : o === 'Opening' ? 'Open' : 'Close'}</span>
+          <span className="hidden sm:inline">{label(o)}</span>
         </VisualElement>
       ))}
     </VisualElement>
