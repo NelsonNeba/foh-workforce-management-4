@@ -213,27 +213,45 @@ function Hero({ name, isAdmin, query, onQuery, inputRef, shortcut, counts }: {
           : 'Your shifts, requests and reviews, all in one place.'}
       </p>
       {counts && (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 flex items-center gap-1.5 whitespace-nowrap">
           {counts.error ? (
-            <Link to="/daily" className={PILL}>Today's numbers unavailable — open the Day Board</Link>
+            <Link to="/daily" className={PILL}>
+              <span className="sm:hidden">Numbers unavailable</span>
+              <span className="hidden sm:inline">Today's numbers unavailable — open the Day Board</span>
+            </Link>
           ) : (
             <>
-              <Link to="/daily" className={PILL} title={counts.noManager ? 'No manager on shift today' : 'Open the Day Board'}>
+              <Link to="/daily" className={PILL}
+                title={counts.noManager ? 'No manager on shift today' : 'Open the Day Board'}
+                aria-label={counts.loading ? 'On shift today, loading'
+                  : `On shift today ${counts.onDuty} of ${counts.target}${counts.short ? `, ${counts.short} short` : ''}${counts.noManager ? ', no manager on' : ''}`}>
                 <Users className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <span className="text-white/60">On shift</span>
+                <span className="hidden text-white/60 sm:inline">On shift</span>
                 <span className="font-mono font-semibold text-white">{counts.loading ? '—' : counts.onDuty}</span>
-                {!counts.loading && <span className="text-white/50">/ {counts.target}</span>}
-                {!counts.loading && !!counts.short && <span className="rounded bg-white/15 px-1 font-mono text-[10px] leading-4 text-white">{counts.short} short</span>}
-                {!counts.loading && counts.noManager && <span className="rounded bg-white/15 px-1 text-[10px] leading-4 text-white">no manager</span>}
+                {!counts.loading && <span className="text-white/50">/{counts.target}</span>}
+                {!counts.loading && !!counts.short && (
+                  <>
+                    <span className="hidden rounded bg-white/15 px-1 text-[10px] leading-4 text-white sm:inline">{counts.short} short</span>
+                    <span className="rounded bg-white/15 px-1 font-mono text-[10px] leading-4 text-white sm:hidden">-{counts.short}</span>
+                  </>
+                )}
+                {!counts.loading && counts.noManager && (
+                  <>
+                    <span className="hidden rounded bg-white/15 px-1 text-[10px] leading-4 text-white sm:inline">no manager</span>
+                    <span title="No manager on shift" className="rounded bg-white/15 px-1 font-mono text-[10px] leading-4 text-white sm:hidden">!</span>
+                  </>
+                )}
               </Link>
-              <Link to="/sick" className={PILL} title={counts.offDetail || 'Everyone in'}>
+              <Link to="/sick" className={PILL} title={counts.offDetail || 'Everyone in'}
+                aria-label={counts.loading ? 'Off today, loading' : `Off today ${counts.offTotal}${counts.offDetail ? `: ${counts.offDetail}` : ''}`}>
                 <UserMinus className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <span className="text-white/60">Off</span>
+                <span className="hidden text-white/60 sm:inline">Off</span>
                 <span className="font-mono font-semibold text-white">{counts.loading ? '—' : counts.offTotal}</span>
               </Link>
-              <Link to="/daily" search={{ approvals: true } as never} className={PILL} title={counts.pendingDetail || 'Nothing waiting'}>
+              <Link to="/daily" search={{ approvals: true } as never} className={PILL} title={counts.pendingDetail || 'Nothing waiting'}
+                aria-label={counts.loading ? 'Pending approvals, loading' : `Pending approvals ${counts.pending}${counts.pendingDetail ? `: ${counts.pendingDetail}` : ''}`}>
                 <Inbox className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <span className="text-white/60">Pending</span>
+                <span className="hidden text-white/60 sm:inline">Pending</span>
                 <span className="font-mono font-semibold text-white">{counts.loading ? '—' : counts.pending}</span>
               </Link>
             </>
