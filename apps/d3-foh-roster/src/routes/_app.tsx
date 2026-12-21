@@ -2,13 +2,9 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } 
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import {
-  Activity,
   CalendarDays,
-  CalendarRange,
   ChevronDown,
   ClipboardCheck,
-  FileText,
-  Home,
   HeartPulse,
   LayoutGrid,
   LogOut,
@@ -17,11 +13,8 @@ import {
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
-  Settings,
   Smartphone,
-  Sparkles,
   Sun,
-  UserPlus,
 } from 'lucide-react';
 import { loginHref } from 'zitejs/start';
 import { BUILD } from '../build-info';
@@ -51,6 +44,7 @@ const EMPTY_CONTENT:PageContent={};
 import { clearIdentityCache, writeIdentityCache } from '../lib/identity-cache';
 import { setVenueOffset } from '../lib/rota';
 import { VENUE_NAME } from '../lib/types';
+import { ADMIN_GROUPS, ALL_ITEMS, HOME_ITEM, NAV_ID_BY_PATH, ICONS, DEFAULT_ICONS, type NavItem } from '../lib/nav';
 
 export const Route = createFileRoute('/_app')({
   ssr: 'data-only',
@@ -64,45 +58,7 @@ export const Route = createFileRoute('/_app')({
   component: Layout,
 });
 
-type NavItem = { to: string; label: string; icon: typeof LayoutGrid; id?: NavId; view?: string };
-
-/** Grouped by what a manager is doing, and each label matches the page's own title. */
-const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
-  {
-    label: 'Scheduling',
-    items: [
-      { to: '/daily', label: 'Day Board', icon: Sun },
-      { to: '/schedule', label: 'Schedule', icon: LayoutGrid },
-      { to: '/weekly', label: 'Weekly Roster', icon: CalendarRange },
-      { to: '/auto-schedule', label: 'Auto-schedule', icon: Sparkles },
-    ],
-  },
-  {
-    label: 'Leave & Time',
-    items: [
-      { to: '/sick', label: 'Absence Log', icon: HeartPulse },
-      { to: '/leave-plan', label: 'Leave Plan', icon: CalendarRange },
-      { to: '/ph', label: 'PH & Lieu', icon: CalendarDays },
-      { to: '/timesheet', label: 'Timesheet', icon: FileText },
-    ],
-  },
-  {
-    label: 'Admin',
-    items: [
-      { to: '/onboarding', label: 'Onboarding', icon: UserPlus },
-      { to: '/appraisals', label: 'Appraisals', icon: ClipboardCheck },
-      { to: '/analytics', label: 'Insights', icon: Activity },
-      { to: '/setup', label: 'Setup', icon: Settings },
-    ],
-  },
-];
-
-const HOME_ITEM: NavItem = { to: '/', label: 'Home', icon: Home };
-const ALL_ITEMS: NavItem[] = [...ADMIN_GROUPS.flatMap(g => g.items), { to: '/me', label: 'My Shifts', icon: Smartphone }];
-const NAV_ID_BY_PATH: Record<string, NavId> = { '/daily':'day-board','/schedule':'schedule','/weekly':'weekly-roster','/auto-schedule':'auto-schedule','/sick':'absence-log','/leave-plan':'leave-plan','/ph':'ph-ledger','/timesheet':'timesheet','/onboarding':'onboarding','/appraisals':'appraisals','/analytics':'insights','/setup':'setup','/me':'my-shifts' };
-const NAV_PATH_BY_ID = Object.fromEntries(Object.entries(NAV_ID_BY_PATH).map(([p,id])=>[id,p]));
-const ICONS: Record<string, typeof LayoutGrid> = {LayoutGrid,CalendarDays,CalendarRange,Sun,Sparkles,HeartPulse,FileText,UserPlus,ClipboardCheck,Activity,Settings,Smartphone};
-const DEFAULT_ICONS: Record<NavId,string> = {'day-board':'Sun',schedule:'LayoutGrid','weekly-roster':'CalendarRange','auto-schedule':'Sparkles','absence-log':'HeartPulse','leave-plan':'CalendarRange','ph-ledger':'CalendarDays',timesheet:'FileText',onboarding:'UserPlus',appraisals:'ClipboardCheck',insights:'Activity',setup:'Settings','my-shifts':'Smartphone'};
+// Nav groups, items, paths and icon maps live in src/lib/nav.ts - shared with the home page tiles.
 
 /** Tracks the browser's online state so the shell can say when the roster on screen may be stale. */
 function useOnline() {
@@ -243,6 +199,18 @@ function Layout() {
   useEffect(() => {
     setMobileOpen(false);
     setPeek(false);
+  }, [path]);
+  // Remember the last four sidebar destinations so Home can offer a Recent row (read there on mount).
+  useEffect(() => {
+    if (path === '/' || !NAV_ID_BY_PATH[path]) return;
+    try {
+      const prev = JSON.parse(localStorage.getItem('d3-recent-nav') || '[]');
+      const list = Array.isArray(prev) ? prev as string[] : [];
+      const next = [path, ...list.filter(p => p !== path && NAV_ID_BY_PATH[p])].slice(0, 4);
+      localStorage.setItem('d3-recent-nav', JSON.stringify(next));
+    } catch {
+      /* private mode: nothing remembered */
+    }
   }, [path]);
   useEffect(() => {
     if (adminActive) setAdminOpen(true);
