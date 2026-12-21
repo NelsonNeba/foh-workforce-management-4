@@ -65,6 +65,7 @@ function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isMac] = useState(() => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform));
   const recentPaths = useRecentPaths();
+  const counts = useTodayCounts(me.utcOffset, me.isAdmin);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -100,8 +101,7 @@ function Home() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-4 sm:space-y-5">
-      <Hero name={name} isAdmin={me.isAdmin} query={q} onQuery={setQ} inputRef={inputRef} shortcut={isMac ? '⌘K' : 'Ctrl K'} />
-      {me.isAdmin && <TodayStrip utcOffset={me.utcOffset} />}
+      <Hero name={name} isAdmin={me.isAdmin} query={q} onQuery={setQ} inputRef={inputRef} shortcut={isMac ? '⌘K' : 'Ctrl K'} counts={counts} />
       {query ? (
         matches.length > 0 ? (
           <Section title={`Matches · ${matches.length}`} tiles={matches} />
@@ -123,84 +123,58 @@ function Home() {
   );
 }
 
+type TodayCounts = {
+  loading: boolean;
+  error: boolean;
+  onDuty?: number;
+  target?: number;
+  short?: number;
+  noManager?: boolean;
+  offTotal?: number;
+  offDetail?: string;
+  pending?: number;
+  pendingDetail?: string;
+};
+
 /** Today's numbers from the same roster read the Day Board uses (Rota.brief / offToday / pendingCounts).
- *  While it loads, or when the read fails, the cards print a dash and say so - never a placeholder
- *  figure. A below-target day is the only thing tinted. */
-function TodayStrip({ utcOffset }: { utcOffset: number }) {
+ *  Returns null for staff; while loading or on error the caller prints a dash and says so - never a
+ *  placeholder figure. A below-target day is the only thing flagged. */
+function useTodayCounts(utcOffset: number, enabled: boolean): TodayCounts | null {
   const today = todayIso(utcOffset);
-  const { data, isError } = useQuery({ ...rosterQuery(today, today), retry: 1 });
-  const stats = useMemo(() => {
-    if (!data) return null;
+  const { data, isError } = useQuery({ ...rosterQuery(today, today), enabled, retry: 1 });
+  return useMemo(() => {
+    if (!enabled) return null;
+    if (isError) return { loading: false, error: true };
+    if (!data) return { loading: true, error: false };
     const rota = new Rota(data);
-    return { brief: rota.brief(today), off: offToday(data, today), pending: pendingCounts(data) };
-  }, [data, today]);
-
-  const brief = stats?.brief;
-  const off = stats?.off;
-  const pending = stats?.pending;
-  const pendingTotal = pending ? pending.leave + pending.swaps : null;
-  const pendingSub = pending
-    ? [pending.leave > 0 ? `${pending.leave} leave` : '', pending.swaps > 0 ? `${pending.swaps} swap` : ''].filter(Boolean).join(' · ') || 'Nothing waiting'
-    : 'Approvals';
-  const offSub = off
-    ? off.total > 0
-      ? Object.entries(off.byKind).map(([k, n]) => `${n} ${k}`).join(' · ')
-      : 'Everyone in'
-    : 'Absences today';
-  const shiftSub = brief
-    ? brief.tooFewManagers
-      ? 'On shift today · no manager on'
-      : brief.belowTarget
-        ? `On shift today · ${-brief.gap} short of target`
-        : 'On shift today · at target'
-    : 'On shift today';
-
-  const num = (v: number | null | undefined, tone?: 'warn' | 'danger') =>
-    `font-mono text-lg font-semibold leading-none ${v == null ? 'text-muted-foreground' : tone === 'warn' ? 'text-warning' : 'text-foreground'}`;
-
-  return (
-    <section aria-label="Today at a glance" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-      <Link to="/daily" className={CARD}>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-accent"><Users className="h-4 w-4" /></span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-1.5">
-            <span className={num(brief ? brief.onDuty : null, brief?.belowTarget || brief?.tooFewManagers ? 'warn' : undefined)}>{brief ? brief.onDuty : '—'}</span>
-            <span className="text-xs text-muted-foreground">{brief ? `of ${brief.target} target` : isError ? 'unavailable' : 'measuring'}</span>
-          </span>
-          <span className="mt-1 block truncate text-xs text-muted-foreground">{isError ? 'Open the Day Board for today' : shiftSub}</span>
-        </span>
-      </Link>
-      <Link to="/sick" className={CARD}>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-accent"><UserMinus className="h-4 w-4" /></span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-1.5">
-            <span className={num(off ? off.total : null)}>{off ? off.total : '—'}</span>
-            <span className="text-xs text-muted-foreground">off today</span>
-          </span>
-          <span className="mt-1 block truncate text-xs text-muted-foreground" title={offSub}>{isError ? 'Unavailable' : offSub}</span>
-        </span>
-      </Link>
-      <Link to="/daily" search={{ approvals: true } as never} className={CARD}>
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/10 text-accent"><Inbox className="h-4 w-4" /></span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline gap-1.5">
-            <span className={num(pendingTotal, pendingTotal ? 'warn' : undefined)}>{pendingTotal ?? '—'}</span>
-            <span className="text-xs text-muted-foreground">pending</span>
-          </span>
-          <span className="mt-1 block truncate text-xs text-muted-foreground">{isError ? 'Unavailable' : pendingSub}</span>
-        </span>
-      </Link>
-    </section>
-  );
+    const brief = rota.brief(today);
+    const off = offToday(data, today);
+    const pending = pendingCounts(data);
+    return {
+      loading: false,
+      error: false,
+      onDuty: brief.onDuty,
+      target: brief.target,
+      short: brief.belowTarget ? -brief.gap : 0,
+      noManager: brief.tooFewManagers,
+      offTotal: off.total,
+      offDetail: Object.entries(off.byKind).map(([k, n]) => `${n} ${k}`).join(' · '),
+      pending: pending.leave + pending.swaps,
+      pendingDetail: [pending.leave > 0 ? `${pending.leave} leave` : '', pending.swaps > 0 ? `${pending.swaps} swap` : ''].filter(Boolean).join(' · '),
+    };
+  }, [data, isError, enabled, today]);
 }
 
-function Hero({ name, isAdmin, query, onQuery, inputRef, shortcut }: {
+const PILL = 'inline-flex h-7 items-center gap-1.5 rounded-md border border-white/10 bg-white/10 px-2.5 text-xs text-white/80 transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30';
+
+function Hero({ name, isAdmin, query, onQuery, inputRef, shortcut, counts }: {
   name?: string;
   isAdmin: boolean;
   query: string;
   onQuery: (v: string) => void;
   inputRef: RefObject<HTMLInputElement | null>;
   shortcut: string;
+  counts: TodayCounts | null;
 }) {
   const primary = isAdmin ? { to: '/daily', label: "Today's board" } : { to: '/me', label: 'My shifts' };
   return (
@@ -238,6 +212,34 @@ function Hero({ name, isAdmin, query, onQuery, inputRef, shortcut }: {
           ? 'Everything front-of-house in one place: rota, leave, people and pay.'
           : 'Your shifts, requests and reviews, all in one place.'}
       </p>
+      {counts && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {counts.error ? (
+            <Link to="/daily" className={PILL}>Today's numbers unavailable — open the Day Board</Link>
+          ) : (
+            <>
+              <Link to="/daily" className={PILL} title={counts.noManager ? 'No manager on shift today' : 'Open the Day Board'}>
+                <Users className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span className="text-white/60">On shift</span>
+                <span className="font-mono font-semibold text-white">{counts.loading ? '—' : counts.onDuty}</span>
+                {!counts.loading && <span className="text-white/50">/ {counts.target}</span>}
+                {!counts.loading && !!counts.short && <span className="rounded bg-white/15 px-1 font-mono text-[10px] leading-4 text-white">{counts.short} short</span>}
+                {!counts.loading && counts.noManager && <span className="rounded bg-white/15 px-1 text-[10px] leading-4 text-white">no manager</span>}
+              </Link>
+              <Link to="/sick" className={PILL} title={counts.offDetail || 'Everyone in'}>
+                <UserMinus className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span className="text-white/60">Off</span>
+                <span className="font-mono font-semibold text-white">{counts.loading ? '—' : counts.offTotal}</span>
+              </Link>
+              <Link to="/daily" search={{ approvals: true } as never} className={PILL} title={counts.pendingDetail || 'Nothing waiting'}>
+                <Inbox className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span className="text-white/60">Pending</span>
+                <span className="font-mono font-semibold text-white">{counts.loading ? '—' : counts.pending}</span>
+              </Link>
+            </>
+          )}
+        </div>
+      )}
     </section>
   );
 }
