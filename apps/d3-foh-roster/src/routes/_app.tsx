@@ -46,6 +46,10 @@ import { setVenueOffset } from '../lib/rota';
 import { VENUE_NAME } from '../lib/types';
 import { ADMIN_GROUPS, ALL_ITEMS, HOME_ITEM, NAV_ID_BY_PATH, ICONS, DEFAULT_ICONS, type NavItem } from '../lib/nav';
 
+/** Width of the idle (collapsed) rail. 56px leaves the icon column 44px wide - the tap minimum - and is
+ *  12px slimmer than the 68px rail it replaces. The peek overlay still opens at --nav-width. */
+const RAIL_WIDTH = 56;
+
 export const Route = createFileRoute('/_app')({
   ssr: 'data-only',
   beforeLoad: async ({ context, location }) => {
@@ -355,10 +359,10 @@ function Layout() {
         </SheetContent>
       </Sheet>
 
-      {/* Desktop sidebar (>= lg). Collapsed = the 68px rail; hover or focus peeks it open as an overlay
+      {/* Desktop sidebar (>= lg). Collapsed = the 56px rail; hover or focus peeks it open as an overlay
           at the nav width without reflowing the page. The toggle pins it open or back to the rail. */}
       <aside
-        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? 68 : 'var(--nav-width, 208px)' }}
+        style={{ backgroundColor: navConfig.background, color: navConfig.color, width: collapsed ? RAIL_WIDTH : 'var(--nav-width, 208px)' }}
         // z-50 while collapsed: sticky position makes the aside its own stacking context, so the
         // peek panel's inner z-50 is trapped inside it and the page's positioned table cells
         // (sticky name column z-10, pinned header z-30, fullscreen grid z-45) painted over the peek.
@@ -375,7 +379,7 @@ function Layout() {
             collapsed ? 'absolute inset-y-0 left-0 z-50' : 'w-full',
             collapsed && peek && 'shadow-2xl ring-1 ring-black/20',
           )}
-          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : 68) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
+          style={{ width: collapsed ? (peek ? 'var(--nav-width, 208px)' : RAIL_WIDTH) : '100%', backgroundColor: navConfig.background, color: navConfig.color }}
         >
           <div className={cn('flex items-center border-b border-white/10 py-4', showFull ? 'justify-between px-4' : 'flex-col gap-2 px-2')}>
             <Link to="/" className="flex items-center gap-3 overflow-hidden" title={VENUE_NAME}>
@@ -386,8 +390,8 @@ function Layout() {
               {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
             </button>
           </div>
-          <nav data-foh-nav className="no-scrollbar flex-1 overflow-y-auto px-3 py-4">{renderNavLinks(!showFull, undefined, false)}</nav>
-          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2.5' : 'px-2')}>
+          <nav data-foh-nav className={cn('no-scrollbar flex-1 overflow-y-auto py-4', showFull ? 'px-3' : 'px-1.5')}>{renderNavLinks(!showFull, undefined, false)}</nav>
+          <div className={cn('border-t border-white/10 py-2', showFull ? 'px-2.5' : 'px-1.5')}>
             {showFull ? (
               <div className="flex items-center gap-1">
                 <div className="flex min-w-0 flex-1 items-center gap-2" title={`${me.email} · ${me.isAdmin ? 'Manager' : 'FOH Staff'}`}>
